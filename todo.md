@@ -245,9 +245,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] All 24 tests passing
 
 ## Session 17 - Discord Bot & Password Management
-- [ ] Fix champion tier embeds to use champion animated icon instead of lord icon
-  - HOLD: Wiki converts GIFs to WebP format; Discord doesn't animate WebP in embeds
-  - Need to find alternative source for animated GIFs or upload to CDN
+- [x] Use consistent embed format for all hero levels
+  - Changed all embeds to use thumbnail (instead of image for champions)
+  - All embeds now have consistent format regardless of proficiency level
 - [ ] Add change password feature to account settings
 - [ ] Add email field to account settings
 - [ ] Create password reset flow with email verification

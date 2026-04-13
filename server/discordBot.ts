@@ -278,12 +278,8 @@ async function handleHeroCommand(interaction: Interaction) {
       .setTitle(`${heroName} - ${rankTitle}${titleSuffix}`)
       .setDescription(`**Level ${heroProgress.level}** | Role: ${hero.role}`);
     
-    // Use setImage for champion avatars to show animated versions larger
-    if (isChampion) {
-      embed.setImage(avatar);
-    } else {
-      embed.setThumbnail(avatar);
-    }
+    // Use thumbnail for all levels for consistent embed format
+    embed.setThumbnail(avatar);
     
     embed.addFields(
         {
