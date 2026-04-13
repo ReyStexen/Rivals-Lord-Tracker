@@ -895,14 +895,18 @@ export async function startDiscordBot() {
       
       // Set bot description with commands
       if (client.user) {
-        client.user.setPresence({
-          activities: [
-            {
-              name: "/help for commands | Bot made by Rey",
-              type: 0 // PLAYING
-            }
-          ]
-        }).catch(err => console.error("[Discord] Failed to set presence:", err));
+        try {
+          await client.user.setPresence({
+            activities: [
+              {
+                name: "/help for commands | Bot made by Rey",
+                type: 0 // PLAYING
+              }
+            ]
+          });
+        } catch (err) {
+          console.error("[Discord] Failed to set presence:", err);
+        }
       }
     });
 
