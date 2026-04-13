@@ -890,7 +890,7 @@ export async function startDiscordBot() {
       intents: [GatewayIntentBits.Guilds],
     });
 
-    client.on("ready", () => {
+    client.on("ready", async () => {
       console.log(`[Discord] Bot logged in as ${client.user?.tag}`);
       
       // Set bot description with commands
