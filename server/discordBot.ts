@@ -255,6 +255,21 @@ function buildSlashCommands() {
 
   commands.push(updateCommand.toJSON());
 
+  // /name command to update display name
+  const nameCommand = new SlashCommandBuilder()
+    .setName("name")
+    .setDescription("Update your display name")
+    .addStringOption(option =>
+      option
+        .setName("newname")
+        .setDescription("Your new display name (1-50 characters)")
+        .setRequired(true)
+        .setMinLength(1)
+        .setMaxLength(50)
+    );
+
+  commands.push(nameCommand.toJSON());
+
   return commands;
 }
 
@@ -662,6 +677,40 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
   }
 }
 
+async function handleNameCommand(interaction: ChatInputCommandInteraction) {
+  const newName = interaction.options.getString("newname", true);
+
+  // Get user
+  const user = await db.getUserByDiscordId(interaction.user.id);
+  if (!user) {
+    await safeErrorReply(interaction, "Account Not Found", "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.");
+    return;
+  }
+
+  try {
+    // Update display name in database
+    await db.updateDisplayName(user.id, newName);
+
+    // Get website settings URL
+    const settingsUrl = `${process.env.VITE_FRONTEND_FORGE_API_URL || 'https://rivalstracker.vip'}/settings`;
+
+    const embed = new EmbedBuilder()
+      .setColor(0x22c55e)
+      .setTitle("Display Name Updated")
+      .setDescription(`Your display name has been updated to **${newName}**!`)
+      .addFields(
+        { name: "New Name", value: newName, inline: true },
+        { name: "Previous Name", value: user.displayName || user.name || "(not set)", inline: true }
+      )
+      .setFooter({ text: "You can also manage your profile on the website" });
+
+    await interaction.reply({ embeds: [embed], flags: 64 });
+  } catch (error) {
+    console.error("[Discord] Error updating name:", error);
+    await safeErrorReply(interaction, "Error", "Failed to update display name. Please try again later.");
+  }
+}
+
 // ─── Bot Startup ───────────────────────────────────────────────────────────
 
 export async function startDiscordBot() {
@@ -769,6 +818,9 @@ export async function startDiscordBot() {
               break;
             case "update":
               await handleUpdateCommand(interaction);
+              break;
+            case "name":
+              await handleNameCommand(interaction);
               break;
             default:
               console.warn(`[Discord] Unknown command: ${commandName}`);
