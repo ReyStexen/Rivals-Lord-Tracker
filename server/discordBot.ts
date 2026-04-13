@@ -840,7 +840,7 @@ async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
         inline: false
       }
     )
-    .setFooter({ text: "Bot made by Rey" });
+    .setFooter({ text: "Bot created by Rey" });
 
   // Send as DM
   try {
@@ -899,7 +899,7 @@ export async function startDiscordBot() {
           await client.user.setPresence({
             activities: [
               {
-                name: "/help for commands | Bot made by Rey",
+                name: "/help for commands | Bot created by Rey",
                 type: 0 // PLAYING
               }
             ]
