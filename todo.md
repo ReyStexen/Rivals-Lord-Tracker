@@ -235,3 +235,11 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Fixed mutation to properly invalidate auth cache and refresh UI
 - [x] Updated character counter to show /28 instead of /255
 - [x] All 24 tests passing
+
+## Session 16 - Discord Commands Cleanup
+- [x] Removed uid parameter from /hero command
+- [x] Removed uid parameter from /profile command
+- [x] Added @user mention support to /profile command (same as /hero)
+- [x] Updated /hero and /profile to require Discord linking
+- [x] Updated embeds to show friend's display name when viewing their profile/hero
+- [x] All 24 tests passing

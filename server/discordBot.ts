@@ -146,12 +146,6 @@ function buildSlashCommands() {
         .setName("user")
         .setDescription("Discord user to check (leave empty to check your own)")
         .setRequired(false)
-    )
-    .addStringOption(option =>
-      option
-        .setName("uid")
-        .setDescription("Player UID (uses your linked account if not provided)")
-        .setRequired(false)
     );
 
   commands.push(heroCommand.toJSON());
@@ -172,11 +166,11 @@ function buildSlashCommands() {
   // /profile command
   const profileCommand = new SlashCommandBuilder()
     .setName("profile")
-    .setDescription("View your overall proficiency summary")
-    .addStringOption(option =>
+    .setDescription("View your overall proficiency summary (yours or a friend's)")
+    .addUserOption(option =>
       option
-        .setName("uid")
-        .setDescription("Player UID (uses your linked account if not provided)")
+        .setName("user")
+        .setDescription("Discord user to check (leave empty to check your own)")
         .setRequired(false)
     );
 
@@ -230,8 +224,8 @@ async function handleHeroCommand(interaction: Interaction) {
             .setColor(0xff0000)
             .setTitle("Account Not Found")
             .setDescription(
-              uid
-                ? `No account found for UID: **${uid}**`
+              mentionedUser
+                ? `No account found for user: **${mentionedUser.username}**`
                 : "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."
             ),
         ],
@@ -387,7 +381,7 @@ async function handleLinkCommand(interaction: Interaction) {
 async function handleProfileCommand(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
 
-  const uid = interaction.options.getString("uid");
+  const mentionedUser = interaction.options.getUser("user");
 
   try {
     await interaction.deferReply();
@@ -398,8 +392,8 @@ async function handleProfileCommand(interaction: Interaction) {
 
   try {
     let user;
-    if (uid) {
-      user = await db.getUserByOpenId(uid);
+    if (mentionedUser) {
+      user = await db.getUserByDiscordId(mentionedUser.id);
     } else {
       user = await db.getUserByDiscordId(interaction.user.id);
     }
@@ -411,8 +405,8 @@ async function handleProfileCommand(interaction: Interaction) {
             .setColor(0xff0000)
             .setTitle("Account Not Found")
             .setDescription(
-              uid
-                ? `No account found for UID: **${uid}**`
+              mentionedUser
+                ? `No account found for user: **${mentionedUser.username}**`
                 : "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."
             ),
         ],
@@ -441,9 +435,13 @@ async function handleProfileCommand(interaction: Interaction) {
     const maxHeroProgress = tracked.find(p => p.level === maxLevel);
     const maxHero = maxHeroProgress ? HEROES.find(h => h.id === maxHeroProgress.heroId) : null;
 
+    const playerName = user.displayName || user.name || user.openId;
+    const isOwnProfile = !mentionedUser;
+    const titleSuffix = isOwnProfile ? "'s Profile" : ` - ${playerName}'s Profile`;
+
     const embed = new EmbedBuilder()
       .setColor(0x9333ea)
-      .setTitle(`${user.name || user.openId}'s Profile`)
+      .setTitle(`Profile${titleSuffix}`)
       .addFields(
         {
           name: "Heroes Tracked",
