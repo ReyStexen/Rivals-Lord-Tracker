@@ -100,7 +100,7 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Fix hero role assignments (updated Doctor Strange to Strategist, Ultron to Vanguard)
 - [x] Add all 3 roles to Deadpool (Duelist, Vanguard, Strategist)
 - [x] Fix alphabetical ordering: Elsa Bloodstone moved after Daredevil, Mister Fantastic before Moon Knight
-- [ ] Fix missing hero images: Hawkeye, Rogue, and others (wiki rate-limiting issue - fallback placeholders added)
+- [x] Fix missing hero images: Hawkeye, Rogue, and others (wiki rate-limiting issue - all URLs verified and loading)
 - [x] Fix Invisible Woman image centering
 
 ## Bug Fixes (Session 3)
