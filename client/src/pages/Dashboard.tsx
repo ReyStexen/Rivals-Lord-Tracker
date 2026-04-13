@@ -188,12 +188,12 @@ export default function Dashboard() {
           {stats.accountRank && (() => {
             const badge = getBadgeForRank(stats.accountRank.rankTitle);
             return (
-              <div className={`p-3 rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur flex items-center gap-4`}>
-                <div className="flex-shrink-0">
+              <div className={`p-3 rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur flex items-center gap-3`}>
+                <div className="flex-shrink-0 -ml-1">
                   <img 
                     src={badge.squareUrl} 
                     alt={stats.accountRank.rankTitle}
-                    className="h-16 w-16 object-contain drop-shadow-lg"
+                    className="h-16 w-16 object-contain drop-shadow-lg rounded-lg"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                   />
                 </div>

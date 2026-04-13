@@ -392,3 +392,10 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Add badge thumbnail to Discord bot /profile command
 - [x] Test badge display on website and Discord
 - [x] All 24 tests passing
+
+## Session 20 - Badge Display Fix
+- [x] Download all 11 badge images from Marvel Rivals wiki
+- [x] Upload badges to S3 CDN for reliable loading
+- [x] Update badge URLs to use CDN instead of wiki URLs
+- [x] Verify badges display correctly on dashboard
+- [x] All 24 tests passing with CDN URLs

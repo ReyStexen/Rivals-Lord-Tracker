@@ -58,17 +58,17 @@ export function calculateAccountRank(
  */
 export function getAccountRankColor(rankTitle: RankTierName): string {
   const TIER_COLORS: Record<RankTierName, string> = {
-    Agent: "from-zinc-600 to-zinc-500",
-    Knight: "from-zinc-500 to-zinc-400",
-    Captain: "from-blue-600 to-blue-500",
-    Centurion: "from-blue-500 to-blue-400",
-    Lord: "from-purple-600 to-purple-500",
-    Count: "from-purple-500 to-purple-400",
-    Colonel: "from-amber-600 to-amber-500",
-    Warrior: "from-amber-500 to-amber-400",
-    Elite: "from-orange-500 to-orange-400",
-    Guardian: "from-red-500 to-red-400",
-    Champion: "from-red-500 to-yellow-500",
+    Agent: "from-slate-700 to-slate-500",
+    Knight: "from-slate-600 to-slate-400",
+    Captain: "from-blue-700 to-blue-500",
+    Centurion: "from-blue-600 to-blue-400",
+    Lord: "from-purple-700 to-purple-500",
+    Count: "from-purple-600 to-purple-400",
+    Colonel: "from-amber-700 to-amber-500",
+    Warrior: "from-amber-600 to-amber-400",
+    Elite: "from-orange-600 to-orange-400",
+    Guardian: "from-red-600 to-red-400",
+    Champion: "from-red-700 to-amber-500",
   };
   return TIER_COLORS[rankTitle] || TIER_COLORS.Agent;
 }
