@@ -188,3 +188,13 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Deluxe (Lord): https://static.wikia.nocookie.net/marvel-rivals/images/9/9c/Lord_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20251101025007
   - Champion (Dynamic): https://static.wikia.nocookie.net/marvel-rivals/images/2/29/Champion_Icon_Mantis_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223014745
 - [x] All 24 tests passing
+## Session 13 (Continued) - Fixed Hero Roles
+- [x] Updated hero roles in proficiency.ts:
+  - Doctor Strange: Strategist → Vanguard
+  - Emma Frost: Strategist → Vanguard
+  - Gambit: Duelist → Strategist
+  - Mister Fantastic: Vanguard → Duelist
+  - Rogue: Duelist → Vanguard
+  - Ultron: Vanguard → Strategist
+  - White Fox: Duelist → Strategist
+- [x] All 24 tests passing
