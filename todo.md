@@ -332,7 +332,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Dev server running cleanly with email integration
 
 ## Session 23 - UI Polish & Bug Fixes
-- [x] Fixed Deadpool hero card to display role icon
-  - Restored role icon display on top-left (X for Duelist)
-  - Removed unwanted heart and bottom corner icons
-  - Now consistent with all other hero cards
+- [x] Fixed Deadpool hero card to display all 3 role icons
+  - Deadpool is special case with all 3 roles (Duelist | Vanguard | Strategist)
+  - Shows X icon (red) for Duelist
+  - Shows Shield icon (blue) for Vanguard
+  - Shows Heart icon (pink) for Strategist
+  - Other heroes show single role icon on top-left

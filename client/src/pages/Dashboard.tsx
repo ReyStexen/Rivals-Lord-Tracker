@@ -305,7 +305,9 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
   const avatarUrl = getHeroAvatarForLevel(hero.heroName, hero.level);
   const tierColor = TIER_COLORS[hero.rankTitle] || TIER_COLORS.Agent;
   const isChampion = hero.rankTitle === "Champion";
-  const roleColor = ROLE_COLORS[hero.role] || "text-muted-foreground";
+  const primaryRole = hero.role.split(" | ")[0];
+  const roleColor = ROLE_COLORS[primaryRole] || "text-muted-foreground";
+  const roleIcon = ROLE_ICONS[primaryRole];
 
   return (
     <div
@@ -347,9 +349,23 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
         </div>
 
         {/* Role badge - Top Left */}
-        <div className={`absolute top-2 left-2 ${roleColor}`}>
-          {ROLE_ICONS[hero.role]}
-        </div>
+        {hero.heroName === "Deadpool" ? (
+          <div className="absolute top-2 left-2 flex gap-1">
+            <div className="text-red-400">
+              <X className="h-3.5 w-3.5" />
+            </div>
+            <div className="text-blue-400">
+              <ShieldCheck className="h-3.5 w-3.5" />
+            </div>
+            <div className="text-pink-400">
+              <Heart className="h-3.5 w-3.5 fill-current" />
+            </div>
+          </div>
+        ) : (
+          <div className={`absolute top-2 left-2 ${roleColor}`}>
+            {roleIcon}
+          </div>
+        )}
       </div>
 
       {/* Info */}
