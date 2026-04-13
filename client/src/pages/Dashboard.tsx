@@ -357,8 +357,8 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
             <div className="text-blue-400">
               <ShieldCheck className="h-3.5 w-3.5" />
             </div>
-            <div className="text-pink-400">
-              <Heart className="h-3.5 w-3.5 fill-current" />
+            <div className="text-green-400">
+              <Heart className="h-3.5 w-3.5" />
             </div>
           </div>
         ) : (
