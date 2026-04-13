@@ -310,7 +310,7 @@ async function handleHeroCommand(interaction: Interaction) {
     const embed = new EmbedBuilder()
       .setColor(tierColor)
       .setTitle(`${heroName} — ${rankTitle}${titleSuffix}`)
-      .setDescription(`${user.openId}'s ${heroName} proficiency`)
+      .setDescription(`${playerName}'s ${heroName} proficiency`)
       .addFields(
         {
           name: "Level",
@@ -359,7 +359,7 @@ async function handleHeroCommand(interaction: Interaction) {
         }
       )
       .setThumbnail(avatar)
-      .setFooter({ text: `Rivals Proficiency Tracker • Today at ${new Date().toLocaleTimeString()}` });
+      .setFooter({ text: `User: ${playerName}` });
 
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {

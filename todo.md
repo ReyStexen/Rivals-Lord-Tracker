@@ -290,3 +290,10 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Show upcoming rewards
   - All embeds use thumbnail consistently
   - All 24 tests passing
+
+## Session 21 - Discord Embed Display Name Fix
+- [x] Fixed Discord bot embed to display displayName instead of UID
+  - Embed description now shows user's display name (e.g., "ReyStexen's Psylocke proficiency")
+  - Added footer with user's display name for additional clarity
+  - Maintains fallback to name or UID if displayName not set
+  - All 24 tests passing
