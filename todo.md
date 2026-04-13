@@ -440,3 +440,22 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Reorganized layout for better readability
   - Embed is now more compact
   - Checkpoint: manus-webdev://48ad399c
+
+
+## Session 28 - Rank Detail Page
+- [x] Create new RankDetail.tsx page component
+  - Display expanded account rank card with gradient
+  - Show all 11 rank tier badges in horizontal progression
+  - Highlight current rank tier
+  - Show progress within current tier
+- [x] Add route for rank detail page in App.tsx
+  - Added /rank route with RankDetail component
+- [x] Make rank card clickable to navigate to detail page
+  - Added onClick handler to rank card in Dashboard
+  - Shows hover effect (opacity change)
+- [x] Style rank tier progression line with badges
+  - Horizontal progression with all 11 rank tiers
+  - Current rank highlighted with yellow ring
+  - Progress bar shows completion percentage
+- [x] Add back button to return to dashboard
+  - Back button with ArrowLeft icon navigates to /dashboard

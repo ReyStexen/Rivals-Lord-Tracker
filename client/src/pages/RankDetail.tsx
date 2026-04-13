@@ -1,0 +1,220 @@
+import { useAuth } from "@/hooks/useAuth";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ArrowLeft } from "lucide-react";
+import { RANK_TIERS } from "@shared/proficiency";
+import { trpc } from "@/lib/trpc";
+import { useMemo } from "react";
+
+export default function RankDetail() {
+  const { user, isAuthenticated } = useAuth();
+  const [, navigate] = useLocation();
+
+  // Fetch hero progress
+  const { data: heroProgress, isLoading: progressLoading } = trpc.heroes.myProgress.useQuery(
+    undefined,
+    { enabled: isAuthenticated }
+  );
+
+  if (!user || progressLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-foreground">Loading...</p>
+      </div>
+    );
+  }
+
+  // Calculate stats
+  const trackedHeroes = heroProgress || [];
+  const avgLevel = useMemo(() => {
+    if (!trackedHeroes.length) return 0;
+    const tracked = trackedHeroes.filter((h: any) => h.hasProgress);
+    if (!tracked.length) return 0;
+    return Math.round((tracked.reduce((sum: number, h: any) => sum + h.level, 0) / tracked.length) * 10) / 10;
+  }, [trackedHeroes]);
+
+  // Find current rank tier
+  const currentRankTier = RANK_TIERS.find((tier: any) => avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel);
+  const currentRankIndex = RANK_TIERS.findIndex((tier: any) => tier.name === currentRankTier?.name) || 0;
+
+  // Get hex color for rank
+  const getRankColor = (rankName: string): string => {
+    const colorMap: Record<string, string> = {
+      "Agent": "#8f7c5d",
+      "Knight": "#b4c1cb",
+      "Captain": "#93c0c7",
+      "Centurion": "#97bbe8",
+      "Lord": "#d5a85f",
+      "Count": "#92c8cc",
+      "Colonel": "#77aed2",
+      "Warrior": "#c882ee",
+      "Elite": "#e98754",
+      "Guardian": "#e380d8",
+      "Champion": "#f02c41"
+    };
+    return colorMap[rankName] || "#666666"
+  };
+
+  // Get dark version of color for gradient start
+  const getDarkRankColor = (rankName: string): string => {
+    const colorMap: Record<string, string> = {
+      "Agent": "#6b5d47",
+      "Knight": "#7a8a93",
+      "Captain": "#6a9fa7",
+      "Centurion": "#6a8fb8",
+      "Lord": "#9d8a4a",
+      "Count": "#6a9fa7",
+      "Colonel": "#5a8db2",
+      "Warrior": "#9a6aae",
+      "Elite": "#b86a44",
+      "Guardian": "#b35ac8",
+      "Champion": "#6d1a1d"
+    };
+    return colorMap[rankName] || "#333333";
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header with back button */}
+      <div className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
+        <div className="container mx-auto px-4 py-4 flex items-center gap-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => navigate("/dashboard")}
+            className="text-foreground hover:bg-accent"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </Button>
+          <h1 className="text-2xl font-bold text-foreground">Account Rank</h1>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-8 space-y-8">
+        {/* Expanded Rank Card */}
+        <Card className="bg-background border border-border overflow-hidden">
+          <div
+            className="p-8 text-white"
+            style={{
+              background: `linear-gradient(90deg, ${getDarkRankColor(currentRankTier?.name || "Agent")} 0%, ${getRankColor(currentRankTier?.name || "Agent")} 100%)`
+            }}
+          >
+            <div className="flex items-start justify-between mb-6">
+              <div>
+                <div className="text-5xl font-bold mb-2">{Math.floor(avgLevel)}</div>
+                <div className="text-2xl font-semibold opacity-90">{currentRankTier?.name || "Agent"}</div>
+              </div>
+              <div className="text-right">
+                <div className="text-sm opacity-75 mb-1">Average Level</div>
+                <div className="text-3xl font-bold">{avgLevel}</div>
+              </div>
+            </div>
+
+            {/* Progress info */}
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>Progress to Level {Math.floor(avgLevel) + 1}</span>
+                <span className="font-semibold">
+                  {Math.round(((avgLevel % 1) * 100))}%
+                </span>
+              </div>
+              <div className="w-full bg-white/20 rounded-full h-2 overflow-hidden">
+                <div
+                  className="bg-white h-full transition-all duration-300"
+                  style={{ width: `${(avgLevel % 1) * 100}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/20">
+              <div>
+                <div className="text-sm opacity-75">Heroes Tracked</div>
+                <div className="text-2xl font-bold">{trackedHeroes.length} / 48</div>
+              </div>
+              <div>
+                <div className="text-sm opacity-75">Highest Hero</div>
+                <div className="text-lg font-bold">
+                  {trackedHeroes.length > 0
+                    ? `Level ${Math.max(...trackedHeroes.filter((h: any) => h.hasProgress).map((h: any) => h.level))}`
+                    : "None"}
+                </div>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        {/* Rank Tier Progression */}
+        <div className="space-y-4">
+          <h2 className="text-xl font-bold text-foreground">Rank Progression</h2>
+          
+          <div className="bg-card border border-border rounded-lg p-6">
+            <div className="flex items-center justify-between gap-2 overflow-x-auto pb-4">
+              {RANK_TIERS.map((tier: any, index: number) => {
+                const isCurrentRank = index === currentRankIndex;
+                const isPassed = index < currentRankIndex;
+                
+                return (
+                  <div key={tier.name} className="flex flex-col items-center gap-2 flex-shrink-0">
+                    {/* Badge */}
+                    <div
+                      className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
+                        isCurrentRank
+                          ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-110"
+                          : isPassed
+                          ? "opacity-100"
+                          : "opacity-50"
+                      }`}
+                      style={{
+                        background: isPassed || isCurrentRank
+                          ? `linear-gradient(135deg, ${tier.hexColor}dd, ${tier.hexColor})`
+                          : `linear-gradient(135deg, #333333, #222222)`
+                      }}
+                    >
+                      <span className="text-white text-xs text-center px-1">
+                        {tier.minLevel}
+                      </span>
+                    </div>
+                    
+                    {/* Label */}
+                    <div className={`text-xs font-semibold text-center ${
+                      isCurrentRank ? "text-yellow-500" : "text-foreground/70"
+                    }`}>
+                      {tier.name}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Connection line */}
+            <div className="relative h-1 bg-border rounded-full mt-4 overflow-hidden">
+              <div
+                className="absolute h-full bg-gradient-to-r from-yellow-500 to-yellow-400 transition-all duration-300"
+                style={{
+                  width: `${((currentRankIndex + 1) / RANK_TIERS.length) * 100}%`
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Current Tier Info */}
+          {currentRankTier && (
+            <Card className="bg-card border border-border p-4">
+              <div className="space-y-2">
+                <h3 className="font-semibold text-foreground">{currentRankTier.name} Tier</h3>
+                <p className="text-sm text-foreground/70">
+                  Level Range: {currentRankTier.minLevel} - {currentRankTier.maxLevel}
+                </p>
+                <p className="text-sm text-foreground/70">
+                  Your Progress: {Math.floor(avgLevel)} / {currentRankTier.maxLevel}
+                </p>
+              </div>
+            </Card>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

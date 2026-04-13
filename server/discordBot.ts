@@ -963,8 +963,8 @@ export async function startDiscordBot() {
       if (interaction.isChatInputCommand()) {
         const { commandName } = interaction;
 
-        // Defer reply ONCE here for all commands (except /link which is ephemeral)
-        if (commandName !== "link") {
+        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help and /name which handle their own replies)
+        if (commandName !== "link" && commandName !== "help" && commandName !== "name") {
           try {
             await interaction.deferReply();
           } catch (error) {

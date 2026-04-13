@@ -203,7 +203,11 @@ export default function Dashboard() {
               Champion: "linear-gradient(to right, #6d1a1d, #fc9900)",
             };
             return (
-              <div className="rounded-xl backdrop-blur flex items-center gap-0 overflow-hidden" style={{ backgroundImage: colorMap[rankTitle] || colorMap.Agent }}>
+              <div 
+                onClick={() => setLocation("/rank")}
+                className="rounded-xl backdrop-blur flex items-center gap-0 overflow-hidden cursor-pointer hover:opacity-90 transition-opacity" 
+                style={{ backgroundImage: colorMap[rankTitle] || colorMap.Agent }}
+              >
                 <div className="flex-shrink-0 p-3">
                   <img 
                     src={badge.squareUrl} 

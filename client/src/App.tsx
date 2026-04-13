@@ -12,6 +12,7 @@ import HeroDetail from "./pages/HeroDetail";
 import AccountSettings from "./pages/AccountSettings";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import RankDetail from "./pages/RankDetail";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function Router() {
       <Route path={"/reset-password"} component={ResetPassword} />
       <Route path={"/dashboard"} component={Dashboard} />
       <Route path={"/settings"} component={AccountSettings} />
+      <Route path={"/rank"} component={RankDetail} />
       <Route path={"/hero/:heroId"} component={HeroDetail} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
