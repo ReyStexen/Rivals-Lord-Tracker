@@ -248,6 +248,12 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Use consistent embed format for all hero levels
   - Changed all embeds to use thumbnail (instead of image for champions)
   - All embeds now have consistent format regardless of proficiency level
-- [ ] Add change password feature to account settings
-- [ ] Add email field to account settings
+- [x] Add change password feature to account settings
+  - Full change password form with current password verification
+  - Minimum 8 character requirement for new password
+  - Confirmation password matching
+- [x] Add email field to account settings
+  - Email input field with validation
+  - Email stored in database for password recovery
 - [ ] Create password reset flow with email verification
+  - HOLD: Requires email sending integration (can implement later)

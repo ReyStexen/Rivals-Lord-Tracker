@@ -15,6 +15,12 @@ export default function AccountSettings() {
   const [, setLocation] = useLocation();
   const [displayName, setDisplayName] = useState("");
   const [isEditing, setIsEditing] = useState(false);
+  const [email, setEmail] = useState("");
+  const [isEditingEmail, setIsEditingEmail] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
@@ -28,6 +34,9 @@ export default function AccountSettings() {
     } else if (user?.name) {
       setDisplayName(user.name);
     }
+    if (user?.email) {
+      setEmail(user.email);
+    }
   }, [user]);
 
   const utils = trpc.useUtils();
@@ -36,11 +45,35 @@ export default function AccountSettings() {
       toast.success("Display name updated successfully!");
       setDisplayName(data.displayName || "");
       setIsEditing(false);
-      // Invalidate auth query to refresh user data
       utils.auth.me.invalidate();
     },
     onError: (error) => {
       toast.error(error.message || "Failed to update display name");
+    },
+  });
+
+  const updateEmailMutation = trpc.account.updateEmail.useMutation({
+    onSuccess: (data) => {
+      toast.success("Email updated successfully!");
+      setEmail(data.email || "");
+      setIsEditingEmail(false);
+      utils.auth.me.invalidate();
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to update email");
+    },
+  });
+
+  const changePasswordMutation = trpc.account.changePassword.useMutation({
+    onSuccess: () => {
+      toast.success("Password changed successfully!");
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setIsChangingPassword(false);
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to change password");
     },
   });
 
@@ -55,6 +88,30 @@ export default function AccountSettings() {
   const handleCancel = () => {
     setDisplayName(user?.displayName || user?.name || "");
     setIsEditing(false);
+  };
+
+  const handleUpdateEmail = () => {
+    if (!email.trim()) {
+      toast.error("Email cannot be empty");
+      return;
+    }
+    updateEmailMutation.mutate({ email: email.trim() });
+  };
+
+  const handleChangePassword = () => {
+    if (!currentPassword) {
+      toast.error("Current password is required");
+      return;
+    }
+    if (!newPassword || newPassword.length < 8) {
+      toast.error("New password must be at least 8 characters");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+    changePasswordMutation.mutate({ currentPassword, newPassword });
   };
 
   if (authLoading) {
@@ -103,10 +160,10 @@ export default function AccountSettings() {
 
                 {!isEditing ? (
                   <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-card">
-                  <div>
-                    <Label className="text-sm text-muted-foreground">Current Display Name</Label>
-                    <p className="text-lg font-medium mt-1">{user?.displayName || user?.name || user?.openId}</p>
-                  </div>
+                    <div>
+                      <Label className="text-sm text-muted-foreground">Current Display Name</Label>
+                      <p className="text-lg font-medium mt-1">{user?.displayName || user?.name || user?.openId}</p>
+                    </div>
                     <Button
                       onClick={() => setIsEditing(true)}
                       variant="secondary"
@@ -151,6 +208,150 @@ export default function AccountSettings() {
                     </div>
                   </div>
                 )}
+              </div>
+
+              {/* Email Section */}
+              <div className="border-t border-border pt-6">
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2">Email Address</h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Your email is used for password recovery.
+                    </p>
+                  </div>
+
+                  {!isEditingEmail ? (
+                    <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-card">
+                      <div>
+                        <Label className="text-sm text-muted-foreground">Current Email</Label>
+                        <p className="text-sm font-medium mt-1">{email || "Not set"}</p>
+                      </div>
+                      <Button
+                        onClick={() => setIsEditingEmail(true)}
+                        variant="secondary"
+                      >
+                        Edit
+                      </Button>
+                    </div>
+                  ) : (
+                    <div className="space-y-4 p-4 rounded-lg border border-border bg-card">
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email Address</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="Enter your email"
+                          disabled={updateEmailMutation.isPending}
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={handleUpdateEmail}
+                          disabled={updateEmailMutation.isPending}
+                          className="gap-2"
+                        >
+                          {updateEmailMutation.isPending && (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          )}
+                          Save
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            setEmail(user?.email || "");
+                            setIsEditingEmail(false);
+                          }}
+                          variant="outline"
+                          disabled={updateEmailMutation.isPending}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Password Section */}
+              <div className="border-t border-border pt-6">
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2">Change Password</h3>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Update your password to keep your account secure.
+                    </p>
+                  </div>
+
+                  {!isChangingPassword ? (
+                    <Button
+                      onClick={() => setIsChangingPassword(true)}
+                      variant="secondary"
+                    >
+                      Change Password
+                    </Button>
+                  ) : (
+                    <div className="space-y-4 p-4 rounded-lg border border-border bg-card">
+                      <div className="space-y-2">
+                        <Label htmlFor="currentPassword">Current Password</Label>
+                        <Input
+                          id="currentPassword"
+                          type="password"
+                          value={currentPassword}
+                          onChange={(e) => setCurrentPassword(e.target.value)}
+                          placeholder="Enter your current password"
+                          disabled={changePasswordMutation.isPending}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="newPassword">New Password</Label>
+                        <Input
+                          id="newPassword"
+                          type="password"
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          placeholder="Enter your new password (min 8 characters)"
+                          disabled={changePasswordMutation.isPending}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                        <Input
+                          id="confirmPassword"
+                          type="password"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          placeholder="Confirm your new password"
+                          disabled={changePasswordMutation.isPending}
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        <Button
+                          onClick={handleChangePassword}
+                          disabled={changePasswordMutation.isPending}
+                          className="gap-2"
+                        >
+                          {changePasswordMutation.isPending && (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          )}
+                          Update Password
+                        </Button>
+                        <Button
+                          onClick={() => {
+                            setCurrentPassword("");
+                            setNewPassword("");
+                            setConfirmPassword("");
+                            setIsChangingPassword(false);
+                          }}
+                          variant="outline"
+                          disabled={changePasswordMutation.isPending}
+                        >
+                          Cancel
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Account Info Section */}
