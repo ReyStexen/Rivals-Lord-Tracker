@@ -256,4 +256,7 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Email input field with validation
   - Email stored in database for password recovery
 - [ ] Create password reset flow with email verification
-  - HOLD: Requires email sending integration (can implement later)
+  - Backend procedures ready (requestPasswordReset, resetPassword)
+  - TODO: Implement forgot-password UI page
+  - TODO: Implement email delivery with themed template
+  - TODO: Add token lifecycle management and verification
