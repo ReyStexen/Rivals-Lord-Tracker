@@ -63,7 +63,7 @@ function fuzzyMatchHero(input: string): string | null {
 function buildSlashCommands() {
   const commands: any[] = [];
 
-  // /hero command with autocomplete for all heroes
+  // /hero command - users type the hero name directly
   const heroCommand = new SlashCommandBuilder()
     .setName("hero")
     .setDescription("Check a hero's proficiency level")
@@ -72,7 +72,6 @@ function buildSlashCommands() {
         .setName("name")
         .setDescription("Hero name (e.g., Namor, Spider-Man, Spidey)")
         .setRequired(true)
-        .setAutocomplete(true)
     )
     .addStringOption(option =>
       option
