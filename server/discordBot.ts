@@ -302,18 +302,34 @@ async function handleHeroCommand(interaction: Interaction) {
     const isOwnProgress = !mentionedUser && !uid;
     const titleSuffix = isOwnProgress ? "" : ` - ${playerName}`;
 
+    const nextReward = upcomingRewards && upcomingRewards.length > 0 ? upcomingRewards[0].reward : "Max Level!";
+    const nextRewardLevel = upcomingRewards && upcomingRewards.length > 0 ? `LV ${upcomingRewards[0].level}` : "N/A";
+    const tierStatus = heroProgress.level >= 70 ? "MAX TIER" : `${rankTitle}`;
+    const tierProgressBar = createProgressBar(tierData.tierProgressPercent);
+
     const embed = new EmbedBuilder()
       .setColor(tierColor)
-      .setTitle(`${heroName} - ${rankTitle}${titleSuffix}`)
-      .setDescription(`**Level ${heroProgress.level}** | Role: ${hero.role}`);
-    
-    // Use thumbnail for all levels for consistent embed format
-    embed.setThumbnail(avatar);
-    
-    embed.addFields(
+      .setTitle(`${heroName} — ${rankTitle}${titleSuffix}`)
+      .setDescription(`${user.openId}'s ${heroName} proficiency`)
+      .addFields(
         {
-          name: "Progress to Next Tier",
-          value: `${progressBar} ${tierData.levelProgressPercent}%`,
+          name: "Level",
+          value: `${heroProgress.level} / 70`,
+          inline: true,
+        },
+        {
+          name: "Rank",
+          value: rankTitle,
+          inline: true,
+        },
+        {
+          name: "Role",
+          value: hero.role,
+          inline: true,
+        },
+        {
+          name: `Level Progress (${tierData.levelProgressPercent}%)`,
+          value: progressBar,
           inline: false,
         },
         {
@@ -323,10 +339,27 @@ async function handleHeroCommand(interaction: Interaction) {
         },
         {
           name: "Next Reward",
-          value: upcomingRewards && upcomingRewards.length > 0 ? upcomingRewards[0].reward : "Max Level!",
+          value: nextReward,
+          inline: true,
+        },
+        {
+          name: `Tier Progress — ${tierStatus}`,
+          value: tierProgressBar,
+          inline: false,
+        },
+        {
+          name: "Status",
+          value: heroProgress.level >= 70 ? "MAX TIER ⭐" : rankTitle,
+          inline: true,
+        },
+        {
+          name: "Upcoming Rewards",
+          value: `${nextRewardLevel}: ${nextReward}`,
           inline: true,
         }
-      );
+      )
+      .setThumbnail(avatar)
+      .setFooter({ text: `Rivals Proficiency Tracker • Today at ${new Date().toLocaleTimeString()}` });
 
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {

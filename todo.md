@@ -280,3 +280,13 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Optional exp parameter for experience tracking
   - Button handlers for Yes (update) and No (cancel)
   - All 24 tests passing
+
+
+## Session 20 - Discord Embed Improvements
+- [x] Restore detailed hero embed format with progress bars and rewards
+  - Show level progress with progress bar (e.g., 60/70)
+  - Show tier progress with progress bar (e.g., 18%)
+  - Show status (MAX TIER or current tier)
+  - Show upcoming rewards
+  - All embeds use thumbnail consistently
+  - All 24 tests passing
