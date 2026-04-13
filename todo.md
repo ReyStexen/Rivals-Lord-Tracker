@@ -167,3 +167,12 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Added comprehensive hero abbreviations (im, sm, bw, etc.)
 - [x] Users can now type "thing" to find "The Thing", "punisher" to find "The Punisher"
 - [x] All 24 tests passing
+## Session 13 - Avatar URL Revert to Wiki
+- [x] Reverted Adam Warlock deluxe avatar from S3 CDN to wiki URL
+  - Changed from: S3 CDN URL
+  - Changed to: https://static.wikia.nocookie.net/marvel-rivals/images/f/f5/Lord_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20251101023720
+- [x] Reverted Mantis deluxe avatar from S3 CDN to wiki URL
+  - Changed from: S3 CDN URL
+  - Changed to: https://static.wikia.nocookie.net/marvel-rivals/images/9/9c/Lord_Icon_Mantis.png/revision/latest/scale-to-width-down/256?cb=20251101025007
+- [x] All 24 tests passing
+- [x] Dev server running without errors
