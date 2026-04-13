@@ -39,7 +39,8 @@ export function calculateAccountRank(
 
   // Calculate progress to next level
   const nextLevel = Math.min(clampedLevel + 1, 70);
-  const currentLevelProgress = avgLevel - clampedLevel;
+  // At max level (70), always show 100% progress
+  const currentLevelProgress = clampedLevel >= 70 ? 1 : (avgLevel - clampedLevel);
   const progressPercent = Math.round(currentLevelProgress * 100);
 
   return {

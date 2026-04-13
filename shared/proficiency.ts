@@ -39,7 +39,8 @@ export function getXpRequiredForLevel(level: number): number {
 export function getTierProgress(level: number, currentXp: number) {
   const tier = getTierForLevel(level);
   const xpForThisLevel = tier.xpPerLevel;
-  const levelProgressPercent = Math.min(100, Math.round((currentXp / xpForThisLevel) * 100));
+  // At max level (70), always show 100% progress
+  const levelProgressPercent = level >= 70 ? 100 : Math.min(100, Math.round((currentXp / xpForThisLevel) * 100));
 
   // Progress within the current tier
   const levelsInTier = tier.maxLevel - tier.minLevel + 1;
