@@ -323,7 +323,7 @@ async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
         new EmbedBuilder()
           .setColor(0xf59e0b)
           .setTitle(`${heroName} - No Progress`)
-          .setDescription("This hero hasn't been tracked yet. Update your levels on the tracker website!"),
+          .setDescription("This hero hasn't been tracked yet. Update your levels using `/update` or on the tracker website!"),
       ],
     });
     return;
@@ -398,7 +398,7 @@ async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
       }
     )
     .setThumbnail(avatar)
-    .setFooter({ text: `User: ${playerName}` });
+    .setFooter({ text: `User: ${playerName} • Use /update to change levels` });
 
   await interaction.editReply({ embeds: [embed] });
 }
@@ -533,7 +533,7 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
       }
     )
     .setThumbnail(getBadgeForRank(accountRank.rankTitle).squareUrl)
-    .setFooter({ text: `User: ${playerName}` });
+    .setFooter({ text: `User: ${playerName} • Use /update to change levels` });
 
   await interaction.editReply({ embeds: [embed] });
 }
