@@ -250,9 +250,9 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   },
   {
     name: "Storm",
-    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/f/f1/Hero_Icon_Storm.png/revision/latest/scale-to-width-down/256?cb=20250529161147",
-    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/d/d7/Lord_Icon_Storm.png/revision/latest/scale-to-width-down/256?cb=20251101025558",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/4/42/Champion_Icon_Storm_Animated.gif/revision/latest/scale-to-width-down/256?cb=20260222230113",
+    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/6/66/Hero_Icon_Storm.png/revision/latest/scale-to-width-down/150?cb=20250529161147",
+    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/4/46/Lord_Icon_Storm.png/revision/latest/scale-to-width-down/150?cb=20251101025759",
+    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/4/4c/Champion_Icon_Storm_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260222233059",
   },
   {
     name: "The Punisher",

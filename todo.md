@@ -132,3 +132,8 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Uploaded custom webp file to CDN
   - Updated dynamicAvatar URL in heroAvatars.ts
   - All 24 tests passing
+
+## Session 7 - Bug Fixes
+- [x] Fixed Storm missing avatar icon
+  - Updated Storm avatar URLs to use correct wiki resolution (150px)
+  - All 24 tests passing
