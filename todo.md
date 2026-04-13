@@ -340,25 +340,22 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Other heroes show single role icon on top-left
 
 
-## Session 24 - Marvel Rivals API Match History Sync
+## Session 24 - Marvel Rivals API Match History Sync (Deferred - Optional)
 - [ ] Test Marvel Rivals API with user's public profile
-  - Verify match history data structure
-  - Confirm proficiency points (`add_score`) are available
-  - Confirm level-up detection (`new_level` field)
+  - Deferred for future implementation
+  - Lower priority feature
 - [ ] Build match history sync service
-  - Create database schema for match history tracking
-  - Add sync endpoint to fetch latest matches from API
-  - Parse match data and update hero proficiency
+  - Deferred for future implementation
+  - Lower priority feature
 - [ ] Add sync UI to dashboard
-  - Manual "Sync Now" button to pull latest matches
-  - Show sync status and last synced timestamp
-  - Display recent matches with proficiency earned
+  - Deferred for future implementation
+  - Lower priority feature
 - [ ] Set up background sync job (optional)
-  - Auto-sync every 30 minutes for active users
-  - Handle API rate limits gracefully
+  - Deferred for future implementation
+  - Lower priority feature
 - [ ] Test auto-update from zero baseline
-  - Verify heroes update from level 0 to current level
-  - Confirm proficiency points match game data
+  - Deferred for future implementation
+  - Lower priority feature
 
 
 ## Session 25 - Complete Proficiency Rewards Database
@@ -421,7 +418,7 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Badge displays correctly with gradient background
 
 
-## Session 27 - Custom Rank Tier Colors
+## Session 27 - Custom Rank Tier Colors & Discord Embed Cleanup
 - [x] Update account rank card gradients with custom colors
   - Added CSS variables to index.css for all 11 rank tiers
   - Updated Dashboard.tsx to use inline CSS gradients
@@ -437,4 +434,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Test embed colors in Discord bot
   - Discord bot now uses matching custom colors
   - All 24 tests passing
-  - Checkpoint: manus-webdev://dddd5260
+- [x] Clean up Discord profile embed duplicates
+  - Removed duplicate "Heroes Tracked" field
+  - Removed duplicate "Average Level" field
+  - Reorganized layout for better readability
+  - Embed is now more compact
+  - Checkpoint: manus-webdev://48ad399c
