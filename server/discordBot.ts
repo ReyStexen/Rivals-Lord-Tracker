@@ -474,8 +474,23 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
       },
       {
         name: "Account Rank",
-        value: `**${accountRank.level} — ${accountRank.rankTitle}**\n${accountProgressBar} ${accountRank.progressPercent}%\nAvg: ${accountRank.avgLevel.toFixed(1)} → Level ${accountRank.nextLevel}`,
-        inline: false,
+        value: `**${accountRank.level} — ${accountRank.rankTitle}**`,
+        inline: true,
+      },
+      {
+        name: `Progress to Level ${accountRank.nextLevel}`,
+        value: `${accountProgressBar} ${accountRank.progressPercent}%`,
+        inline: true,
+      },
+      {
+        name: "Average Level",
+        value: `${accountRank.avgLevel.toFixed(1)}`,
+        inline: true,
+      },
+      {
+        name: "Heroes Tracked",
+        value: `${accountRank.heroesTracked} / ${accountRank.totalHeroes}`,
+        inline: true,
       }
     )
     .setThumbnail(getBadgeForRank(accountRank.rankTitle).squareUrl)
