@@ -16,9 +16,9 @@ export type HeroAvatarData = {
 export const HERO_AVATARS: HeroAvatarData[] = [
   {
     name: "Adam Warlock",
-    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/f/f7/Hero_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20250529161126",
+    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/3/39/Hero_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20250529161119",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/f/f5/Lord_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20251101023720",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/1/1b/Champion_Icon_Adam_Warlock_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
+    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/8/8d/Champion_Icon_Adam_Warlock_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223002111",
   },
   {
     name: "Angela",

@@ -176,3 +176,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Changed to: https://static.wikia.nocookie.net/marvel-rivals/images/9/9c/Lord_Icon_Mantis.png/revision/latest/scale-to-width-down/256?cb=20251101025007
 - [x] All 24 tests passing
 - [x] Dev server running without errors
+## Session 13 (Continued) - Fixed Adam Warlock Missing Base Icon
+- [x] Updated Adam Warlock's three tier icons with correct wiki URLs
+  - Default (base): https://static.wikia.nocookie.net/marvel-rivals/images/3/39/Hero_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20250529161119
+  - Deluxe (Lord): https://static.wikia.nocookie.net/marvel-rivals/images/f/f5/Lord_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20251101023720
+  - Champion (Dynamic): https://static.wikia.nocookie.net/marvel-rivals/images/8/8d/Champion_Icon_Adam_Warlock_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223002111
+- [x] All 24 tests passing
