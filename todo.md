@@ -198,3 +198,13 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Ultron: Vanguard → Strategist
   - White Fox: Duelist → Strategist
 - [x] All 24 tests passing
+## Session 13 (Continued) - Light/Dark Mode Toggle
+- [x] Added light theme palette to index.css with proper OKLCH colors
+- [x] Created ThemeToggle component for desktop navigation
+- [x] Created ThemeToggleMobile component for mobile navigation
+- [x] Enabled switchable themes in ThemeProvider (App.tsx)
+- [x] Added theme toggle button next to Dashboard in navbar
+- [x] Theme preference persists in localStorage
+- [x] All 24 tests passing
+- [x] Light mode has proper contrast and visibility
+- [x] Dark mode preserved with Marvel Rivals styling

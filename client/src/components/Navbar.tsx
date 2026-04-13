@@ -1,8 +1,51 @@
 import { useAuth } from "@/hooks/useAuth";
+import { useTheme } from "@/contexts/ThemeContext";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
-import { LogOut, Menu, X, Shield } from "lucide-react";
+import { LogOut, Menu, X, Shield, Moon, Sun } from "lucide-react";
 import { useState } from "react";
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={toggleTheme}
+      className="gap-1.5"
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+    >
+      {theme === 'dark' ? (
+        <Sun className="h-4 w-4" />
+      ) : (
+        <Moon className="h-4 w-4" />
+      )}
+    </Button>
+  );
+}
+
+function ThemeToggleMobile() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      onClick={toggleTheme}
+      className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+    >
+      {theme === 'dark' ? (
+        <>
+          <Sun className="h-4 w-4" />
+          <span>Light Mode</span>
+        </>
+      ) : (
+        <>
+          <Moon className="h-4 w-4" />
+          <span>Dark Mode</span>
+        </>
+      )}
+    </button>
+  );
+}
 
 export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
@@ -40,6 +83,7 @@ export default function Navbar() {
                   Dashboard
                 </Button>
               </Link>
+              <ThemeToggle />
               <div className="h-6 w-px bg-border mx-1" />
               <span className="text-sm text-muted-foreground mr-2">
                 {user?.name || user?.openId}
@@ -51,6 +95,7 @@ export default function Navbar() {
             </>
           ) : (
             <>
+              <ThemeToggle />
               <Link href="/login">
                 <Button variant="ghost" size="sm">
                   Sign In
@@ -88,6 +133,9 @@ export default function Navbar() {
                     Dashboard
                   </Button>
                 </Link>
+                <div className="px-3 py-2">
+                  <ThemeToggleMobile />
+                </div>
                 <Button variant="ghost" className="w-full justify-start text-destructive" onClick={handleLogout}>
                   <LogOut className="h-4 w-4 mr-2" />
                   Sign Out
@@ -95,6 +143,9 @@ export default function Navbar() {
               </>
             ) : (
               <>
+                <div className="px-3 py-2">
+                  <ThemeToggleMobile />
+                </div>
                 <Link href="/login" onClick={() => setMobileOpen(false)}>
                   <Button variant="ghost" className="w-full justify-start">
                     Sign In
