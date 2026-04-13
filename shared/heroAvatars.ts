@@ -172,9 +172,9 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   },
   {
     name: "Mantis",
-    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/9/9d/Hero_Icon_Mantis.png/revision/latest/scale-to-width-down/256?cb=20250529161136",
-    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/9/9c/Lord_Icon_Mantis.png/revision/latest/scale-to-width-down/256?cb=20251101025007",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/2/29/Champion_Icon_Mantis_Animated.gif/revision/latest/scale-to-width-down/256?cb=20260223014745",
+    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/d/d1/Hero_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20250529161137",
+    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/9/9c/Lord_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20251101025007",
+    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/2/29/Champion_Icon_Mantis_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223014745",
   },
   {
     name: "Mister Fantastic",

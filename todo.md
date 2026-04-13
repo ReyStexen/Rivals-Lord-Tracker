@@ -182,3 +182,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Deluxe (Lord): https://static.wikia.nocookie.net/marvel-rivals/images/f/f5/Lord_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20251101023720
   - Champion (Dynamic): https://static.wikia.nocookie.net/marvel-rivals/images/8/8d/Champion_Icon_Adam_Warlock_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223002111
 - [x] All 24 tests passing
+## Session 13 (Continued) - Fixed Mantis All 3 Tier Icons
+- [x] Updated Mantis's three tier icons with correct wiki URLs
+  - Default (base): https://static.wikia.nocookie.net/marvel-rivals/images/d/d1/Hero_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20250529161137
+  - Deluxe (Lord): https://static.wikia.nocookie.net/marvel-rivals/images/9/9c/Lord_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20251101025007
+  - Champion (Dynamic): https://static.wikia.nocookie.net/marvel-rivals/images/2/29/Champion_Icon_Mantis_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223014745
+- [x] All 24 tests passing
