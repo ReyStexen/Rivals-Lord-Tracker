@@ -144,3 +144,26 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Update Mantis deluxe avatar with rivalskins.com URL
 - [x] Fix Psylocke champion avatar with correct wiki URL
 - [x] All 24 tests passing
+
+
+## Session 9 - Avatar Loading Fixed
+- [x] Uploaded Adam Warlock and Mantis lord avatars directly to S3 CDN
+- [x] Eliminated external URL dependencies for reliable loading
+- [x] All 24 tests passing
+
+## Session 10 - Cleaner Discord Command UX
+- [x] Removed autocomplete dropdown from /hero command
+- [x] Users now type hero names directly (e.g., /hero Spider-Man or /hero spidey)
+- [x] Fuzzy matching still handles variations
+- [x] All 24 tests passing
+
+## Session 11 - Animated Champion Avatars
+- [x] Updated Discord bot embed to show animated champion avatars for level 50+ heroes
+- [x] Champions get full-size animated avatars, lower ranks show small thumbnails
+- [x] All 24 tests passing
+
+## Session 12 - Fuzzy Matching & Abbreviations
+- [x] Improved fuzzy matching to handle articles (The, A, An)
+- [x] Added comprehensive hero abbreviations (im, sm, bw, etc.)
+- [x] Users can now type "thing" to find "The Thing", "punisher" to find "The Punisher"
+- [x] All 24 tests passing

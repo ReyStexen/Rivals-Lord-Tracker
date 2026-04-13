@@ -25,11 +25,67 @@ function createProgressBar(percent: number, length: number = 10): string {
 }
 
 /**
+ * Common abbreviations for heroes
+ */
+const HERO_ABBREVIATIONS: Record<string, string> = {
+  // Two letter abbreviations
+  "im": "Iron Man",
+  "if": "Iron Fist",
+  "sm": "Spider-Man",
+  "bw": "Black Widow",
+  "bp": "Black Panther",
+  "cm": "Captain America",
+  "cd": "Cloak & Dagger",
+  "dd": "Daredevil",
+  "ds": "Doctor Strange",
+  "eb": "Elsa Bloodstone",
+  "ef": "Emma Frost",
+  "gm": "Groot",
+  "hw": "Hawkeye",
+  "hs": "Hela",
+  "ht": "Human Torch",
+  "jl": "Jeff the Land Shark",
+  "ls": "Luna Snow",
+  "mk": "Moon Knight",
+  "nm": "Namor",
+  "pp": "Peni Parker",
+  "ps": "Psylocke",
+  "rr": "Rocket Raccoon",
+  "rg": "Rogue",
+  "sw": "Scarlet Witch",
+  "sq": "Squirrel Girl",
+  "sl": "Star-Lord",
+  "sr": "Storm",
+  "tp": "The Punisher",
+  "tt": "The Thing",
+  "wf": "White Fox",
+  "ws": "Winter Soldier",
+  "wv": "Wolverine",
+  // Common nicknames
+  "spidey": "Spider-Man",
+  "punisher": "The Punisher",
+  "thing": "The Thing",
+};
+
+/**
  * Fuzzy match a hero name against the input.
  * Handles variations like "spidey", "spider man", "spiderman", "spider-man"
+ * Also handles articles like "The", "A", "An" (e.g., "thing" matches "The Thing")
  */
 function fuzzyMatchHero(input: string): string | null {
   const normalized = input.toLowerCase().trim().replace(/[\s\-]/g, "");
+  
+  // Check abbreviations first
+  if (HERO_ABBREVIATIONS[normalized]) {
+    return HERO_ABBREVIATIONS[normalized];
+  }
+  
+  // Helper to normalize hero names by removing articles
+  const stripArticles = (name: string): string => {
+    return name.toLowerCase().replace(/^(the|a|an)\s+/i, "").replace(/[\s\-]/g, "");
+  };
+  
+  const normalizedWithoutArticles = stripArticles(input);
 
   // First try exact match (case-insensitive)
   const exactMatch = HEROES.find(h => h.name.toLowerCase() === input.toLowerCase());
@@ -52,6 +108,18 @@ function fuzzyMatchHero(input: string): string | null {
     normalized.includes(h.name.toLowerCase().replace(/[\s\-]/g, ""))
   );
   if (reverseMatch) return reverseMatch.name;
+
+  // Try matching without articles (e.g., "thing" matches "The Thing")
+  const noArticlesMatch = HEROES.find(h =>
+    stripArticles(h.name) === normalizedWithoutArticles
+  );
+  if (noArticlesMatch) return noArticlesMatch.name;
+
+  // Try substring match without articles
+  const substringNoArticlesMatch = HEROES.find(h =>
+    stripArticles(h.name).includes(normalizedWithoutArticles)
+  );
+  if (substringNoArticlesMatch) return substringNoArticlesMatch.name;
 
   return null;
 }
