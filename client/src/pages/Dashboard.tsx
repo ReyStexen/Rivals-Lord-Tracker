@@ -188,16 +188,16 @@ export default function Dashboard() {
           {stats.accountRank && (() => {
             const badge = getBadgeForRank(stats.accountRank.rankTitle);
             return (
-              <div className={`p-3 rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur flex items-center gap-3`}>
-                <div className="flex-shrink-0 -ml-1">
+              <div className={`rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur flex items-center gap-3 overflow-hidden`}>
+                <div className="flex-shrink-0 p-3">
                   <img 
                     src={badge.squareUrl} 
                     alt={stats.accountRank.rankTitle}
-                    className="h-16 w-16 object-contain drop-shadow-lg rounded-lg"
+                    className="h-16 w-16 object-contain drop-shadow-lg"
                     onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                   />
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 pr-3">
                   <div className="flex items-baseline gap-2 mb-1">
                     <span className="text-2xl font-bold text-white">{stats.accountRank.level}</span>
                     <span className="text-sm font-semibold text-white/90">{stats.accountRank.rankTitle}</span>
