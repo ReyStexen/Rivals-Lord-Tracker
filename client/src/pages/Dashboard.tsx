@@ -203,13 +203,20 @@ export default function Dashboard() {
                     <span className="text-sm font-semibold text-white/90">{stats.accountRank.rankTitle}</span>
                     <span className="text-xs text-white/60 ml-auto">Avg: {stats.accountRank.avgLevel.toFixed(1)}</span>
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex justify-between text-xs text-white/70 mb-1">
-                      <span>Progress to Level {stats.accountRank.nextLevel}</span>
-                      <span>{stats.accountRank.progressPercent}%</span>
+                  {stats.accountRank.level >= 70 ? (
+                    <div className="flex justify-between text-xs text-white/70">
+                      <span>Max Level</span>
+                      <span>100%</span>
                     </div>
-                    <Progress value={stats.accountRank.progressPercent} className="h-1.5 bg-black/20" />
-                  </div>
+                  ) : (
+                    <div className="space-y-1">
+                      <div className="flex justify-between text-xs text-white/70 mb-1">
+                        <span>Progress to Level {stats.accountRank.nextLevel}</span>
+                        <span>{stats.accountRank.progressPercent}%</span>
+                      </div>
+                      <Progress value={stats.accountRank.progressPercent} className="h-1.5 bg-black/20" />
+                    </div>
+                  )}
                 </div>
               </div>
             );
