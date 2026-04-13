@@ -422,12 +422,12 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
         {/* Progress bar */}
         <div className="space-y-1">
           <Progress
-            value={hero.tierProgressPercent}
+            value={hero.isMaxLevel ? 100 : hero.tierProgressPercent}
             className="h-1.5"
           />
           <div className="flex justify-between text-[10px] text-muted-foreground">
-            <span>{hero.currentXp} XP</span>
-            <span>{hero.tierProgressPercent}%</span>
+            <span>{hero.isMaxLevel ? "MAX LVL" : `${hero.currentXp} XP`}</span>
+            <span>{hero.isMaxLevel ? "100%" : `${hero.tierProgressPercent}%`}</span>
           </div>
         </div>
 
