@@ -332,8 +332,7 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Dev server running cleanly with email integration
 
 ## Session 23 - UI Polish & Bug Fixes
-- [x] Fixed Deadpool hero card to display all three corner icons
-  - Added heart icon (top right) in red
-  - Added shield icon (bottom left) in blue
-  - Added X icon (bottom right) in red
+- [x] Fixed Deadpool hero card to display role icon
+  - Restored role icon display on top-left (X for Duelist)
+  - Removed unwanted heart and bottom corner icons
   - Now consistent with all other hero cards
