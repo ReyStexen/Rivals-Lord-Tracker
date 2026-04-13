@@ -200,7 +200,7 @@ export default function Dashboard() {
               Warrior: "linear-gradient(to right, #c882ee, #c882ee)",
               Elite: "linear-gradient(to right, #e98754, #e98754)",
               Guardian: "linear-gradient(to right, #e380d8, #e380d8)",
-              Champion: "linear-gradient(to right, #f02c41, #fc9900)",
+              Champion: "linear-gradient(to right, #e01a2e, #fc9900)",
             };
             return (
               <div className="rounded-xl backdrop-blur flex items-center gap-0 overflow-hidden" style={{ backgroundImage: colorMap[rankTitle] || colorMap.Agent }}>
