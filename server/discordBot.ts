@@ -478,7 +478,7 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
         inline: false,
       }
     )
-    .setThumbnail(getBadgeForRank(accountRank.rankTitle).iconUrl)
+    .setThumbnail(getBadgeForRank(accountRank.rankTitle).squareUrl)
     .setFooter({ text: `User: ${playerName}` });
 
   await interaction.editReply({ embeds: [embed] });
