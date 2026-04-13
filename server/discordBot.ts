@@ -270,6 +270,13 @@ function buildSlashCommands() {
 
   commands.push(nameCommand.toJSON());
 
+  // /help command - send DM with all commands
+  const helpCommand = new SlashCommandBuilder()
+    .setName("help")
+    .setDescription("Get help with all available commands");
+
+  commands.push(helpCommand.toJSON());
+
   return commands;
 }
 
@@ -795,6 +802,67 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   });
 }
 
+async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
+  // Create help embed with all commands
+  const helpEmbed = new EmbedBuilder()
+    .setColor(0x3b82f6)
+    .setTitle("Rivals Hero Tracker - Commands")
+    .setDescription("Here are all the available commands:")
+    .addFields(
+      {
+        name: "/hero [name] [user]",
+        value: "Check a hero's proficiency level. Leave [user] empty to check your own.",
+        inline: false
+      },
+      {
+        name: "/update [hero] [level] [exp]",
+        value: "Update a hero's level and experience. Requires confirmation.",
+        inline: false
+      },
+      {
+        name: "/name [newname]",
+        value: "Update your display name. Requires confirmation.",
+        inline: false
+      },
+      {
+        name: "/profile [user]",
+        value: "View your or someone else's full profile with all tracked heroes.",
+        inline: false
+      },
+      {
+        name: "/link [your-uid]",
+        value: "Link your Discord account to your tracker profile.",
+        inline: false
+      },
+      {
+        name: "/help",
+        value: "Show this help message.",
+        inline: false
+      }
+    )
+    .setFooter({ text: "Bot made by Rey" });
+
+  // Send as DM
+  try {
+    await interaction.user.send({ embeds: [helpEmbed] });
+    await interaction.editReply({
+      content: "✅ Help message sent to your DMs!",
+      embeds: [],
+      components: []
+    });
+  } catch (error) {
+    console.error("[Discord] Failed to send help DM:", error);
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff0000)
+          .setTitle("Error")
+          .setDescription("Could not send DM. Make sure you have DMs enabled!")
+      ]
+    });
+  }
+}
+
 // ─── Bot Startup ───────────────────────────────────────────────────────────
 
 export async function startDiscordBot() {
@@ -824,6 +892,18 @@ export async function startDiscordBot() {
 
     client.on("ready", () => {
       console.log(`[Discord] Bot logged in as ${client.user?.tag}`);
+      
+      // Set bot description with commands
+      if (client.user) {
+        client.user.setPresence({
+          activities: [
+            {
+              name: "/help for commands | Bot made by Rey",
+              type: 0 // PLAYING
+            }
+          ]
+        }).catch(err => console.error("[Discord] Failed to set presence:", err));
+      }
     });
 
     // ─── SINGLE interaction handler for ALL interaction types ───────────
@@ -905,6 +985,9 @@ export async function startDiscordBot() {
               break;
             case "name":
               await handleNameCommand(interaction);
+              break;
+            case "help":
+              await handleHelpCommand(interaction);
               break;
             default:
               console.warn(`[Discord] Unknown command: ${commandName}`);
