@@ -196,13 +196,21 @@ async function handleHeroCommand(interaction: Interaction) {
     const progressBar = createProgressBar(tierData.levelProgressPercent);
 
     const avatar = getRawHeroAvatarForLevel(heroName, heroProgress.level);
+    const isChampion = heroProgress.level >= 50;
 
     const embed = new EmbedBuilder()
       .setColor(tierColor)
       .setTitle(`${heroName} - ${rankTitle}`)
-      .setDescription(`**Level ${heroProgress.level}** | Role: ${hero.role}`)
-      .setThumbnail(avatar)
-      .addFields(
+      .setDescription(`**Level ${heroProgress.level}** | Role: ${hero.role}`);
+    
+    // Use setImage for champion avatars to show animated versions larger
+    if (isChampion) {
+      embed.setImage(avatar);
+    } else {
+      embed.setThumbnail(avatar);
+    }
+    
+    embed.addFields(
         {
           name: "Progress to Next Tier",
           value: `${progressBar} ${tierData.levelProgressPercent}%`,
