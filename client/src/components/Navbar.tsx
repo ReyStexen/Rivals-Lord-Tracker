@@ -83,6 +83,14 @@ export default function Navbar() {
                   Dashboard
                 </Button>
               </Link>
+              <Link href="/settings">
+                <Button
+                  variant={location === "/settings" ? "secondary" : "ghost"}
+                  size="sm"
+                >
+                  Settings
+                </Button>
+              </Link>
               <ThemeToggle />
               <div className="h-6 w-px bg-border mx-1" />
               <span className="text-sm text-muted-foreground mr-2">
@@ -131,6 +139,11 @@ export default function Navbar() {
                 <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
                   <Button variant="ghost" className="w-full justify-start">
                     Dashboard
+                  </Button>
+                </Link>
+                <Link href="/settings" onClick={() => setMobileOpen(false)}>
+                  <Button variant="ghost" className="w-full justify-start">
+                    Settings
                   </Button>
                 </Link>
                 <div className="px-3 py-2">

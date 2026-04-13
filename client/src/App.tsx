@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import HeroDetail from "./pages/HeroDetail";
+import AccountSettings from "./pages/AccountSettings";
 
 function Router() {
   return (
@@ -17,6 +18,7 @@ function Router() {
       <Route path={"/login"} component={Login} />
       <Route path={"/register"} component={Register} />
       <Route path={"/dashboard"} component={Dashboard} />
+      <Route path={"/settings"} component={AccountSettings} />
       <Route path={"/hero/:heroId"} component={HeroDetail} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />

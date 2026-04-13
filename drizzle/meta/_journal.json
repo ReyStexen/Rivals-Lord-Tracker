@@ -15,6 +15,13 @@
       "when": 1775694027341,
       "tag": "0001_chunky_freak",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1776067359182,
+      "tag": "0002_optimal_malice",
+      "breakpoints": true
     }
   ]
 }

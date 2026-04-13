@@ -224,6 +224,31 @@ export const appRouter = router({
       }),
   }),
 
+  /** Account settings */
+  account: router({
+    updateDisplayName: protectedProcedure
+      .input(
+        z.object({
+          displayName: z.string().min(1, "Display name cannot be empty").max(255),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        try {
+          const updated = await db.updateDisplayName(ctx.user.id, input.displayName);
+          if (!updated) throw new Error("Failed to update display name");
+          return {
+            success: true,
+            displayName: updated.displayName,
+          };
+        } catch (error: any) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: error.message || "Failed to update display name",
+          });
+        }
+      }),
+  }),
+
   /** Public endpoint for Discord bot to query hero progress */
   discord: router({
     getHeroProgress: publicProcedure

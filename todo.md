@@ -208,3 +208,14 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] All 24 tests passing
 - [x] Light mode has proper contrast and visibility
 - [x] Dark mode preserved with Marvel Rivals styling
+## Session 13 (Continued) - Account Settings Page
+- [x] Added displayName field to users table schema
+- [x] Generated and applied database migration
+- [x] Created updateDisplayName helper function in db.ts
+- [x] Added account.updateDisplayName tRPC procedure
+- [x] Created AccountSettings.tsx page component
+- [x] Added /settings route to App.tsx
+- [x] Added Settings link to navbar (desktop and mobile)
+- [x] Settings page allows users to update their display name
+- [x] Display name shows in "Welcome" greeting and navbar
+- [x] All 24 tests passing

@@ -223,3 +223,20 @@ export async function linkDiscordId(userId: number, discordId: string) {
 
   await db.update(users).set({ discordId }).where(eq(users.id, userId));
 }
+
+export async function updateDisplayName(userId: number, displayName: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  if (!displayName || displayName.trim().length === 0) {
+    throw new Error("Display name cannot be empty");
+  }
+
+  const trimmed = displayName.trim();
+  if (trimmed.length > 255) {
+    throw new Error("Display name must be 255 characters or less");
+  }
+
+  await db.update(users).set({ displayName: trimmed }).where(eq(users.id, userId));
+  return getUserById(userId);
+}
