@@ -338,3 +338,41 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Shows Shield icon (blue) for Vanguard
   - Shows Heart icon (pink) for Strategist
   - Other heroes show single role icon on top-left
+
+
+## Session 24 - Marvel Rivals API Match History Sync
+- [ ] Test Marvel Rivals API with user's public profile
+  - Verify match history data structure
+  - Confirm proficiency points (`add_score`) are available
+  - Confirm level-up detection (`new_level` field)
+- [ ] Build match history sync service
+  - Create database schema for match history tracking
+  - Add sync endpoint to fetch latest matches from API
+  - Parse match data and update hero proficiency
+- [ ] Add sync UI to dashboard
+  - Manual "Sync Now" button to pull latest matches
+  - Show sync status and last synced timestamp
+  - Display recent matches with proficiency earned
+- [ ] Set up background sync job (optional)
+  - Auto-sync every 30 minutes for active users
+  - Handle API rate limits gracefully
+- [ ] Test auto-update from zero baseline
+  - Verify heroes update from level 0 to current level
+  - Confirm proficiency points match game data
+
+
+## Session 25 - Complete Proficiency Rewards Database
+- [x] Research complete reward data for all heroes at all levels
+  - Verified 31 reward levels (1, 2, 5, 8, 10, 13, 15, 18, 20, 22, 24, 25, 27, 29, 30, 32, 34, 35, 37, 39, 40, 42, 44, 45, 47, 49, 50, 55, 60, 65, 70)
+  - Includes all reward types: KO Prompts, Nameplates, Titles, Sprays, Badges, Borders, Icons
+  - Includes currency rewards: 100 Unstable Molecules, 100 Units
+- [x] Build comprehensive rewards database in shared/proficiency.ts
+  - Updated LEVEL_REWARDS with complete accurate data
+  - All 24 tests passing
+- [x] Update upcoming rewards logic
+  - getUpcomingRewards() now shows next reward regardless of type
+  - Displays major and minor rewards correctly
+- [x] Verify rewards display on website and Discord
+  - Dev server running cleanly
+  - Dashboard showing correct hero data
+  - Ready for checkpoint
