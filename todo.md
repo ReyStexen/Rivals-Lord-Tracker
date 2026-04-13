@@ -137,3 +137,8 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Fixed Storm missing avatar icon
   - Updated Storm avatar URLs to use correct wiki resolution (150px)
   - All 24 tests passing
+
+## Session 8 - Avatar Updates
+- [x] Update Adam Warlock deluxe avatar with user-provided version
+- [x] Fix The Punisher missing icons (update to 150px resolution)
+- [x] Update Mantis deluxe avatar with user-provided version
