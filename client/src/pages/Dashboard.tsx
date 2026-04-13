@@ -201,7 +201,9 @@ export default function Dashboard() {
                   <div className="flex items-baseline gap-2 mb-1">
                     <span className="text-2xl font-bold text-white">{stats.accountRank.level}</span>
                     <span className="text-sm font-semibold text-white/90">{stats.accountRank.rankTitle}</span>
-                    <span className="text-xs text-white/60 ml-auto">Avg: {stats.accountRank.avgLevel.toFixed(1)}</span>
+                    {stats.accountRank.level < 70 && (
+                      <span className="text-xs text-white/60 ml-auto">Avg: {stats.accountRank.avgLevel.toFixed(1)}</span>
+                    )}
                   </div>
                   {stats.accountRank.level >= 70 ? (
                     <div className="flex justify-between text-xs text-white/70">
