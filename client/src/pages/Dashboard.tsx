@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { getHeroAvatarForLevel, HERO_AVATARS } from "@shared/heroAvatars";
 import { RANK_TIERS } from "@shared/proficiency";
+import { calculateAccountRank, getAccountRankColor } from "@shared/accountProficiency";
 import { toast } from "sonner";
 
 type HeroProgress = {
@@ -108,20 +109,23 @@ export default function Dashboard() {
   }, [heroProgress, search, roleFilter]);
 
   const stats = useMemo(() => {
-    if (!heroProgress) return { totalHeroes: 0, tracked: 0, avgLevel: 0, maxRank: "Agent" };
+    if (!heroProgress) return { totalHeroes: 0, tracked: 0, avgLevel: 0, maxRank: "Agent", accountRank: null };
     const tracked = heroProgress.filter(h => h.hasProgress);
-    const avgLevel = tracked.length > 0
-      ? Math.round(tracked.reduce((sum, h) => sum + h.level, 0) / tracked.length)
+    const avgLevelExact = tracked.length > 0
+      ? tracked.reduce((sum, h) => sum + h.level, 0) / tracked.length
       : 0;
+    const avgLevel = Math.round(avgLevelExact);
     const maxRankIndex = tracked.reduce((max, h) => {
       const idx = RANK_TIERS.findIndex(t => t.name === h.rankTitle);
       return idx > max ? idx : max;
     }, 0);
+    const accountRank = calculateAccountRank(avgLevelExact, tracked.length, heroProgress.length);
     return {
       totalHeroes: heroProgress.length,
       tracked: tracked.length,
       avgLevel,
       maxRank: RANK_TIERS[maxRankIndex]?.name || "Agent",
+      accountRank,
     };
   }, [heroProgress]);
 
@@ -172,12 +176,38 @@ export default function Dashboard() {
           </h1>
           <p className="text-muted-foreground mb-6">Track and update your hero proficiency levels</p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
             <StatCard icon={<Shield className="h-5 w-5 text-primary" />} label="Total Heroes" value={stats.totalHeroes.toString()} />
             <StatCard icon={<Star className="h-5 w-5 text-yellow-500" />} label="Tracking" value={stats.tracked.toString()} />
             <StatCard icon={<ChevronUp className="h-5 w-5 text-green-500" />} label="Avg Level" value={stats.avgLevel.toString()} />
             <StatCard icon={<Trophy className="h-5 w-5 text-amber-500" />} label="Highest Rank" value={stats.maxRank} />
           </div>
+
+          {/* Account Rank */}
+          {stats.accountRank && (
+            <div className={`p-4 rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur`}>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Trophy className="h-5 w-5 text-yellow-400" />
+                    <span className="text-sm font-semibold text-white/90">Account Rank</span>
+                  </div>
+                  <div className="flex items-baseline gap-2 mb-3">
+                    <span className="text-3xl font-bold text-white">{stats.accountRank.level}</span>
+                    <span className="text-lg font-semibold text-white/80">{stats.accountRank.rankTitle}</span>
+                    <span className="text-xs text-white/60 ml-auto">Avg: {stats.accountRank.avgLevel.toFixed(1)}</span>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-xs text-white/70 mb-1">
+                      <span>Progress to Level {stats.accountRank.nextLevel}</span>
+                      <span>{stats.accountRank.progressPercent}%</span>
+                    </div>
+                    <Progress value={stats.accountRank.progressPercent} className="h-2 bg-black/20" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Filters */}

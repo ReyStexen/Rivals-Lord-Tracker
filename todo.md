@@ -376,3 +376,10 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Dev server running cleanly
   - Dashboard showing correct hero data
   - Ready for checkpoint
+
+## Session 18 - Account Proficiency Rank System
+- [x] Create account proficiency calculation system (average of all tracked heroes)
+- [x] Add account rank badge/icon display to website dashboard
+- [x] Add account rank display to Discord bot /profile command
+- [x] Test account proficiency scaling with future hero additions
+- [x] Ensure uniformity between website and Discord bot displays

@@ -3,6 +3,7 @@ import { ENV } from "./_core/env";
 import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
 import { getRawHeroAvatarForLevel } from "../shared/heroAvatars";
+import { calculateAccountRank, getAccountRankColorHex } from "../shared/accountProficiency";
 
 const TIER_COLORS: Record<string, number> = {
   Agent: 0x71717a,
@@ -438,13 +439,21 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
   }
 
   // Calculate stats
-  const avgLevel = Math.round(tracked.reduce((sum, p) => sum + p.level, 0) / tracked.length);
+  const avgLevelExact = tracked.reduce((sum, p) => sum + p.level, 0) / tracked.length;
+  const avgLevel = Math.round(avgLevelExact);
   const maxLevel = Math.max(...tracked.map(p => p.level));
   const maxHeroProgress = tracked.find(p => p.level === maxLevel);
   const maxHero = maxHeroProgress ? HEROES.find(h => h.id === maxHeroProgress.heroId) : null;
+  
+  // Calculate account rank
+  const accountRank = calculateAccountRank(avgLevelExact, tracked.length, HEROES.length);
+  const accountRankColor = getAccountRankColorHex(accountRank.rankTitle);
+  
+  // Create progress bar for account rank
+  const accountProgressBar = createProgressBar(accountRank.progressPercent, 15);
 
   const embed = new EmbedBuilder()
-    .setColor(0x9333ea)
+    .setColor(accountRankColor)
     .setTitle(`${titlePrefix}'s Profile`)
     .addFields(
       {
@@ -460,6 +469,11 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
       {
         name: "Highest Hero",
         value: `${maxHero?.name} (Level ${maxLevel})`,
+        inline: false,
+      },
+      {
+        name: "Account Rank",
+        value: `**${accountRank.level} — ${accountRank.rankTitle}**\n${accountProgressBar} ${accountRank.progressPercent}%\nAvg: ${accountRank.avgLevel.toFixed(1)} → Level ${accountRank.nextLevel}`,
         inline: false,
       }
     )
