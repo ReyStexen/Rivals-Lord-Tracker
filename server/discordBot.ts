@@ -27,6 +27,33 @@ function createProgressBar(percent: number, length: number = 10): string {
 }
 
 /**
+ * Calculate Levenshtein distance between two strings for fuzzy matching
+ */
+function levenshteinDistance(a: string, b: string): number {
+  const matrix: number[][] = [];
+  for (let i = 0; i <= b.length; i++) {
+    matrix[i] = [i];
+  }
+  for (let j = 0; j <= a.length; j++) {
+    matrix[0][j] = j;
+  }
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      if (b.charAt(i - 1) === a.charAt(j - 1)) {
+        matrix[i][j] = matrix[i - 1][j - 1];
+      } else {
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j - 1] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j] + 1
+        );
+      }
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+/**
  * Common abbreviations for heroes
  */
 const HERO_ABBREVIATIONS: Record<string, string> = {
@@ -131,6 +158,18 @@ function fuzzyMatchHero(input: string): string | null {
       return words.some(inputWord => heroWords.some(heroWord => heroWord.includes(inputWord) || inputWord.includes(heroWord)));
     });
     if (wordMatch) return wordMatch.name;
+  }
+
+  // Try Levenshtein distance for typos and close matches
+  const normalizedInput = normalized;
+  const candidates = HEROES.map(h => ({
+    hero: h,
+    distance: levenshteinDistance(normalizedInput, h.name.toLowerCase().replace(/[\s\-]/g, ""))
+  })).filter(c => c.distance <= Math.max(3, Math.floor(normalizedInput.length * 0.3)));
+  
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => a.distance - b.distance);
+    return candidates[0].hero.name;
   }
 
   return null;
