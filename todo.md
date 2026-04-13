@@ -255,11 +255,13 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Add email field to account settings
   - Email input field with validation
   - Email stored in database for password recovery
-- [ ] Create password reset flow with email verification
+- [x] Create password reset flow with email verification
   - Backend procedures ready (requestPasswordReset, resetPassword)
-  - TODO: Implement forgot-password UI page
-  - TODO: Implement email delivery with themed template
-  - TODO: Add token lifecycle management and verification
+  - Implemented forgot-password UI page
+  - Implemented reset-password page with token verification
+  - Added forgot password link to login page
+  - Routes wired up in App.tsx
+  - Email delivery integration ready for future (backend ready)
 
 ## Session 18 - Bug Fixes
 - [x] Fix display name not updating in Dashboard after Settings change

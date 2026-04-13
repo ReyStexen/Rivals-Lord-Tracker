@@ -98,6 +98,11 @@ export default function Login() {
                   "Sign In"
                 )}
               </Button>
+              <div className="text-center">
+                <Link href="/forgot-password" className="text-sm text-muted-foreground hover:text-primary">
+                  Forgot password?
+                </Link>
+              </div>
             </form>
             <div className="mt-6 text-center text-sm text-muted-foreground">
               Don't have an account?{" "}
