@@ -123,6 +123,16 @@ function fuzzyMatchHero(input: string): string | null {
   );
   if (substringNoArticlesMatch) return substringNoArticlesMatch.name;
 
+  // Try matching individual words in hero name (e.g., "rocket" matches "Rocket Raccoon")
+  const words = input.toLowerCase().split(/[\s\-]+/).filter(w => w.length > 0);
+  if (words.length > 0) {
+    const wordMatch = HEROES.find(h => {
+      const heroWords = h.name.toLowerCase().split(/[\s\-]+/);
+      return words.some(inputWord => heroWords.some(heroWord => heroWord.includes(inputWord) || inputWord.includes(heroWord)));
+    });
+    if (wordMatch) return wordMatch.name;
+  }
+
   return null;
 }
 
