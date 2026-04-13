@@ -558,27 +558,57 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
   const level = interaction.options.getInteger("level", true);
   const exp = interaction.options.getInteger("exp") ?? 0;
 
-  // Get user
+  // Defer FIRST before any async work to avoid Discord 3s timeout
+  try {
+    await interaction.deferReply({ flags: 64 });
+  } catch (error) {
+    console.error("[Discord] Failed to defer update reply:", error);
+    return;
+  }
+
+  // Get user after deferring
   const user = await db.getUserByDiscordId(interaction.user.id);
   if (!user) {
-    await safeErrorReply(interaction, "Account Not Found", "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.");
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff0000)
+          .setTitle("Account Not Found")
+          .setDescription("Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.")
+      ]
+    });
     return;
   }
 
   // Fuzzy match hero
   const heroName = fuzzyMatchHero(heroInput);
   if (!heroName) {
-    await safeErrorReply(interaction, "Hero Not Found", `Could not find a hero matching "${heroInput}". Try again with a different name.`);
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff0000)
+          .setTitle("Hero Not Found")
+          .setDescription(`Could not find a hero matching "${heroInput}". Try again with a different name.`)
+      ]
+    });
     return;
   }
 
   const hero = HEROES.find(h => h.name === heroName);
   if (!hero) {
-    await safeErrorReply(interaction, "Hero Not Found", `Could not find hero "${heroName}".`);
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff0000)
+          .setTitle("Hero Not Found")
+          .setDescription(`Could not find hero "${heroName}".`)
+      ]
+    });
     return;
   }
 
   // Create confirmation embed
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
   const confirmEmbed = new EmbedBuilder()
     .setColor(0x9333ea)
     .setTitle("Confirm Update")
@@ -590,8 +620,6 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
     )
     .setThumbnail(getRawHeroAvatarForLevel(hero.name, level));
 
-  // Create buttons
-  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
   const row = new ActionRowBuilder()
     .addComponents(
       new ButtonBuilder()
