@@ -58,18 +58,19 @@ export function calculateAccountRank(
  * Get the account rank badge color based on rank tier
  */
 export function getAccountRankColor(rankTitle: RankTierName): string {
+  // Use CSS variables for custom colors (defined in index.css)
   const TIER_COLORS: Record<RankTierName, string> = {
-    Agent: "from-slate-700 to-slate-500",
-    Knight: "from-slate-600 to-slate-400",
-    Captain: "from-blue-700 to-blue-500",
-    Centurion: "from-blue-600 to-blue-400",
-    Lord: "from-purple-700 to-purple-500",
-    Count: "from-purple-600 to-purple-400",
-    Colonel: "from-amber-700 to-amber-500",
-    Warrior: "from-amber-600 to-amber-400",
-    Elite: "from-orange-600 to-orange-400",
-    Guardian: "from-red-600 to-red-400",
-    Champion: "from-red-700 to-amber-500",
+    Agent: "from-[var(--rank-agent)] to-[var(--rank-agent)]",
+    Knight: "from-[var(--rank-knight)] to-[var(--rank-knight)]",
+    Captain: "from-[var(--rank-captain)] to-[var(--rank-captain)]",
+    Centurion: "from-[var(--rank-centurion)] to-[var(--rank-centurion)]",
+    Lord: "from-[var(--rank-lord)] to-[var(--rank-lord)]",
+    Count: "from-[var(--rank-count)] to-[var(--rank-count)]",
+    Colonel: "from-[var(--rank-colonel)] to-[var(--rank-colonel)]",
+    Warrior: "from-[var(--rank-warrior)] to-[var(--rank-warrior)]",
+    Elite: "from-[var(--rank-elite)] to-[var(--rank-elite)]",
+    Guardian: "from-[var(--rank-guardian)] to-[var(--rank-guardian)]",
+    Champion: "from-[var(--rank-champion-dark)] to-[var(--rank-champion-light)]",
   };
   return TIER_COLORS[rankTitle] || TIER_COLORS.Agent;
 }
@@ -79,17 +80,17 @@ export function getAccountRankColor(rankTitle: RankTierName): string {
  */
 export function getAccountRankColorHex(rankTitle: RankTierName): number {
   const TIER_COLORS: Record<RankTierName, number> = {
-    Agent: 0x71717a,
-    Knight: 0xa1a1aa,
-    Captain: 0x2563eb,
-    Centurion: 0x3b82f6,
-    Lord: 0x9333ea,
-    Count: 0xa855f7,
-    Colonel: 0xd97706,
-    Warrior: 0xf59e0b,
-    Elite: 0xf97316,
-    Guardian: 0xef4444,
-    Champion: 0xeab308,
+    Agent: 0x8f7c5d,
+    Knight: 0xb4c1cb,
+    Captain: 0x93c0c7,
+    Centurion: 0x97bbe8,
+    Lord: 0xd5a85f,
+    Count: 0x92c8cc,
+    Colonel: 0x77aed2,
+    Warrior: 0xc882ee,
+    Elite: 0xe98754,
+    Guardian: 0xe380d8,
+    Champion: 0xfc9900,
   };
   return TIER_COLORS[rankTitle] || TIER_COLORS.Agent;
 }

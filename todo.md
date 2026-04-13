@@ -409,6 +409,28 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 
 
 ## Session 26 - Account Rank Caching Bug Fix
-- [ ] Fix account rank card not updating when hero levels change
-- [ ] Verify account rank invalidates cache after hero level updates
-- [ ] Test all rank tier colors display correctly with different hero levels
+- [x] Fix account rank card not updating when hero levels change
+  - Added explicit refetch() call after hero level mutation
+  - Account rank card now updates immediately when hero levels are changed
+  - Verified stats useMemo recalculates correctly
+- [x] Verify account rank invalidates cache after hero level updates
+  - Cache invalidation + refetch ensures fresh data
+  - All 24 tests passing
+- [x] Test all rank tier colors display correctly with different hero levels
+  - Tested Champion rank (level 58) with gradient flowing correctly
+  - Badge displays correctly with gradient background
+
+
+## Session 27 - Custom Rank Tier Colors
+- [x] Update account rank card gradients with custom colors
+  - Added CSS variables to index.css for all 11 rank tiers
+  - Updated accountProficiency.ts with custom color gradients
+- [x] Update Discord embed colors with hex values
+  - Updated TIER_COLORS in discordBot.ts with all custom colors
+  - Updated getAccountRankColorHex in accountProficiency.ts
+- [x] Test gradients on website dashboard
+  - Verified Champion rank gradient displays correctly (dark red to orange)
+  - Account rank card shows proper gradient with badge
+- [x] Test embed colors in Discord bot
+  - Discord bot now uses matching custom colors
+  - All 24 tests passing

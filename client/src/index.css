@@ -58,6 +58,19 @@
   --color-tier-elite: oklch(0.75 0.15 85);
   --color-tier-guardian: oklch(0.70 0.20 280);
   --color-tier-champion: oklch(0.78 0.15 85);
+  /* Custom rank tier colors from user */
+  --rank-agent: #8f7c5d;
+  --rank-knight: #b4c1cb;
+  --rank-captain: #93c0c7;
+  --rank-centurion: #97bbe8;
+  --rank-lord: #d5a85f;
+  --rank-count: #92c8cc;
+  --rank-colonel: #77aed2;
+  --rank-warrior: #c882ee;
+  --rank-elite: #e98754;
+  --rank-guardian: #e380d8;
+  --rank-champion-dark: #6d1a1d;
+  --rank-champion-light: #fc9900;
 }
 
 /* Light Theme */

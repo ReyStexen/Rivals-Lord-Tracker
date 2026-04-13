@@ -7,17 +7,17 @@ import { calculateAccountRank, getAccountRankColorHex } from "../shared/accountP
 import { getBadgeForRank } from "../shared/accountBadges";
 
 const TIER_COLORS: Record<string, number> = {
-  Agent: 0x71717a,
-  Knight: 0xa1a1aa,
-  Captain: 0x2563eb,
-  Centurion: 0x3b82f6,
-  Lord: 0x9333ea,
-  Count: 0xa855f7,
-  Colonel: 0xd97706,
-  Warrior: 0xf59e0b,
-  Elite: 0xf97316,
-  Guardian: 0xef4444,
-  Champion: 0xeab308,
+  Agent: 0x8f7c5d,
+  Knight: 0xb4c1cb,
+  Captain: 0x93c0c7,
+  Centurion: 0x97bbe8,
+  Lord: 0xd5a85f,
+  Count: 0x92c8cc,
+  Colonel: 0x77aed2,
+  Warrior: 0xc882ee,
+  Elite: 0xe98754,
+  Guardian: 0xe380d8,
+  Champion: 0xfc9900,
 };
 
 function createProgressBar(percent: number, length: number = 10): string {
