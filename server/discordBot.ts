@@ -1,4 +1,4 @@
-import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, Interaction } from "discord.js";
+import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, Interaction, ChatInputCommandInteraction, ButtonInteraction } from "discord.js";
 import { ENV } from "./_core/env";
 import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
@@ -126,7 +126,6 @@ function fuzzyMatchHero(input: string): string | null {
 
 /**
  * Build slash commands for the bot.
- * Uses autocomplete for the hero name option to support all 48 heroes.
  */
 function buildSlashCommands() {
   const commands: any[] = [];
@@ -208,186 +207,159 @@ function buildSlashCommands() {
   return commands;
 }
 
-async function handleHeroCommand(interaction: Interaction) {
-  if (!interaction.isChatInputCommand()) return;
-
-  const heroInput = interaction.options.getString("name", true);
-  const mentionedUser = interaction.options.getUser("user");
-  const uid = interaction.options.getString("uid");
-
-  try {
-    await interaction.deferReply();
-  } catch (error) {
-    console.error("[Discord] Failed to defer reply:", error);
-    return;
-  }
+/**
+ * Safely send an error embed reply. Handles both deferred and non-deferred states.
+ */
+async function safeErrorReply(interaction: ChatInputCommandInteraction, title: string, description: string) {
+  const embed = new EmbedBuilder()
+    .setColor(0xff0000)
+    .setTitle(title)
+    .setDescription(description);
 
   try {
-    // Use fuzzy matching to find the hero
-    const heroName = fuzzyMatchHero(heroInput);
-    if (!heroName) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Hero Not Found")
-            .setDescription(`Could not find a hero matching "${heroInput}". Try a different name!`),
-        ],
-      });
-      return;
-    }
-
-    let user;
-    if (uid) {
-      user = await db.getUserByOpenId(uid);
-    } else if (mentionedUser) {
-      user = await db.getUserByDiscordId(mentionedUser.id);
+    if (interaction.deferred || interaction.replied) {
+      await interaction.editReply({ embeds: [embed] });
     } else {
-      user = await db.getUserByDiscordId(interaction.user.id);
+      await interaction.reply({ embeds: [embed], flags: 64 });
     }
-
-    if (!user) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Account Not Found")
-            .setDescription(
-              mentionedUser
-                ? `No account found for user: **${mentionedUser.username}**`
-                : "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."
-            ),
-        ],
-      });
-      return;
-    }
-
-    const progress = await db.getHeroProgressForUser(user.id);
-    const hero = HEROES.find(h => h.name === heroName);
-    if (!hero) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Hero data not found."),
-        ],
-      });
-      return;
-    }
-    const heroProgress = progress.find(p => p.heroId === hero.id);
-
-    if (!heroProgress) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xf59e0b)
-            .setTitle(`${heroName} - No Progress`)
-            .setDescription("This hero hasn't been tracked yet. Update your levels on the tracker website!"),
-        ],
-      });
-      return;
-    }
-
-    const rankTitle = getRankTitle(heroProgress.level);
-    const tierData = getTierProgress(heroProgress.level, heroProgress.currentXp);
-    const upcomingRewards = getUpcomingRewards(heroProgress.level);
-    const tierColor = TIER_COLORS[rankTitle] || 0xffffff;
-    const progressBar = createProgressBar(tierData.levelProgressPercent);
-
-    const avatar = getRawHeroAvatarForLevel(heroName, heroProgress.level);
-    const isChampion = heroProgress.level >= 50;
-
-    const playerName = user.displayName || user.name || user.openId;
-    const isOwnProgress = !mentionedUser && !uid;
-    const titleSuffix = isOwnProgress ? "" : ` - ${playerName}`;
-
-    const nextReward = upcomingRewards && upcomingRewards.length > 0 ? upcomingRewards[0].reward : "Max Level!";
-    const nextRewardLevel = upcomingRewards && upcomingRewards.length > 0 ? `LV ${upcomingRewards[0].level}` : "N/A";
-    const tierStatus = heroProgress.level >= 70 ? "MAX TIER" : `${rankTitle}`;
-    const tierProgressBar = createProgressBar(tierData.tierProgressPercent);
-
-    const embed = new EmbedBuilder()
-      .setColor(tierColor)
-      .setTitle(`${heroName} — ${rankTitle}${titleSuffix}`)
-      .setDescription(`${playerName}'s ${heroName} proficiency`)
-      .addFields(
-        {
-          name: "Level",
-          value: `${heroProgress.level} / 70`,
-          inline: true,
-        },
-        {
-          name: "Rank",
-          value: rankTitle,
-          inline: true,
-        },
-        {
-          name: "Role",
-          value: hero.role,
-          inline: true,
-        },
-        {
-          name: `Level Progress (${tierData.levelProgressPercent}%)`,
-          value: progressBar,
-          inline: false,
-        },
-        {
-          name: "Current XP",
-          value: `${heroProgress.currentXp.toLocaleString()} XP`,
-          inline: true,
-        },
-        {
-          name: "Next Reward",
-          value: nextReward,
-          inline: true,
-        },
-        {
-          name: `Tier Progress — ${tierStatus}`,
-          value: tierProgressBar,
-          inline: false,
-        },
-        {
-          name: "Status",
-          value: heroProgress.level >= 70 ? "MAX TIER ⭐" : rankTitle,
-          inline: true,
-        },
-        {
-          name: "Upcoming Rewards",
-          value: `${nextRewardLevel}: ${nextReward}`,
-          inline: true,
-        }
-      )
-      .setThumbnail(avatar)
-      .setFooter({ text: `User: ${playerName}` });
-
-    await interaction.editReply({ embeds: [embed] });
-  } catch (error) {
-    console.error("[Discord] Error handling hero command:", error);
-    try {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Failed to retrieve hero data. Please try again."),
-        ],
-      });
-    } catch (replyError) {
-      console.error("[Discord] Failed to send error reply:", replyError);
-    }
+  } catch (err) {
+    console.error("[Discord] Failed to send error reply:", err);
   }
 }
 
-async function handleLinkCommand(interaction: Interaction) {
-  if (!interaction.isChatInputCommand()) return;
+// ─── Command Handlers ──────────────────────────────────────────────────────
 
+async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
+  const heroInput = interaction.options.getString("name", true);
+  const mentionedUser = interaction.options.getUser("user");
+
+  // Use fuzzy matching to find the hero
+  const heroName = fuzzyMatchHero(heroInput);
+  if (!heroName) {
+    await safeErrorReply(interaction, "Hero Not Found", `Could not find a hero matching "${heroInput}". Try a different name!`);
+    return;
+  }
+
+  let user;
+  if (mentionedUser) {
+    user = await db.getUserByDiscordId(mentionedUser.id);
+  } else {
+    user = await db.getUserByDiscordId(interaction.user.id);
+  }
+
+  if (!user) {
+    await safeErrorReply(
+      interaction,
+      "Account Not Found",
+      mentionedUser
+        ? `No account found for user: **${mentionedUser.username}**`
+        : "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."
+    );
+    return;
+  }
+
+  const progress = await db.getHeroProgressForUser(user.id);
+  const hero = HEROES.find(h => h.name === heroName);
+  if (!hero) {
+    await safeErrorReply(interaction, "Error", "Hero data not found.");
+    return;
+  }
+  const heroProgress = progress.find(p => p.heroId === hero.id);
+
+  if (!heroProgress) {
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xf59e0b)
+          .setTitle(`${heroName} - No Progress`)
+          .setDescription("This hero hasn't been tracked yet. Update your levels on the tracker website!"),
+      ],
+    });
+    return;
+  }
+
+  const rankTitle = getRankTitle(heroProgress.level);
+  const tierData = getTierProgress(heroProgress.level, heroProgress.currentXp);
+  const upcomingRewards = getUpcomingRewards(heroProgress.level);
+  const tierColor = TIER_COLORS[rankTitle] || 0xffffff;
+  const progressBar = createProgressBar(tierData.levelProgressPercent);
+
+  const avatar = getRawHeroAvatarForLevel(heroName, heroProgress.level);
+
+  const playerName = user.displayName || user.name || user.openId;
+  const isOwnProgress = !mentionedUser;
+  const titleSuffix = isOwnProgress ? "" : ` - ${playerName}`;
+
+  const nextReward = upcomingRewards && upcomingRewards.length > 0 ? upcomingRewards[0].reward : "Max Level!";
+  const nextRewardLevel = upcomingRewards && upcomingRewards.length > 0 ? `LV ${upcomingRewards[0].level}` : "N/A";
+  const tierStatus = heroProgress.level >= 70 ? "MAX TIER" : `${rankTitle}`;
+  const tierProgressBar = createProgressBar(tierData.tierProgressPercent);
+
+  const embed = new EmbedBuilder()
+    .setColor(tierColor)
+    .setTitle(`${heroName} — ${rankTitle}${titleSuffix}`)
+    .setDescription(`${playerName}'s ${heroName} proficiency`)
+    .addFields(
+      {
+        name: "Level",
+        value: `${heroProgress.level} / 70`,
+        inline: true,
+      },
+      {
+        name: "Rank",
+        value: rankTitle,
+        inline: true,
+      },
+      {
+        name: "Role",
+        value: hero.role,
+        inline: true,
+      },
+      {
+        name: `Level Progress (${tierData.levelProgressPercent}%)`,
+        value: progressBar,
+        inline: false,
+      },
+      {
+        name: "Current XP",
+        value: `${heroProgress.currentXp.toLocaleString()} XP`,
+        inline: true,
+      },
+      {
+        name: "Next Reward",
+        value: nextReward,
+        inline: true,
+      },
+      {
+        name: `Tier Progress — ${tierStatus}`,
+        value: tierProgressBar,
+        inline: false,
+      },
+      {
+        name: "Status",
+        value: heroProgress.level >= 70 ? "MAX TIER ⭐" : rankTitle,
+        inline: true,
+      },
+      {
+        name: "Upcoming Rewards",
+        value: `${nextRewardLevel}: ${nextReward}`,
+        inline: true,
+      }
+    )
+    .setThumbnail(avatar)
+    .setFooter({ text: `User: ${playerName}` });
+
+  await interaction.editReply({ embeds: [embed] });
+}
+
+async function handleLinkCommand(interaction: ChatInputCommandInteraction) {
   const uid = interaction.options.getString("uid", true);
 
+  // Link is ephemeral - defer with ephemeral flag
   try {
-    await interaction.deferReply({ flags: 64 }); // ephemeral
+    await interaction.deferReply({ flags: 64 });
   } catch (error) {
-    console.error("[Discord] Failed to defer reply:", error);
+    console.error("[Discord] Failed to defer link reply:", error);
     return;
   }
 
@@ -421,223 +393,206 @@ async function handleLinkCommand(interaction: Interaction) {
     });
   } catch (error) {
     console.error("[Discord] Link command error:", error);
-    try {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Failed to link your account. Please try again."),
-        ],
-      });
-    } catch (replyError) {
-      console.error("[Discord] Failed to send error reply:", replyError);
-    }
+    await safeErrorReply(interaction, "Error", "Failed to link your account. Please try again.");
   }
 }
 
-async function handleProfileCommand(interaction: Interaction) {
-  if (!interaction.isChatInputCommand()) return;
-
+async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
   const mentionedUser = interaction.options.getUser("user");
 
-  try {
-    await interaction.deferReply();
-  } catch (error) {
-    console.error("[Discord] Failed to defer reply:", error);
+  let user;
+  if (mentionedUser) {
+    user = await db.getUserByDiscordId(mentionedUser.id);
+  } else {
+    user = await db.getUserByDiscordId(interaction.user.id);
+  }
+
+  if (!user) {
+    await safeErrorReply(
+      interaction,
+      "Account Not Found",
+      mentionedUser
+        ? `No account found for user: **${mentionedUser.username}**`
+        : "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."
+    );
     return;
   }
 
-  try {
-    let user;
-    if (mentionedUser) {
-      user = await db.getUserByDiscordId(mentionedUser.id);
-    } else {
-      user = await db.getUserByDiscordId(interaction.user.id);
-    }
+  const progress = await db.getHeroProgressForUser(user.id);
+  const tracked = progress.filter(p => p.level > 1 || p.currentXp > 0);
 
-    if (!user) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Account Not Found")
-            .setDescription(
-              mentionedUser
-                ? `No account found for user: **${mentionedUser.username}**`
-                : "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."
-            ),
-        ],
-      });
-      return;
-    }
+  const playerName = user.displayName || user.name || user.openId;
+  const isOwnProfile = !mentionedUser;
+  const titlePrefix = isOwnProfile ? playerName : playerName;
 
-    const progress = await db.getHeroProgressForUser(user.id);
-    const tracked = progress.filter(p => p.level > 1 || p.currentXp > 0);
-
-    if (tracked.length === 0) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xf59e0b)
-            .setTitle(`${user.name || user.openId}'s Profile`)
-            .setDescription("No hero progress tracked yet. Update your levels on the tracker website!"),
-        ],
-      });
-      return;
-    }
-
-    // Calculate stats
-    const avgLevel = Math.round(tracked.reduce((sum, p) => sum + p.level, 0) / tracked.length);
-    const maxLevel = Math.max(...tracked.map(p => p.level));
-    const maxHeroProgress = tracked.find(p => p.level === maxLevel);
-    const maxHero = maxHeroProgress ? HEROES.find(h => h.id === maxHeroProgress.heroId) : null;
-
-    const playerName = user.displayName || user.name || user.openId;
-    const isOwnProfile = !mentionedUser;
-    const titleSuffix = isOwnProfile ? "'s Profile" : ` - ${playerName}'s Profile`;
-
-    const embed = new EmbedBuilder()
-      .setColor(0x9333ea)
-      .setTitle(`Profile${titleSuffix}`)
-      .addFields(
-        {
-          name: "Heroes Tracked",
-          value: `${tracked.length} / ${HEROES.length}`,
-          inline: true,
-        },
-        {
-          name: "Average Level",
-          value: `${avgLevel}`,
-          inline: true,
-        },
-        {
-          name: "Highest Hero",
-          value: `${maxHero?.name} (Level ${maxLevel})`,
-          inline: false,
-        }
-      );
-
-    await interaction.editReply({ embeds: [embed] });
-  } catch (error) {
-    console.error("[Discord] Profile command error:", error);
-    try {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Failed to retrieve profile. Please try again."),
-        ],
-      });
-    } catch (replyError) {
-      console.error("[Discord] Failed to send error reply:", replyError);
-    }
+  if (tracked.length === 0) {
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xf59e0b)
+          .setTitle(`${titlePrefix}'s Profile`)
+          .setDescription("No hero progress tracked yet. Update your levels on the tracker website!"),
+      ],
+    });
+    return;
   }
+
+  // Calculate stats
+  const avgLevel = Math.round(tracked.reduce((sum, p) => sum + p.level, 0) / tracked.length);
+  const maxLevel = Math.max(...tracked.map(p => p.level));
+  const maxHeroProgress = tracked.find(p => p.level === maxLevel);
+  const maxHero = maxHeroProgress ? HEROES.find(h => h.id === maxHeroProgress.heroId) : null;
+
+  const embed = new EmbedBuilder()
+    .setColor(0x9333ea)
+    .setTitle(`${titlePrefix}'s Profile`)
+    .addFields(
+      {
+        name: "Heroes Tracked",
+        value: `${tracked.length} / ${HEROES.length}`,
+        inline: true,
+      },
+      {
+        name: "Average Level",
+        value: `${avgLevel}`,
+        inline: true,
+      },
+      {
+        name: "Highest Hero",
+        value: `${maxHero?.name} (Level ${maxLevel})`,
+        inline: false,
+      }
+    )
+    .setFooter({ text: `User: ${playerName}` });
+
+  await interaction.editReply({ embeds: [embed] });
 }
 
-async function handleUpdateCommand(interaction: Interaction) {
-  if (!interaction.isChatInputCommand()) return;
-
+async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
   const heroInput = interaction.options.getString("hero", true);
   const level = interaction.options.getInteger("level", true);
   const exp = interaction.options.getInteger("exp") ?? 0;
 
-  try {
-    await interaction.deferReply();
-  } catch (error) {
-    console.error("[Discord] Failed to defer reply:", error);
+  // Get user
+  const user = await db.getUserByDiscordId(interaction.user.id);
+  if (!user) {
+    await safeErrorReply(interaction, "Account Not Found", "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.");
     return;
   }
 
-  try {
+  // Fuzzy match hero
+  const heroName = fuzzyMatchHero(heroInput);
+  if (!heroName) {
+    await safeErrorReply(interaction, "Hero Not Found", `Could not find a hero matching "${heroInput}". Try again with a different name.`);
+    return;
+  }
+
+  const hero = HEROES.find(h => h.name === heroName);
+  if (!hero) {
+    await safeErrorReply(interaction, "Hero Not Found", `Could not find hero "${heroName}".`);
+    return;
+  }
+
+  // Create confirmation embed
+  const confirmEmbed = new EmbedBuilder()
+    .setColor(0x9333ea)
+    .setTitle("Confirm Update")
+    .setDescription(`Are you sure you want to update **${hero.name}**?`)
+    .addFields(
+      { name: "Level", value: `${level}`, inline: true },
+      { name: "Experience", value: `${exp}%`, inline: true },
+      { name: "Role", value: hero.role, inline: true }
+    )
+    .setThumbnail(getRawHeroAvatarForLevel(hero.name, level));
+
+  // Create buttons
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
+  const row = new ActionRowBuilder()
+    .addComponents(
+      new ButtonBuilder()
+        .setCustomId(`update_confirm_${hero.id}_${level}_${exp}`)
+        .setLabel("Yes, Update")
+        .setStyle(ButtonStyle.Success),
+      new ButtonBuilder()
+        .setCustomId("update_cancel")
+        .setLabel("Cancel")
+        .setStyle(ButtonStyle.Danger)
+    ) as any;
+
+  await interaction.editReply({
+    embeds: [confirmEmbed],
+    components: [row as any],
+  });
+}
+
+// ─── Button Handlers ───────────────────────────────────────────────────────
+
+async function handleButtonInteraction(interaction: ButtonInteraction) {
+  const { customId } = interaction;
+
+  if (customId === "update_cancel") {
+    await interaction.update({
+      content: "Update cancelled.",
+      embeds: [],
+      components: [],
+    });
+    return;
+  }
+
+  if (customId.startsWith("update_confirm_")) {
+    const parts = customId.split("_");
+    const heroId = parts[2];
+    const level = parseInt(parts[3]);
+    const exp = parseInt(parts[4]);
+
     // Get user
     const user = await db.getUserByDiscordId(interaction.user.id);
     if (!user) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Account Not Found")
-            .setDescription("Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account."),
-        ],
-      });
-      return;
-    }
-
-    // Fuzzy match hero
-    const heroName = fuzzyMatchHero(heroInput);
-    if (!heroName) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Hero Not Found")
-            .setDescription(`Could not find a hero matching "${heroInput}". Try again with a different name.`),
-        ],
-      });
-      return;
-    }
-
-    const hero = HEROES.find(h => h.name === heroName);
-    if (!hero) {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Hero Not Found")
-            .setDescription(`Could not find hero "${heroName}".`),
-        ],
-      });
-      return;
-    }
-
-    // Create confirmation embed
-    const confirmEmbed = new EmbedBuilder()
-      .setColor(0x9333ea)
-      .setTitle("Confirm Update")
-      .setDescription(`Are you sure you want to update **${hero.name}**?`)
-      .addFields(
-        { name: "Level", value: `${level}`, inline: true },
-        { name: "Experience", value: `${exp}%`, inline: true },
-        { name: "Role", value: hero.role, inline: true }
-      )
-      .setThumbnail(getRawHeroAvatarForLevel(hero.name, level));
-
-    // Create buttons
-    const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
-    const row = new ActionRowBuilder()
-      .addComponents(
-        new ButtonBuilder()
-          .setCustomId(`update_confirm_${hero.id}_${level}_${exp}`)
-          .setLabel("Yes, Update")
-          .setStyle(ButtonStyle.Success),
-        new ButtonBuilder()
-          .setCustomId("update_cancel")
-          .setLabel("Cancel")
-          .setStyle(ButtonStyle.Danger)
-      ) as any;
-
-    await interaction.editReply({
-      embeds: [confirmEmbed],
-      components: [row as any],
-    });
-  } catch (error) {
-    console.error("[Discord] Update command error:", error);
-    try {
-      await interaction.editReply({
+      await interaction.update({
         embeds: [
           new EmbedBuilder()
             .setColor(0xff0000)
             .setTitle("Error")
-            .setDescription("Failed to process update. Please try again."),
+            .setDescription("Account not found. Please link your account first."),
         ],
+        components: [],
       });
-    } catch (replyError) {
-      console.error("[Discord] Failed to send error reply:", replyError);
+      return;
     }
+
+    // Find hero
+    const hero = HEROES.find((h: any) => h.id === heroId);
+    if (!hero) {
+      await interaction.update({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription("Hero not found."),
+        ],
+        components: [],
+      });
+      return;
+    }
+
+    // Update hero progress
+    await db.upsertHeroProgress(user.id, parseInt(heroId), level, exp);
+
+    // Send success message
+    await interaction.update({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0x22c55e)
+          .setTitle("Update Successful")
+          .setDescription(`**${(hero as any).name}** updated to Level ${level} with ${exp}% experience.`)
+          .setThumbnail(getRawHeroAvatarForLevel((hero as any).name, level)),
+      ],
+      components: [],
+    });
   }
 }
+
+// ─── Bot Startup ───────────────────────────────────────────────────────────
 
 export async function startDiscordBot() {
   const token = ENV.discordBotToken;
@@ -668,152 +623,95 @@ export async function startDiscordBot() {
       console.log(`[Discord] Bot logged in as ${client.user?.tag}`);
     });
 
-    // Handle autocomplete interactions
+    // ─── SINGLE interaction handler for ALL interaction types ───────────
     client.on("interactionCreate", async (interaction) => {
+      // Handle autocomplete
       if (interaction.isAutocomplete()) {
-        const focusedOption = interaction.options.getFocused(true);
+        try {
+          const focusedOption = interaction.options.getFocused(true);
+          if (focusedOption.name === "name" || focusedOption.name === "hero") {
+            const input = focusedOption.value.toLowerCase();
+            const matches = HEROES.filter(hero =>
+              hero.name.toLowerCase().replace(/[\s\-]/g, "").includes(input.replace(/[\s\-]/g, ""))
+            ).slice(0, 25);
 
-        if (focusedOption.name === "name") {
-          const input = focusedOption.value.toLowerCase();
+            await interaction.respond(
+              matches.map(hero => ({
+                name: hero.name,
+                value: hero.name,
+              }))
+            );
+          }
+        } catch (err) {
+          // Autocomplete errors are non-critical, just log
+          console.error("[Discord] Autocomplete error:", err);
+        }
+        return;
+      }
 
-          // Filter heroes based on input
-          const matches = HEROES.filter(hero =>
-            hero.name.toLowerCase().replace(/[\s\-]/g, "").includes(input.replace(/[\s\-]/g, ""))
-          ).slice(0, 25); // Discord limits to 25 choices
+      // Handle button interactions
+      if (interaction.isButton()) {
+        try {
+          await handleButtonInteraction(interaction);
+        } catch (error) {
+          console.error("[Discord] Button interaction error:", error);
+          try {
+            await interaction.update({
+              embeds: [
+                new EmbedBuilder()
+                  .setColor(0xff0000)
+                  .setTitle("Error")
+                  .setDescription("Failed to process. Please try again."),
+              ],
+              components: [],
+            });
+          } catch (replyError) {
+            console.error("[Discord] Failed to send button error reply:", replyError);
+          }
+        }
+        return;
+      }
 
-          await interaction.respond(
-            matches.map(hero => ({
-              name: hero.name,
-              value: hero.name,
-            }))
+      // Handle slash commands
+      if (interaction.isChatInputCommand()) {
+        const { commandName } = interaction;
+
+        // Defer reply ONCE here for all commands (except /link which is ephemeral)
+        if (commandName !== "link") {
+          try {
+            await interaction.deferReply();
+          } catch (error) {
+            console.error(`[Discord] Failed to defer reply for /${commandName}:`, error);
+            return; // Can't respond if defer fails
+          }
+        }
+
+        try {
+          switch (commandName) {
+            case "hero":
+              await handleHeroCommand(interaction);
+              break;
+            case "link":
+              await handleLinkCommand(interaction);
+              break;
+            case "profile":
+              await handleProfileCommand(interaction);
+              break;
+            case "update":
+              await handleUpdateCommand(interaction);
+              break;
+            default:
+              console.warn(`[Discord] Unknown command: ${commandName}`);
+          }
+        } catch (error) {
+          console.error(`[Discord] Error handling /${commandName}:`, error);
+          await safeErrorReply(
+            interaction,
+            "Error",
+            "An unexpected error occurred. Please try again later."
           );
         }
-      }
-    });
-
-    client.on("interactionCreate", async (interaction) => {
-      if (!interaction.isChatInputCommand()) return;
-
-      const { commandName } = interaction;
-
-      try {
-        if (commandName === "hero") {
-          await handleHeroCommand(interaction);
-        } else if (commandName === "link") {
-          await handleLinkCommand(interaction);
-        } else if (commandName === "profile") {
-          await handleProfileCommand(interaction);
-        } else if (commandName === "update") {
-          await handleUpdateCommand(interaction);
-        }
-      } catch (error) {
-        console.error(`[Discord] Error handling ${commandName} command:`, error);
-        try {
-          if (!interaction.replied && !interaction.deferred) {
-            await interaction.reply({
-              embeds: [
-                new EmbedBuilder()
-                  .setColor(0xff0000)
-                  .setTitle("Error")
-                  .setDescription("An unexpected error occurred. Please try again later."),
-              ],
-              flags: 64,
-            });
-          } else if (interaction.deferred) {
-            await interaction.editReply({
-              embeds: [
-                new EmbedBuilder()
-                  .setColor(0xff0000)
-                  .setTitle("Error")
-                  .setDescription("An unexpected error occurred. Please try again later."),
-              ],
-            });
-          }
-        } catch (replyError) {
-          console.error("[Discord] Failed to send error reply:", replyError);
-        }
-      }
-    });
-
-    // Handle button interactions
-    client.on("interactionCreate", async (interaction) => {
-      if (!interaction.isButton()) return;
-
-      const { customId } = interaction;
-
-      try {
-        if (customId === "update_cancel") {
-          await interaction.update({
-            content: "Update cancelled.",
-            embeds: [],
-            components: [],
-          });
-        } else if (customId.startsWith("update_confirm_")) {
-          const parts = customId.split("_");
-          const heroId = parts[2];
-          const level = parseInt(parts[3]);
-          const exp = parseInt(parts[4]);
-
-          // Get user
-          const user = await db.getUserByDiscordId(interaction.user.id);
-          if (!user) {
-            await interaction.update({
-              embeds: [
-                new EmbedBuilder()
-                  .setColor(0xff0000)
-                  .setTitle("Error")
-                  .setDescription("Account not found. Please link your account first."),
-              ],
-              components: [],
-            });
-            return;
-          }
-
-          // Find hero
-          const hero = HEROES.find((h: any) => h.id === heroId);
-          if (!hero) {
-            await interaction.update({
-              embeds: [
-                new EmbedBuilder()
-                  .setColor(0xff0000)
-                  .setTitle("Error")
-                  .setDescription("Hero not found."),
-              ],
-              components: [],
-            });
-            return;
-          }
-
-          // Update hero progress
-          await db.upsertHeroProgress(user.id, parseInt(heroId), level, exp);
-
-          // Send success message
-          await interaction.update({
-            embeds: [
-              new EmbedBuilder()
-                .setColor(0x22c55e)
-                .setTitle("Update Successful")
-                .setDescription(`**${(hero as any).name}** updated to Level ${level} with ${exp}% experience.`)
-                .setThumbnail(getRawHeroAvatarForLevel((hero as any).name, level)),
-            ],
-            components: [],
-          });
-        }
-      } catch (error) {
-        console.error("[Discord] Button interaction error:", error);
-        try {
-          await interaction.update({
-            embeds: [
-              new EmbedBuilder()
-                .setColor(0xff0000)
-                .setTitle("Error")
-                .setDescription("Failed to process update. Please try again."),
-            ],
-            components: [],
-          });
-        } catch (replyError) {
-          console.error("[Discord] Failed to send error reply:", replyError);
-        }
+        return;
       }
     });
 

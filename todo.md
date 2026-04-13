@@ -297,3 +297,17 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Added footer with user's display name for additional clarity
   - Maintains fallback to name or UID if displayName not set
   - All 24 tests passing
+
+## Session 21 (Continued) - Discord Bot "Thinking Forever" Fix
+- [x] Refactored Discord bot to use SINGLE interactionCreate listener
+  - Previously had 3 separate listeners (autocomplete, commands, buttons) causing race conditions
+  - Multiple listeners caused double deferReply() calls → "Interaction already acknowledged" errors
+  - Bot would get stuck in "thinking" state indefinitely when deferReply failed silently
+- [x] Moved deferReply() to single centralized location before command dispatch
+  - Only defers once per command, preventing duplicate acknowledgments
+  - /link command handles its own ephemeral defer separately
+- [x] Added safeErrorReply() helper for consistent error handling
+  - Checks interaction state (deferred/replied) before responding
+  - Prevents crashes from trying to reply to already-handled interactions
+- [x] Removed redundant deferReply() calls from individual command handlers
+- [x] All 24 tests passing, TypeScript compilation clean
