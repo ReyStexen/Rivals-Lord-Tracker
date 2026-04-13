@@ -46,3 +46,18 @@ export type HeroProgress = typeof heroProgress.$inferSelect;
 export type InsertHeroProgress = typeof heroProgress.$inferInsert;
 
 // Note: unique index on (userId, heroId) applied via migration
+
+/**
+ * Password reset tokens for email-based password recovery.
+ * Tokens expire after 1 hour.
+ */
+export const passwordResetTokens = mysqlTable("password_reset_tokens", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  token: varchar("token", { length: 255 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+export type InsertPasswordResetToken = typeof passwordResetTokens.$inferInsert;

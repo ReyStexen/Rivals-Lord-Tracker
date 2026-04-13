@@ -240,3 +240,118 @@ export async function updateDisplayName(userId: number, displayName: string) {
   await db.update(users).set({ displayName: trimmed }).where(eq(users.id, userId));
   return getUserById(userId);
 }
+
+/**
+ * Update user's password
+ */
+export async function updatePassword(userId: number, newPassword: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  if (!newPassword || newPassword.length < 8) {
+    throw new Error("Password must be at least 8 characters");
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 10);
+  await db.update(users).set({ passwordHash }).where(eq(users.id, userId));
+  return getUserById(userId);
+}
+
+/**
+ * Update user's email
+ */
+export async function updateEmail(userId: number, email: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  if (!email || !email.includes("@")) {
+    throw new Error("Invalid email address");
+  }
+
+  await db.update(users).set({ email }).where(eq(users.id, userId));
+  return getUserById(userId);
+}
+
+/**
+ * Create a password reset token
+ */
+export async function createPasswordResetToken(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Import at function level to avoid circular deps
+  const { passwordResetTokens } = await import("../drizzle/schema");
+  const crypto = await import("crypto");
+
+  // Generate random token
+  const token = crypto.randomBytes(32).toString("hex");
+  
+  // Token expires in 1 hour
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
+
+  await db.insert(passwordResetTokens).values({
+    userId,
+    token,
+    expiresAt,
+  });
+
+  return token;
+}
+
+/**
+ * Verify and use a password reset token
+ */
+export async function verifyPasswordResetToken(token: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const { passwordResetTokens } = await import("../drizzle/schema");
+
+  const result = await db
+    .select()
+    .from(passwordResetTokens)
+    .where(eq(passwordResetTokens.token, token))
+    .limit(1);
+
+  if (result.length === 0) {
+    return null;
+  }
+
+  const resetToken = result[0];
+
+  // Check if token is expired
+  if (new Date() > resetToken.expiresAt) {
+    return null;
+  }
+
+  return resetToken;
+}
+
+/**
+ * Consume a password reset token (delete it after use)
+ */
+export async function consumePasswordResetToken(token: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const { passwordResetTokens } = await import("../drizzle/schema");
+
+  await db.delete(passwordResetTokens).where(eq(passwordResetTokens.token, token));
+}
+
+/**
+ * Get user by email
+ */
+export async function getUserByEmail(email: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const { users: usersTable } = await import("../drizzle/schema");
+  const result = await db
+    .select()
+    .from(usersTable)
+    .where(eq(usersTable.email, email))
+    .limit(1);
+
+  return result.length > 0 ? result[0] : undefined;
+}

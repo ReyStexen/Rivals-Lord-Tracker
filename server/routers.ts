@@ -247,6 +247,113 @@ export const appRouter = router({
           });
         }
       }),
+
+    updateEmail: protectedProcedure
+      .input(
+        z.object({
+          email: z.string().email("Invalid email address"),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        try {
+          const updated = await db.updateEmail(ctx.user.id, input.email);
+          if (!updated) throw new Error("Failed to update email");
+          return {
+            success: true,
+            email: updated.email,
+          };
+        } catch (error: any) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: error.message || "Failed to update email",
+          });
+        }
+      }),
+
+    changePassword: protectedProcedure
+      .input(
+        z.object({
+          currentPassword: z.string().min(1, "Current password is required"),
+          newPassword: z.string().min(8, "New password must be at least 8 characters"),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        try {
+          const user = await db.getUserById(ctx.user.id);
+          if (!user || !user.passwordHash) {
+            throw new TRPCError({ code: "UNAUTHORIZED", message: "User not found" });
+          }
+
+          const bcrypt = await import("bcryptjs");
+          const isValid = await bcrypt.default.compare(input.currentPassword, user.passwordHash);
+          if (!isValid) {
+            throw new TRPCError({ code: "UNAUTHORIZED", message: "Current password is incorrect" });
+          }
+
+          await db.updatePassword(ctx.user.id, input.newPassword);
+          return { success: true };
+        } catch (error: any) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: error.message || "Failed to change password",
+          });
+        }
+      }),
+
+    requestPasswordReset: publicProcedure
+      .input(
+        z.object({
+          email: z.string().email("Invalid email address"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        try {
+          const user = await db.getUserByEmail(input.email);
+          if (!user) {
+            return { success: true, message: "If email exists, reset link has been sent" };
+          }
+
+          const token = await db.createPasswordResetToken(user.id);
+          const resetUrl = `${process.env.VITE_FRONTEND_URL || "http://localhost:5173"}/reset-password?token=${token}`;
+
+          console.log(`[Password Reset] Reset link for ${input.email}: ${resetUrl}`);
+
+          return { success: true, message: "If email exists, reset link has been sent" };
+        } catch (error: any) {
+          throw new TRPCError({
+            code: "INTERNAL_SERVER_ERROR",
+            message: "Failed to process password reset request",
+          });
+        }
+      }),
+
+    resetPassword: publicProcedure
+      .input(
+        z.object({
+          token: z.string().min(1, "Reset token is required"),
+          newPassword: z.string().min(8, "Password must be at least 8 characters"),
+        })
+      )
+      .mutation(async ({ input }) => {
+        try {
+          const resetToken = await db.verifyPasswordResetToken(input.token);
+          if (!resetToken) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid or expired reset token" });
+          }
+
+          await db.updatePassword(resetToken.userId, input.newPassword);
+          await db.consumePasswordResetToken(input.token);
+
+          return { success: true, message: "Password has been reset successfully" };
+        } catch (error: any) {
+          if (error instanceof TRPCError) throw error;
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: error.message || "Failed to reset password",
+          });
+        }
+      }),
   }),
 
   /** Public endpoint for Discord bot to query hero progress */

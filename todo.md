@@ -243,3 +243,11 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Updated /hero and /profile to require Discord linking
 - [x] Updated embeds to show friend's display name when viewing their profile/hero
 - [x] All 24 tests passing
+
+## Session 17 - Discord Bot & Password Management
+- [ ] Fix champion tier embeds to use champion animated icon instead of lord icon
+  - HOLD: Wiki converts GIFs to WebP format; Discord doesn't animate WebP in embeds
+  - Need to find alternative source for animated GIFs or upload to CDN
+- [ ] Add change password feature to account settings
+- [ ] Add email field to account settings
+- [ ] Create password reset flow with email verification
