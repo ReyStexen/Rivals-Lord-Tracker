@@ -406,3 +406,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Gradient flows from darker to lighter (left to right) for each rank
 - [x] All 24 tests passing
 - [x] Checkpoint saved: manus-webdev://20bd6840
+
+
+## Session 26 - Account Rank Caching Bug Fix
+- [ ] Fix account rank card not updating when hero levels change
+- [ ] Verify account rank invalidates cache after hero level updates
+- [ ] Test all rank tier colors display correctly with different hero levels

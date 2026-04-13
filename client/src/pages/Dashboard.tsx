@@ -93,6 +93,7 @@ export default function Dashboard() {
     onSuccess: (data) => {
       toast.success(`${data.heroName} updated to Level ${data.level} ${data.rankTitle}`);
       utils.heroes.myProgress.invalidate();
+      utils.heroes.myProgress.refetch();
       setEditingHero(null);
     },
     onError: (error) => {
