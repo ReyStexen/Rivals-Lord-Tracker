@@ -188,7 +188,7 @@ export default function Dashboard() {
           {stats.accountRank && (() => {
             const badge = getBadgeForRank(stats.accountRank.rankTitle);
             return (
-              <div className={`rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur flex items-center gap-3 overflow-hidden`}>
+              <div className={`rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} backdrop-blur flex items-center gap-0 overflow-hidden`}>
                 <div className="flex-shrink-0 p-3">
                   <img 
                     src={badge.squareUrl} 
