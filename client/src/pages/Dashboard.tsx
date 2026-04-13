@@ -346,9 +346,24 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
           </div>
         </div>
 
-        {/* Role badge */}
+        {/* Role badge - Top Left */}
         <div className={`absolute top-2 left-2 ${roleColor}`}>
           {ROLE_ICONS[hero.role]}
+        </div>
+
+        {/* Top Right icon - Heart */}
+        <div className="absolute top-2 right-2 text-red-400">
+          <Heart className="h-3.5 w-3.5 fill-current" />
+        </div>
+
+        {/* Bottom Left icon - Shield */}
+        <div className="absolute bottom-2 left-2 text-blue-400">
+          <ShieldCheck className="h-3.5 w-3.5" />
+        </div>
+
+        {/* Bottom Right icon - X */}
+        <div className="absolute bottom-2 right-2 text-red-500">
+          <X className="h-3.5 w-3.5" />
         </div>
       </div>
 
