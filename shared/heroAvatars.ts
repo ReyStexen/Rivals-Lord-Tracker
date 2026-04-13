@@ -17,7 +17,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   {
     name: "Adam Warlock",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/f/f7/Hero_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20250529161126",
-    deluxeAvatar: "https://rivalskins.com/wp-content/uploads/marvel-assets/assets/lord-icons/Adam%20Warlock%20Deluxe%20Avatar.png",
+    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/adam_warlock_lord_4e2c690c.png",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/1/1b/Champion_Icon_Adam_Warlock_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
   },
   {
@@ -173,7 +173,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   {
     name: "Mantis",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/a/ab/Hero_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20250529161138",
-    deluxeAvatar: "https://rivalskins.com/wp-content/uploads/marvel-assets/assets/lord-icons/Mantis%20Deluxe%20Avatar.png",
+    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/mantis_lord_c8a0a445.png",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/0/0d/Champion_Icon_Mantis_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
   },
   {
