@@ -229,7 +229,7 @@ export const appRouter = router({
     updateDisplayName: protectedProcedure
       .input(
         z.object({
-          displayName: z.string().min(1, "Display name cannot be empty").max(255),
+          displayName: z.string().min(1, "Display name cannot be empty").max(28, "Display name must be 28 characters or less"),
         })
       )
       .mutation(async ({ input, ctx }) => {

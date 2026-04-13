@@ -23,17 +23,21 @@ export default function AccountSettings() {
   }, [authLoading, isAuthenticated, setLocation]);
 
   useEffect(() => {
-    if (user?.name) {
+    if (user?.displayName) {
+      setDisplayName(user.displayName);
+    } else if (user?.name) {
       setDisplayName(user.name);
     }
   }, [user]);
 
+  const utils = trpc.useUtils();
   const updateDisplayNameMutation = trpc.account.updateDisplayName.useMutation({
     onSuccess: (data) => {
       toast.success("Display name updated successfully!");
+      setDisplayName(data.displayName || "");
       setIsEditing(false);
-      // Refresh user data
-      window.location.reload();
+      // Invalidate auth query to refresh user data
+      utils.auth.me.invalidate();
     },
     onError: (error) => {
       toast.error(error.message || "Failed to update display name");
@@ -49,7 +53,7 @@ export default function AccountSettings() {
   };
 
   const handleCancel = () => {
-    setDisplayName(user?.name || "");
+    setDisplayName(user?.displayName || user?.name || "");
     setIsEditing(false);
   };
 
@@ -99,10 +103,10 @@ export default function AccountSettings() {
 
                 {!isEditing ? (
                   <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-card">
-                    <div>
-                      <Label className="text-sm text-muted-foreground">Current Display Name</Label>
-                      <p className="text-lg font-medium mt-1">{displayName || user?.openId}</p>
-                    </div>
+                  <div>
+                    <Label className="text-sm text-muted-foreground">Current Display Name</Label>
+                    <p className="text-lg font-medium mt-1">{user?.displayName || user?.name || user?.openId}</p>
+                  </div>
                     <Button
                       onClick={() => setIsEditing(true)}
                       variant="secondary"
@@ -119,11 +123,11 @@ export default function AccountSettings() {
                         value={displayName}
                         onChange={(e) => setDisplayName(e.target.value)}
                         placeholder="Enter your display name"
-                        maxLength={255}
+                        maxLength={28}
                         disabled={updateDisplayNameMutation.isPending}
                       />
                       <p className="text-xs text-muted-foreground">
-                        {displayName.length}/255 characters
+                        {displayName.length}/28 characters
                       </p>
                     </div>
                     <div className="flex gap-2">

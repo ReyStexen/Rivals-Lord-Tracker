@@ -10,8 +10,8 @@ export const users = mysqlTable("users", {
   /** Marvel Rivals UID — used as the username for login */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
-  /** Display name shown in UI (e.g., "Welcome, [displayName]") */
-  displayName: varchar("displayName", { length: 255 }),
+  /** Display name shown in UI (e.g., "Welcome, [displayName]") - max 28 characters */
+  displayName: varchar("displayName", { length: 28 }),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
   /** bcrypt-hashed password */

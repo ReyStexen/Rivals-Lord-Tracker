@@ -226,3 +226,12 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Updated embed to show friend's display name when viewing their progress
 - [x] All 24 tests passing
 - [x] Dev server restarted and running
+
+## Session 15 - Display Name Fix
+- [x] Reduced displayName max length to 28 characters in schema
+- [x] Applied database migration for column length change
+- [x] Updated tRPC validation to max 28 characters
+- [x] Fixed AccountSettings mutation to use displayName field
+- [x] Fixed mutation to properly invalidate auth cache and refresh UI
+- [x] Updated character counter to show /28 instead of /255
+- [x] All 24 tests passing
