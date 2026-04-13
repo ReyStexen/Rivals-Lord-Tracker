@@ -268,3 +268,15 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Dashboard was showing user?.name instead of user?.displayName
   - Fixed to prioritize displayName over name
   - All 24 tests passing
+
+
+## Session 19 - Discord /update Command
+- [x] Add /update command to Discord bot for quick hero updates
+  - Parameters: hero (required), level (required), exp (optional)
+  - Allow users to update hero levels without visiting website
+  - Fuzzy hero name matching (same as /hero command)
+  - Confirmation embed with Yes/No buttons before updating
+  - Validation for level ranges (1-50)
+  - Optional exp parameter for experience tracking
+  - Button handlers for Yes (update) and No (cancel)
+  - All 24 tests passing
