@@ -196,13 +196,13 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   },
   {
     name: "Peni Parker",
-    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/c/c8/Hero_Icon_Peni_Parker.png/revision/latest/scale-to-width-down/256?cb=20250529161140",
+    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/peni_parker_496d65c4.png",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/7/79/Lord_Icon_Peni_Parker.png/revision/latest/scale-to-width-down/256?cb=20251101025235",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/1/1f/Champion_Icon_Peni_Parker_Animated.gif",
   },
   {
     name: "Phoenix",
-    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/5/53/Hero_Icon_Phoenix.png/revision/latest/scale-to-width-down/150?cb=20250716005512",
+    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/phoenix_a7dd5c74.png",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/5/52/Lord_Icon_Phoenix.png/revision/latest/scale-to-width-down/150?cb=20251101025401",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/6/6c/Champion_Icon_Phoenix_Animated.gif",
   },
@@ -238,7 +238,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   },
   {
     name: "Squirrel Girl",
-    defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/1/1d/Hero_Icon_Squirrel_Girl.png/revision/latest/scale-to-width-down/150?cb=20250529161145",
+    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/squirrel_girl_02586e02.png",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/2/2a/Lord_Icon_Squirrel_Girl.png/revision/latest/scale-to-width-down/150?cb=20251101025724",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/5/5b/Champion_Icon_Squirrel_Girl_Animated.gif",
   },
