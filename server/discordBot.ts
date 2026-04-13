@@ -675,12 +675,59 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
       components: [],
     });
   }
+
+  if (customId === "name_cancel") {
+    await interaction.update({
+      content: "Name change cancelled.",
+      embeds: [],
+      components: [],
+    });
+    return;
+  }
+
+  if (customId.startsWith("name_confirm_")) {
+    const parts = customId.split("_");
+    const userId = parts[2];
+    const encodedName = parts.slice(3).join("_");
+    const newName = Buffer.from(encodedName, "base64").toString();
+
+    // Get user
+    const user = await db.getUserByDiscordId(interaction.user.id);
+    if (!user) {
+      await interaction.update({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription("Account not found. Please link your account first."),
+        ],
+        components: [],
+      });
+      return;
+    }
+
+    // Update display name
+    await db.updateDisplayName(user.id, newName);
+
+    // Send success message
+    await interaction.update({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0x22c55e)
+          .setTitle("Name Changed Successfully")
+          .setDescription(`Your display name has been updated to **${newName}**!`)
+          .addFields(
+            { name: "New Name", value: newName, inline: true }
+          ),
+      ],
+      components: [],
+    });
+  }
 }
 
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
-  // Get user
   const user = await db.getUserByDiscordId(interaction.user.id);
   if (!user) {
     await safeErrorReply(interaction, "Account Not Found", "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.");
@@ -688,27 +735,39 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   }
 
   try {
-    // Update display name in database
-    await db.updateDisplayName(user.id, newName);
-
-    // Get website settings URL
-    const settingsUrl = `${process.env.VITE_FRONTEND_FORGE_API_URL || 'https://rivalstracker.vip'}/settings`;
-
-    const embed = new EmbedBuilder()
-      .setColor(0x22c55e)
-      .setTitle("Display Name Updated")
-      .setDescription(`Your display name has been updated to **${newName}**!`)
-      .addFields(
-        { name: "New Name", value: newName, inline: true },
-        { name: "Previous Name", value: user.displayName || user.name || "(not set)", inline: true }
-      )
-      .setFooter({ text: "You can also manage your profile on the website" });
-
-    await interaction.reply({ embeds: [embed], flags: 64 });
+    await interaction.deferReply({ flags: 64 });
   } catch (error) {
-    console.error("[Discord] Error updating name:", error);
-    await safeErrorReply(interaction, "Error", "Failed to update display name. Please try again later.");
+    console.error("[Discord] Failed to defer name reply:", error);
+    return;
   }
+
+  const confirmEmbed = new EmbedBuilder()
+    .setColor(0x3b82f6)
+    .setTitle("Confirm Name Change")
+    .setDescription(`Are you sure you want to change your display name?`)
+    .addFields(
+      { name: "Current Name", value: user.displayName || user.name || "(not set)", inline: true },
+      { name: "New Name", value: newName, inline: true }
+    );
+
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
+  const encodedName = Buffer.from(newName).toString("base64");
+  const row = new ActionRowBuilder()
+    .addComponents(
+      new ButtonBuilder()
+        .setCustomId(`name_confirm_${user.id}_${encodedName}`)
+        .setLabel("Yes, Change Name")
+        .setStyle(ButtonStyle.Success),
+      new ButtonBuilder()
+        .setCustomId("name_cancel")
+        .setLabel("Cancel")
+        .setStyle(ButtonStyle.Danger)
+    ) as any;
+
+  await interaction.editReply({
+    embeds: [confirmEmbed],
+    components: [row as any],
+  });
 }
 
 // ─── Bot Startup ───────────────────────────────────────────────────────────

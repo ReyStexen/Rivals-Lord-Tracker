@@ -1,0 +1,48 @@
+async function handleNameCommand(interaction: ChatInputCommandInteraction) {
+  const newName = interaction.options.getString("newname", true);
+
+  // Get user
+  const user = await db.getUserByDiscordId(interaction.user.id);
+  if (!user) {
+    await safeErrorReply(interaction, "Account Not Found", "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.");
+    return;
+  }
+
+  // Defer the reply
+  try {
+    await interaction.deferReply({ flags: 64 });
+  } catch (error) {
+    console.error("[Discord] Failed to defer name reply:", error);
+    return;
+  }
+
+  // Create confirmation embed
+  const confirmEmbed = new EmbedBuilder()
+    .setColor(0x3b82f6)
+    .setTitle("Confirm Name Change")
+    .setDescription(`Are you sure you want to change your display name?`)
+    .addFields(
+      { name: "Current Name", value: user.displayName || user.name || "(not set)", inline: true },
+      { name: "New Name", value: newName, inline: true }
+    );
+
+  // Create buttons
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
+  const encodedName = Buffer.from(newName).toString("base64");
+  const row = new ActionRowBuilder()
+    .addComponents(
+      new ButtonBuilder()
+        .setCustomId(`name_confirm_${user.id}_${encodedName}`)
+        .setLabel("Yes, Change Name")
+        .setStyle(ButtonStyle.Success),
+      new ButtonBuilder()
+        .setCustomId("name_cancel")
+        .setLabel("Cancel")
+        .setStyle(ButtonStyle.Danger)
+    ) as any;
+
+  await interaction.editReply({
+    embeds: [confirmEmbed],
+    components: [row as any],
+  });
+}
