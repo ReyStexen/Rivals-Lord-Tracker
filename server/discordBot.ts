@@ -190,10 +190,10 @@ function buildSlashCommands() {
     .addIntegerOption(option =>
       option
         .setName("level")
-        .setDescription("Hero proficiency level (1-50)")
+        .setDescription("Hero proficiency level (1-70)")
         .setRequired(true)
         .setMinValue(1)
-        .setMaxValue(50)
+        .setMaxValue(70)
     )
     .addIntegerOption(option =>
       option
