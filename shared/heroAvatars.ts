@@ -210,7 +210,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
     name: "Psylocke",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/a/a2/Hero_Icon_Psylocke.png/revision/latest/scale-to-width-down/150?cb=20250529161141",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/3/3f/Lord_Icon_Psylocke.png/revision/latest/scale-to-width-down/150?cb=20251101025418",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/0/0c/Champion_Icon_Psylocke_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
+    dynamicAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Champion_Icon_Psylocke_Animated_436f395d.webp",
   },
   {
     name: "Rocket Raccoon",

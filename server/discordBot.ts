@@ -1,4 +1,4 @@
-import { Client, GatewayIntentBits, REST, Routes, SlashCommandBuilder, EmbedBuilder, type Interaction } from "discord.js";
+import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, Interaction } from "discord.js";
 import { ENV } from "./_core/env";
 import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
@@ -25,24 +25,54 @@ function createProgressBar(percent: number, length: number = 10): string {
 }
 
 /**
- * Build slash commands for every hero in the game.
- * Format: /heroname [user_uid]
+ * Fuzzy match a hero name against the input.
+ * Handles variations like "spidey", "spider man", "spiderman", "spider-man"
+ */
+function fuzzyMatchHero(input: string): string | null {
+  const normalized = input.toLowerCase().trim().replace(/[\s\-]/g, "");
+
+  // First try exact match (case-insensitive)
+  const exactMatch = HEROES.find(h => h.name.toLowerCase() === input.toLowerCase());
+  if (exactMatch) return exactMatch.name;
+
+  // Try normalized match (remove spaces and hyphens)
+  const normalizedMatch = HEROES.find(
+    h => h.name.toLowerCase().replace(/[\s\-]/g, "") === normalized
+  );
+  if (normalizedMatch) return normalizedMatch.name;
+
+  // Try substring match
+  const substringMatch = HEROES.find(h =>
+    h.name.toLowerCase().replace(/[\s\-]/g, "").includes(normalized)
+  );
+  if (substringMatch) return substringMatch.name;
+
+  // Try reverse - check if input is contained in hero name
+  const reverseMatch = HEROES.find(h =>
+    normalized.includes(h.name.toLowerCase().replace(/[\s\-]/g, ""))
+  );
+  if (reverseMatch) return reverseMatch.name;
+
+  return null;
+}
+
+/**
+ * Build slash commands for the bot.
+ * Uses autocomplete for the hero name option to support all 48 heroes.
  */
 function buildSlashCommands() {
   const commands: any[] = [];
 
-  // /hero command with hero name as a required option
+  // /hero command with autocomplete for all heroes
   const heroCommand = new SlashCommandBuilder()
     .setName("hero")
     .setDescription("Check a hero's proficiency level")
     .addStringOption(option =>
       option
         .setName("name")
-        .setDescription("Hero name (e.g., Namor, Spider-Man)")
+        .setDescription("Hero name (e.g., Namor, Spider-Man, Spidey)")
         .setRequired(true)
-        .addChoices(
-          ...HEROES.slice(0, 25).map(h => ({ name: h.name, value: h.name.toLowerCase() }))
-        )
+        .setAutocomplete(true)
     )
     .addStringOption(option =>
       option
@@ -52,30 +82,6 @@ function buildSlashCommands() {
     );
 
   commands.push(heroCommand.toJSON());
-
-  // /hero2 for the rest of the heroes (Discord limits choices to 25)
-  if (HEROES.length > 25) {
-    const heroCommand2 = new SlashCommandBuilder()
-      .setName("hero2")
-      .setDescription("Check a hero's proficiency level (more heroes)")
-      .addStringOption(option =>
-        option
-          .setName("name")
-          .setDescription("Hero name")
-          .setRequired(true)
-          .addChoices(
-            ...HEROES.slice(25).map(h => ({ name: h.name, value: h.name.toLowerCase() }))
-          )
-      )
-      .addStringOption(option =>
-        option
-          .setName("uid")
-          .setDescription("Player UID (uses your linked account if not provided)")
-          .setRequired(false)
-      );
-
-    commands.push(heroCommand2.toJSON());
-  }
 
   // /link command to link Discord account to tracker
   const linkCommand = new SlashCommandBuilder()
@@ -109,7 +115,7 @@ function buildSlashCommands() {
 async function handleHeroCommand(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
 
-  const heroName = interaction.options.getString("name", true);
+  const heroInput = interaction.options.getString("name", true);
   const uid = interaction.options.getString("uid");
 
   try {
@@ -120,6 +126,20 @@ async function handleHeroCommand(interaction: Interaction) {
   }
 
   try {
+    // Use fuzzy matching to find the hero
+    const heroName = fuzzyMatchHero(heroInput);
+    if (!heroName) {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Hero Not Found")
+            .setDescription(`Could not find a hero matching "${heroInput}". Try a different name!`),
+        ],
+      });
+      return;
+    }
+
     let user;
     if (uid) {
       user = await db.getUserByOpenId(uid);
@@ -143,97 +163,74 @@ async function handleHeroCommand(interaction: Interaction) {
       return;
     }
 
-    const hero = HEROES.find(h => h.name.toLowerCase() === heroName.toLowerCase());
+    const progress = await db.getHeroProgressForUser(user.id);
+    const hero = HEROES.find(h => h.name === heroName);
     if (!hero) {
       await interaction.editReply({
         embeds: [
           new EmbedBuilder()
             .setColor(0xff0000)
-            .setTitle("Hero Not Found")
-            .setDescription(`Could not find hero: **${heroName}**`),
+            .setTitle("Error")
+            .setDescription("Hero data not found."),
+        ],
+      });
+      return;
+    }
+    const heroProgress = progress.find(p => p.heroId === hero.id);
+
+    if (!heroProgress) {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xf59e0b)
+            .setTitle(`${heroName} - No Progress`)
+            .setDescription("This hero hasn't been tracked yet. Update your levels on the tracker website!"),
         ],
       });
       return;
     }
 
-    const progress = await db.getHeroProgressForUserAndHero(user.id, hero.id);
-    const level = progress?.level ?? 1;
-    const currentXp = progress?.currentXp ?? 0;
-    const tierInfo = getTierProgress(level, currentXp);
-    const upcomingRewards = getUpcomingRewards(level, 2);
-    const avatarUrl = getRawHeroAvatarForLevel(hero.name, level);
+    const rankTitle = getRankTitle(heroProgress.level);
+    const tierData = getTierProgress(heroProgress.level, heroProgress.currentXp);
+    const upcomingRewards = getUpcomingRewards(heroProgress.level);
+    const tierColor = TIER_COLORS[rankTitle] || 0xffffff;
+    const progressBar = createProgressBar(tierData.levelProgressPercent);
+
+    const avatar = getRawHeroAvatarForLevel(heroName, heroProgress.level);
 
     const embed = new EmbedBuilder()
-      .setColor(TIER_COLORS[tierInfo.rankTitle] || 0x71717a)
-      .setTitle(`${hero.name} — ${tierInfo.rankTitle}`)
-      .setDescription(`**${user.name || user.openId}**'s ${hero.name} proficiency`)
+      .setColor(tierColor)
+      .setTitle(`${heroName} - ${rankTitle}`)
+      .setDescription(`**Level ${heroProgress.level}** | Role: ${hero.role}`)
+      .setThumbnail(avatar)
       .addFields(
         {
-          name: "Level",
-          value: `**${level}** / 70`,
-          inline: true,
-        },
-        {
-          name: "Rank",
-          value: `**${tierInfo.rankTitle}**`,
-          inline: true,
-        },
-        {
-          name: "Role",
-          value: hero.role,
-          inline: true,
-        },
-        {
-          name: `Level Progress (${tierInfo.levelProgressPercent}%)`,
-          value: `${createProgressBar(tierInfo.levelProgressPercent)} ${currentXp}/${tierInfo.xpForThisLevel} XP`,
+          name: "Progress to Next Tier",
+          value: `${progressBar} ${tierData.levelProgressPercent}%`,
           inline: false,
         },
         {
-          name: `Tier Progress — ${tierInfo.rankTitle} (${tierInfo.tierProgressPercent}%)`,
-          value: createProgressBar(tierInfo.tierProgressPercent),
-          inline: false,
+          name: "Current XP",
+          value: `${heroProgress.currentXp.toLocaleString()} XP`,
+          inline: true,
+        },
+        {
+          name: "Next Reward",
+          value: upcomingRewards && upcomingRewards.length > 0 ? upcomingRewards[0].reward : "Max Level!",
+          inline: true,
         }
       );
 
-    if (tierInfo.nextTier) {
-      embed.addFields({
-        name: "Next Tier",
-        value: `**${tierInfo.nextTier.name}** in ${tierInfo.levelsToNextTier} level${tierInfo.levelsToNextTier !== 1 ? "s" : ""}`,
-        inline: true,
-      });
-    } else {
-      embed.addFields({
-        name: "Status",
-        value: tierInfo.isMaxLevel ? "**MAX LEVEL** 🏆" : "**MAX TIER** ⭐",
-        inline: true,
-      });
-    }
-
-    if (upcomingRewards.length > 0) {
-      embed.addFields({
-        name: "Upcoming Rewards",
-        value: upcomingRewards.map(r => `LV ${r.level}: ${r.reward}`).join("\n"),
-        inline: true,
-      });
-    }
-
-    if (avatarUrl) {
-      embed.setThumbnail(avatarUrl);
-    }
-
-    embed.setFooter({ text: "Rivals Proficiency Tracker" });
-    embed.setTimestamp();
-
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {
-    console.error("[Discord] Hero command error:", error);
+    console.error("[Discord] Error handling hero command:", error);
     try {
       await interaction.editReply({
         embeds: [
           new EmbedBuilder()
             .setColor(0xff0000)
             .setTitle("Error")
-            .setDescription("Something went wrong. Please try again later."),
+            .setDescription("Failed to retrieve hero data. Please try again."),
         ],
       });
     } catch (replyError) {
@@ -350,35 +347,32 @@ async function handleProfileCommand(interaction: Interaction) {
       return;
     }
 
-    // Sort by level descending
-    tracked.sort((a, b) => b.level - a.level || b.currentXp - a.currentXp);
-    const top5 = tracked.slice(0, 5);
-
-    const avgLevel = Math.round(tracked.reduce((sum, h) => sum + h.level, 0) / tracked.length);
+    // Calculate stats
+    const avgLevel = Math.round(tracked.reduce((sum, p) => sum + p.level, 0) / tracked.length);
+    const maxLevel = Math.max(...tracked.map(p => p.level));
+    const maxHeroProgress = tracked.find(p => p.level === maxLevel);
+    const maxHero = maxHeroProgress ? HEROES.find(h => h.id === maxHeroProgress.heroId) : null;
 
     const embed = new EmbedBuilder()
-      .setColor(0xef4444)
-      .setTitle(`${user.name || user.openId}'s Proficiency Profile`)
+      .setColor(0x9333ea)
+      .setTitle(`${user.name || user.openId}'s Profile`)
       .addFields(
-        { name: "Heroes Tracked", value: `**${tracked.length}**`, inline: true },
-        { name: "Average Level", value: `**${avgLevel}**`, inline: true },
-        { name: "Highest Rank", value: `**${getRankTitle(top5[0].level)}**`, inline: true },
+        {
+          name: "Heroes Tracked",
+          value: `${tracked.length} / ${HEROES.length}`,
+          inline: true,
+        },
+        {
+          name: "Average Level",
+          value: `${avgLevel}`,
+          inline: true,
+        },
+        {
+          name: "Highest Hero",
+          value: `${maxHero?.name} (Level ${maxLevel})`,
+          inline: false,
+        }
       );
-
-    const topHeroesText = top5.map(p => {
-      const hero = HEROES.find(h => h.id === p.heroId);
-      const rank = getRankTitle(p.level);
-      return `**${hero?.name || "Unknown"}** — LV ${p.level} (${rank})`;
-    }).join("\n");
-
-    embed.addFields({
-      name: "Top Heroes",
-      value: topHeroesText,
-      inline: false,
-    });
-
-    embed.setFooter({ text: "Rivals Proficiency Tracker" });
-    embed.setTimestamp();
 
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {
@@ -389,7 +383,7 @@ async function handleProfileCommand(interaction: Interaction) {
           new EmbedBuilder()
             .setColor(0xff0000)
             .setTitle("Error")
-            .setDescription("Something went wrong. Please try again later."),
+            .setDescription("Failed to retrieve profile. Please try again."),
         ],
       });
     } catch (replyError) {
@@ -427,13 +421,36 @@ export async function startDiscordBot() {
       console.log(`[Discord] Bot logged in as ${client.user?.tag}`);
     });
 
+    // Handle autocomplete interactions
+    client.on("interactionCreate", async (interaction) => {
+      if (interaction.isAutocomplete()) {
+        const focusedOption = interaction.options.getFocused(true);
+
+        if (focusedOption.name === "name") {
+          const input = focusedOption.value.toLowerCase();
+
+          // Filter heroes based on input
+          const matches = HEROES.filter(hero =>
+            hero.name.toLowerCase().replace(/[\s\-]/g, "").includes(input.replace(/[\s\-]/g, ""))
+          ).slice(0, 25); // Discord limits to 25 choices
+
+          await interaction.respond(
+            matches.map(hero => ({
+              name: hero.name,
+              value: hero.name,
+            }))
+          );
+        }
+      }
+    });
+
     client.on("interactionCreate", async (interaction) => {
       if (!interaction.isChatInputCommand()) return;
 
       const { commandName } = interaction;
 
       try {
-        if (commandName === "hero" || commandName === "hero2") {
+        if (commandName === "hero") {
           await handleHeroCommand(interaction);
         } else if (commandName === "link") {
           await handleLinkCommand(interaction);

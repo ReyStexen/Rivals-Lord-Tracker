@@ -117,3 +117,18 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - All 24 tests passing
 
 ## Final Status: ✅ COMPLETE AND READY TO PUBLISH
+
+## Feature Requests (Session 5)
+- [x] Improve Discord bot hero command with autocomplete for all 48 heroes
+  - [x] Combine /hero and /hero2 into single /hero command
+  - [x] Add autocomplete to show all heroes as users type
+  - [x] Allow users to search by hero name (e.g., "Spider-Man", "Iron Man")
+  - [x] Add fuzzy matching for flexible input (spidey, spider man, spiderman, spider-man all work)
+  - [x] All 24 tests passing
+
+## Session 6 Updates
+- [x] Improved Discord bot /hero command with autocomplete for all 48 heroes
+- [x] Updated Psylocke dynamic avatar with higher quality version (user-provided)
+  - Uploaded custom webp file to CDN
+  - Updated dynamicAvatar URL in heroAvatars.ts
+  - All 24 tests passing
