@@ -324,8 +324,8 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
           <img
             src={avatarUrl}
             alt={hero.heroName}
-            className={`w-full h-full object-contain rounded-lg ${
-              isChampion ? "drop-shadow-[0_0_12px_rgba(234,179,8,0.3)]" : ""
+            className={`w-full h-full object-contain object-center rounded-lg ${
+              isChampion ? "drop-shadow-[0_0_12px_rgba(234,179,8,0.3)]": ""
             }`}
             loading="lazy"
             onError={(e) => {
@@ -334,8 +334,9 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
             }}
           />
         ) : null}
-        <div className={`${avatarUrl ? "hidden" : ""} flex items-center justify-center w-full h-full rounded-lg bg-secondary/50`}>
-          <Shield className="h-10 w-10 text-muted-foreground/30" />
+        <div className={`${avatarUrl ? "hidden" : ""} flex flex-col items-center justify-center w-full h-full rounded-lg bg-gradient-to-br from-secondary/50 to-secondary/30`}>
+          <Shield className="h-8 w-8 text-muted-foreground/40 mb-1" />
+          <span className="text-xs text-muted-foreground/60 text-center px-1 line-clamp-2">{hero.heroName}</span>
         </div>
 
         {/* Edit button overlay */}

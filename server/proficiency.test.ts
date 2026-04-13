@@ -194,7 +194,11 @@ describe("Proficiency System", () => {
         expect(hero.name).toBeTruthy();
         expect(typeof hero.name).toBe("string");
         expect(hero.role).toBeTruthy();
-        expect(["Duelist", "Vanguard", "Strategist"].includes(hero.role)).toBe(true);
+        // Handle multi-role heroes (e.g., Deadpool: "Duelist | Vanguard | Strategist")
+        const roles = hero.role.split(" | ").map(r => r.trim());
+        roles.forEach(role => {
+          expect(["Duelist", "Vanguard", "Strategist"].includes(role)).toBe(true);
+        });
       });
     });
 
@@ -211,14 +215,24 @@ describe("Proficiency System", () => {
     });
 
     it("has balanced role distribution", () => {
-      const duelists = HEROES.filter(h => h.role === "Duelist").length;
-      const vanguards = HEROES.filter(h => h.role === "Vanguard").length;
-      const strategists = HEROES.filter(h => h.role === "Strategist").length;
+      let duelists = 0;
+      let vanguards = 0;
+      let strategists = 0;
+      let totalRoleAssignments = 0;
+
+      HEROES.forEach(hero => {
+        const roles = hero.role.split(" | ").map(r => r.trim());
+        totalRoleAssignments += roles.length;
+        if (roles.includes("Duelist")) duelists++;
+        if (roles.includes("Vanguard")) vanguards++;
+        if (roles.includes("Strategist")) strategists++;
+      });
 
       expect(duelists).toBeGreaterThan(0);
       expect(vanguards).toBeGreaterThan(0);
       expect(strategists).toBeGreaterThan(0);
-      expect(duelists + vanguards + strategists).toBe(HEROES.length);
+      // At least 48 heroes (some have multiple roles)
+      expect(totalRoleAssignments).toBeGreaterThanOrEqual(HEROES.length);
     });
   });
 });

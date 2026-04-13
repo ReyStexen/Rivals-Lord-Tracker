@@ -112,7 +112,12 @@ async function handleHeroCommand(interaction: Interaction) {
   const heroName = interaction.options.getString("name", true);
   const uid = interaction.options.getString("uid");
 
-  await interaction.deferReply();
+  try {
+    await interaction.deferReply();
+  } catch (error) {
+    console.error("[Discord] Failed to defer reply:", error);
+    return;
+  }
 
   try {
     let user;
@@ -222,14 +227,18 @@ async function handleHeroCommand(interaction: Interaction) {
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {
     console.error("[Discord] Hero command error:", error);
-    await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0xff0000)
-          .setTitle("Error")
-          .setDescription("Something went wrong. Please try again later."),
-      ],
-    });
+    try {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription("Something went wrong. Please try again later."),
+        ],
+      });
+    } catch (replyError) {
+      console.error("[Discord] Failed to send error reply:", replyError);
+    }
   }
 }
 
@@ -238,7 +247,12 @@ async function handleLinkCommand(interaction: Interaction) {
 
   const uid = interaction.options.getString("uid", true);
 
-  await interaction.deferReply({ flags: 64 }); // ephemeral
+  try {
+    await interaction.deferReply({ flags: 64 }); // ephemeral
+  } catch (error) {
+    console.error("[Discord] Failed to defer reply:", error);
+    return;
+  }
 
   try {
     const user = await db.getUserByOpenId(uid);
@@ -270,14 +284,18 @@ async function handleLinkCommand(interaction: Interaction) {
     });
   } catch (error) {
     console.error("[Discord] Link command error:", error);
-    await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0xff0000)
-          .setTitle("Error")
-          .setDescription("Failed to link your account. Please try again."),
-      ],
-    });
+    try {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription("Failed to link your account. Please try again."),
+        ],
+      });
+    } catch (replyError) {
+      console.error("[Discord] Failed to send error reply:", replyError);
+    }
   }
 }
 
@@ -286,7 +304,12 @@ async function handleProfileCommand(interaction: Interaction) {
 
   const uid = interaction.options.getString("uid");
 
-  await interaction.deferReply();
+  try {
+    await interaction.deferReply();
+  } catch (error) {
+    console.error("[Discord] Failed to defer reply:", error);
+    return;
+  }
 
   try {
     let user;
@@ -360,14 +383,18 @@ async function handleProfileCommand(interaction: Interaction) {
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {
     console.error("[Discord] Profile command error:", error);
-    await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0xff0000)
-          .setTitle("Error")
-          .setDescription("Something went wrong. Please try again later."),
-      ],
-    });
+    try {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription("Something went wrong. Please try again later."),
+        ],
+      });
+    } catch (replyError) {
+      console.error("[Discord] Failed to send error reply:", replyError);
+    }
   }
 }
 
@@ -405,12 +432,40 @@ export async function startDiscordBot() {
 
       const { commandName } = interaction;
 
-      if (commandName === "hero" || commandName === "hero2") {
-        await handleHeroCommand(interaction);
-      } else if (commandName === "link") {
-        await handleLinkCommand(interaction);
-      } else if (commandName === "profile") {
-        await handleProfileCommand(interaction);
+      try {
+        if (commandName === "hero" || commandName === "hero2") {
+          await handleHeroCommand(interaction);
+        } else if (commandName === "link") {
+          await handleLinkCommand(interaction);
+        } else if (commandName === "profile") {
+          await handleProfileCommand(interaction);
+        }
+      } catch (error) {
+        console.error(`[Discord] Error handling ${commandName} command:`, error);
+        try {
+          if (!interaction.replied && !interaction.deferred) {
+            await interaction.reply({
+              embeds: [
+                new EmbedBuilder()
+                  .setColor(0xff0000)
+                  .setTitle("Error")
+                  .setDescription("An unexpected error occurred. Please try again later."),
+              ],
+              flags: 64,
+            });
+          } else if (interaction.deferred) {
+            await interaction.editReply({
+              embeds: [
+                new EmbedBuilder()
+                  .setColor(0xff0000)
+                  .setTitle("Error")
+                  .setDescription("An unexpected error occurred. Please try again later."),
+              ],
+            });
+          }
+        } catch (replyError) {
+          console.error("[Discord] Failed to send error reply:", replyError);
+        }
       }
     });
 

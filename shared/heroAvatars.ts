@@ -111,7 +111,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/9/99/Champion_Icon_Hela_Animated.gif/revision/latest/scale-to-width-down/256?cb=20260223013130",
   },
   {
-    name: "Hulk",
+    name: "Bruce Banner",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/9/9e/Hero_Icon_Bruce_Banner.png/revision/latest/scale-to-width-down/256?cb=20250529161122",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/8/85/Lord_Icon_Bruce_Banner.png/revision/latest/scale-to-width-down/256?cb=20251101024427",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/4/47/Champion_Icon_Bruce_Banner_Animated.gif/revision/latest/scale-to-width-down/256?cb=20260222231331",

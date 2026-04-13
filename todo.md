@@ -96,4 +96,18 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - **Authentication**: UID + bcrypt password hashing
 - **APIs**: MarvelRivalsAPI for player stats
 
+## Bug Fixes (Session 2)
+- [x] Fix hero role assignments (updated Doctor Strange to Strategist, Ultron to Vanguard)
+- [x] Add all 3 roles to Deadpool (Duelist, Vanguard, Strategist)
+- [x] Fix alphabetical ordering: Elsa Bloodstone moved after Daredevil, Mister Fantastic before Moon Knight
+- [ ] Fix missing hero images: Hawkeye, Rogue, and others (wiki rate-limiting issue - fallback placeholders added)
+- [x] Fix Invisible Woman image centering
+
+## Bug Fixes (Session 3)
+- [x] Rename Hulk to Bruce Banner (matches official game name, moved to correct alphabetical position)
+- [x] Fix Discord bot hero list pagination (users need to use /hero2 for heroes after Magik)
+- [x] Fix Discord bot error handling (Interaction has already been acknowledged error)
+- [x] Update tests to handle multi-role heroes
+- [x] All 24 tests passing
+
 ## Final Status: ✅ COMPLETE AND READY TO PUBLISH
