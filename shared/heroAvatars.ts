@@ -196,15 +196,15 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   },
   {
     name: "Peni Parker",
-    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/peni_parker_496d65c4.png",
-    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/7/79/Lord_Icon_Peni_Parker.png/revision/latest/scale-to-width-down/256?cb=20251101025235",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/1/1f/Champion_Icon_Peni_Parker_Animated.gif",
+    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/peni_default_2314d772.png",
+    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/peni_lord_7fade9c0.png",
+    dynamicAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/peni_champion_d5524b96.gif",
   },
   {
     name: "Phoenix",
-    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/phoenix_a7dd5c74.png",
-    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/5/52/Lord_Icon_Phoenix.png/revision/latest/scale-to-width-down/150?cb=20251101025401",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/6/6c/Champion_Icon_Phoenix_Animated.gif",
+    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/phoenix_default_7fe792fa.png",
+    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/phoenix_lord_666ccffc.png",
+    dynamicAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/phoenix_champion_1dad8e26.gif",
   },
   {
     name: "Psylocke",
@@ -238,9 +238,9 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   },
   {
     name: "Squirrel Girl",
-    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/squirrel_girl_02586e02.png",
-    deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/2/2a/Lord_Icon_Squirrel_Girl.png/revision/latest/scale-to-width-down/150?cb=20251101025724",
-    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/5/5b/Champion_Icon_Squirrel_Girl_Animated.gif",
+    defaultAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/squirrel_default_7f7eddb2.png",
+    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/squirrel_lord_016f5533.png",
+    dynamicAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/squirrel_champion_9b5dcc29.gif",
   },
   {
     name: "Star-Lord",

@@ -206,9 +206,8 @@ export default function Dashboard() {
                     )}
                   </div>
                   {stats.accountRank.level >= 70 ? (
-                    <div className="flex justify-between text-xs text-white/70">
+                    <div className="text-xs text-white/70">
                       <span>Max Level</span>
-                      <span>100%</span>
                     </div>
                   ) : (
                     <div className="space-y-1">
