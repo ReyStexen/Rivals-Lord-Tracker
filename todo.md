@@ -139,6 +139,8 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - All 24 tests passing
 
 ## Session 8 - Avatar Updates
-- [x] Update Adam Warlock deluxe avatar with user-provided version
+- [x] Update Adam Warlock deluxe avatar with rivalskins.com URL
 - [x] Fix The Punisher missing icons (update to 150px resolution)
-- [x] Update Mantis deluxe avatar with user-provided version
+- [x] Update Mantis deluxe avatar with rivalskins.com URL
+- [x] Fix Psylocke champion avatar with correct wiki URL
+- [x] All 24 tests passing

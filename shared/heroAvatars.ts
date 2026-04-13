@@ -17,7 +17,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   {
     name: "Adam Warlock",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/f/f7/Hero_Icon_Adam_Warlock.png/revision/latest/scale-to-width-down/150?cb=20250529161126",
-    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/AdamWarlockDeluxeAvatar_c6128d68.webp",
+    deluxeAvatar: "https://rivalskins.com/wp-content/uploads/marvel-assets/assets/lord-icons/Adam%20Warlock%20Deluxe%20Avatar.png",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/1/1b/Champion_Icon_Adam_Warlock_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
   },
   {
@@ -173,7 +173,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
   {
     name: "Mantis",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/a/ab/Hero_Icon_Mantis.png/revision/latest/scale-to-width-down/150?cb=20250529161138",
-    deluxeAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/MantisDeluxeAvatar_0cafba8f.webp",
+    deluxeAvatar: "https://rivalskins.com/wp-content/uploads/marvel-assets/assets/lord-icons/Mantis%20Deluxe%20Avatar.png",
     dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/0/0d/Champion_Icon_Mantis_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
   },
   {
@@ -210,7 +210,7 @@ export const HERO_AVATARS: HeroAvatarData[] = [
     name: "Psylocke",
     defaultAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/a/a2/Hero_Icon_Psylocke.png/revision/latest/scale-to-width-down/150?cb=20250529161141",
     deluxeAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/3/3f/Lord_Icon_Psylocke.png/revision/latest/scale-to-width-down/150?cb=20251101025418",
-    dynamicAvatar: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Champion_Icon_Psylocke_Animated_436f395d.webp",
+    dynamicAvatar: "https://static.wikia.nocookie.net/marvel-rivals/images/0/0c/Champion_Icon_Psylocke_Animated.gif/revision/latest/scale-to-width-down/150?cb=20260223015930",
   },
   {
     name: "Rocket Raccoon",
