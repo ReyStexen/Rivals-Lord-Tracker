@@ -728,18 +728,31 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
-  const user = await db.getUserByDiscordId(interaction.user.id);
-  if (!user) {
-    await safeErrorReply(interaction, "Account Not Found", "Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.");
-    return;
-  }
-
+  // Defer FIRST before any async DB work to avoid Discord 3s timeout
   try {
     await interaction.deferReply({ flags: 64 });
   } catch (error) {
     console.error("[Discord] Failed to defer name reply:", error);
     return;
   }
+
+  // Now do DB lookup after deferring
+  const user = await db.getUserByDiscordId(interaction.user.id);
+  if (!user) {
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff0000)
+          .setTitle("Account Not Found")
+          .setDescription("Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.")
+      ]
+    });
+    return;
+  }
+
+  // Build confirmation embed
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
+  const encodedName = Buffer.from(newName).toString("base64");
 
   const confirmEmbed = new EmbedBuilder()
     .setColor(0x3b82f6)
@@ -750,8 +763,6 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
       { name: "New Name", value: newName, inline: true }
     );
 
-  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
-  const encodedName = Buffer.from(newName).toString("base64");
   const row = new ActionRowBuilder()
     .addComponents(
       new ButtonBuilder()
