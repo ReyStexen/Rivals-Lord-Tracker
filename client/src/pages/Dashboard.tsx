@@ -190,16 +190,16 @@ export default function Dashboard() {
             const badge = getBadgeForRank(stats.accountRank.rankTitle);
             const rankTitle = stats.accountRank.rankTitle;
             const colorMap: Record<string, string> = {
-              Agent: "linear-gradient(to right, #6b6350, #8f7c5d)",
-              Knight: "linear-gradient(to right, #8a96a3, #b4c1cb)",
-              Captain: "linear-gradient(to right, #6b959f, #93c0c7)",
-              Centurion: "linear-gradient(to right, #6b8fb8, #97bbe8)",
-              Lord: "linear-gradient(to right, #a67d3d, #d5a85f)",
-              Count: "linear-gradient(to right, #6b9d9f, #92c8cc)",
-              Colonel: "linear-gradient(to right, #5681a0, #77aed2)",
-              Warrior: "linear-gradient(to right, #9a5abc, #c882ee)",
-              Elite: "linear-gradient(to right, #b85f2b, #e98754)",
-              Guardian: "linear-gradient(to right, #b05da8, #e380d8)",
+              Agent: "linear-gradient(to right, #3d3a2e, #8f7c5d)",
+              Knight: "linear-gradient(to right, #4a5563, #b4c1cb)",
+              Captain: "linear-gradient(to right, #3d5460, #93c0c7)",
+              Centurion: "linear-gradient(to right, #3d5578, #97bbe8)",
+              Lord: "linear-gradient(to right, #5a4620, #d5a85f)",
+              Count: "linear-gradient(to right, #3d5f62, #92c8cc)",
+              Colonel: "linear-gradient(to right, #2d4060, #77aed2)",
+              Warrior: "linear-gradient(to right, #4d2d5e, #c882ee)",
+              Elite: "linear-gradient(to right, #6a3118, #e98754)",
+              Guardian: "linear-gradient(to right, #5a3060, #e380d8)",
               Champion: "linear-gradient(to right, #6d1a1d, #fc9900)",
             };
             return (
