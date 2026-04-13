@@ -4,6 +4,8 @@ import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
+import { registerImageProxy } from "../imageProxy";
+import { startDiscordBot } from "../discordBot";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -35,6 +37,10 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  // Image proxy for wiki avatars
+  registerImageProxy(app);
+  // Start Discord bot in background
+  startDiscordBot().catch(err => console.error("[Discord Bot] Failed to start:", err));
   // tRPC API
   app.use(
     "/api/trpc",
@@ -59,6 +65,7 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+    console.log(`[Discord Bot] Bot startup initiated in background`);
   });
 }
 

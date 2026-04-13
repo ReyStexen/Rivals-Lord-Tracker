@@ -1,0 +1,173 @@
+/**
+ * Marvel Rivals Hero Proficiency System
+ * 70-level linear track per hero with rank titles and XP thresholds.
+ */
+
+export const RANK_TIERS = [
+  { name: "Agent",     minLevel: 1,  maxLevel: 4,  xpPerLevel: 125  },
+  { name: "Knight",    minLevel: 5,  maxLevel: 9,  xpPerLevel: 240  },
+  { name: "Captain",   minLevel: 10, maxLevel: 14, xpPerLevel: 400  },
+  { name: "Centurion", minLevel: 15, maxLevel: 19, xpPerLevel: 480  },
+  { name: "Lord",      minLevel: 20, maxLevel: 24, xpPerLevel: 1600 },
+  { name: "Count",     minLevel: 25, maxLevel: 29, xpPerLevel: 1600 },
+  { name: "Colonel",   minLevel: 30, maxLevel: 34, xpPerLevel: 1600 },
+  { name: "Warrior",   minLevel: 35, maxLevel: 39, xpPerLevel: 1600 },
+  { name: "Elite",     minLevel: 40, maxLevel: 44, xpPerLevel: 1600 },
+  { name: "Guardian",  minLevel: 45, maxLevel: 49, xpPerLevel: 1600 },
+  { name: "Champion",  minLevel: 50, maxLevel: 70, xpPerLevel: 3100 },
+] as const;
+
+export type RankTierName = typeof RANK_TIERS[number]["name"];
+
+export function getTierForLevel(level: number) {
+  for (const tier of RANK_TIERS) {
+    if (level >= tier.minLevel && level <= tier.maxLevel) {
+      return tier;
+    }
+  }
+  return RANK_TIERS[RANK_TIERS.length - 1];
+}
+
+export function getRankTitle(level: number): RankTierName {
+  return getTierForLevel(level).name;
+}
+
+export function getXpRequiredForLevel(level: number): number {
+  return getTierForLevel(level).xpPerLevel;
+}
+
+export function getTierProgress(level: number, currentXp: number) {
+  const tier = getTierForLevel(level);
+  const xpForThisLevel = tier.xpPerLevel;
+  const levelProgressPercent = Math.min(100, Math.round((currentXp / xpForThisLevel) * 100));
+
+  // Progress within the current tier
+  const levelsInTier = tier.maxLevel - tier.minLevel + 1;
+  const completedLevelsInTier = level - tier.minLevel;
+  const tierProgressPercent = Math.round(
+    ((completedLevelsInTier + (currentXp / xpForThisLevel)) / levelsInTier) * 100
+  );
+
+  // Next tier info
+  const currentTierIndex = RANK_TIERS.findIndex(t => t.name === tier.name);
+  const nextTier = currentTierIndex < RANK_TIERS.length - 1
+    ? RANK_TIERS[currentTierIndex + 1]
+    : null;
+
+  // Levels remaining to next tier
+  const levelsToNextTier = nextTier
+    ? nextTier.minLevel - level
+    : 0;
+
+  return {
+    tier,
+    rankTitle: tier.name,
+    level,
+    currentXp,
+    xpForThisLevel,
+    levelProgressPercent,
+    tierProgressPercent,
+    nextTier,
+    levelsToNextTier,
+    isMaxTier: !nextTier,
+    isMaxLevel: level >= 70,
+  };
+}
+
+/**
+ * All Marvel Rivals heroes with their IDs, names, roles, and thumbnail paths.
+ * hero_id values match the MarvelRivalsAPI hero IDs.
+ */
+export const HEROES = [
+  { id: 1011, name: "Adam Warlock", role: "Strategist" },
+  { id: 1049, name: "Angela", role: "Vanguard" },
+  { id: 1038, name: "Black Panther", role: "Duelist" },
+  { id: 1013, name: "Black Widow", role: "Duelist" },
+  { id: 1046, name: "Blade", role: "Duelist" },
+  { id: 1044, name: "Captain America", role: "Vanguard" },
+  { id: 1039, name: "Cloak & Dagger", role: "Strategist" },
+  { id: 1050, name: "Daredevil", role: "Duelist" },
+  { id: 1051, name: "Deadpool", role: "Duelist" },
+  { id: 1016, name: "Doctor Strange", role: "Vanguard" },
+  { id: 1036, name: "Emma Frost", role: "Strategist" },
+  { id: 1052, name: "Gambit", role: "Duelist" },
+  { id: 1017, name: "Groot", role: "Vanguard" },
+  { id: 1018, name: "Hawkeye", role: "Duelist" },
+  { id: 1019, name: "Hela", role: "Duelist" },
+  { id: 1020, name: "Hulk", role: "Vanguard" },
+  { id: 1042, name: "Human Torch", role: "Duelist" },
+  { id: 1043, name: "Invisible Woman", role: "Strategist" },
+  { id: 1021, name: "Iron Fist", role: "Duelist" },
+  { id: 1022, name: "Iron Man", role: "Duelist" },
+  { id: 1040, name: "Jeff the Land Shark", role: "Strategist" },
+  { id: 1023, name: "Loki", role: "Strategist" },
+  { id: 1024, name: "Luna Snow", role: "Strategist" },
+  { id: 1053, name: "Elsa Bloodstone", role: "Duelist" },
+  { id: 1025, name: "Magik", role: "Duelist" },
+  { id: 1026, name: "Magneto", role: "Vanguard" },
+  { id: 1027, name: "Mantis", role: "Strategist" },
+  { id: 1037, name: "Moon Knight", role: "Duelist" },
+  { id: 1041, name: "Mister Fantastic", role: "Vanguard" },
+  { id: 1028, name: "Namor", role: "Duelist" },
+  { id: 1029, name: "Peni Parker", role: "Vanguard" },
+  { id: 1054, name: "Phoenix", role: "Duelist" },
+  { id: 1030, name: "Psylocke", role: "Duelist" },
+  { id: 1031, name: "Rocket Raccoon", role: "Strategist" },
+  { id: 1055, name: "Rogue", role: "Duelist" },
+  { id: 1032, name: "Scarlet Witch", role: "Duelist" },
+  { id: 1033, name: "Spider-Man", role: "Duelist" },
+  { id: 1034, name: "Squirrel Girl", role: "Duelist" },
+  { id: 1014, name: "Star-Lord", role: "Duelist" },
+  { id: 1015, name: "Storm", role: "Duelist" },
+  { id: 1045, name: "The Punisher", role: "Duelist" },
+  { id: 1047, name: "The Thing", role: "Vanguard" },
+  { id: 1035, name: "Thor", role: "Vanguard" },
+  { id: 1057, name: "Ultron", role: "Duelist" },
+  { id: 1010, name: "Venom", role: "Vanguard" },
+  { id: 1058, name: "White Fox", role: "Duelist" },
+  { id: 1012, name: "Winter Soldier", role: "Duelist" },
+  { id: 1048, name: "Wolverine", role: "Duelist" },
+] as const;
+
+export type HeroRole = "Duelist" | "Strategist" | "Vanguard";
+
+export function getHeroById(heroId: number) {
+  return HEROES.find(h => h.id === heroId) ?? null;
+}
+
+export function getHeroByName(name: string) {
+  const lower = name.toLowerCase();
+  return HEROES.find(h => h.name.toLowerCase() === lower) ?? null;
+}
+
+/** Reward milestones by level */
+export const LEVEL_REWARDS: Record<number, string> = {
+  1: "Hero Unlocked",
+  5: "Spray Unlock",
+  10: "Nameplate",
+  15: "Gallery Card",
+  20: "Costume Variant",
+  25: "MVP Emote",
+  30: "KO Emote",
+  35: "Gallery Card",
+  40: "Costume Variant",
+  45: "MVP Emote",
+  50: "Title Unlock",
+  55: "Gallery Card",
+  60: "Costume Variant",
+  65: "KO Emote",
+  70: "Golden Costume",
+};
+
+export function getUpcomingRewards(currentLevel: number, count: number = 3) {
+  const rewards: { level: number; reward: string }[] = [];
+  const levels = Object.keys(LEVEL_REWARDS)
+    .map(Number)
+    .sort((a, b) => a - b);
+  for (const lvl of levels) {
+    if (lvl > currentLevel && rewards.length < count) {
+      rewards.push({ level: lvl, reward: LEVEL_REWARDS[lvl] });
+    }
+  }
+  return rewards;
+}

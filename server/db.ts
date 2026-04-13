@@ -1,11 +1,11 @@
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
-import { ENV } from './_core/env';
+import { InsertUser, users, heroProgress, InsertHeroProgress } from "../drizzle/schema";
+import { ENV } from "./_core/env";
+import bcrypt from "bcryptjs";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -17,6 +17,8 @@ export async function getDb() {
   }
   return _db;
 }
+
+// ─── User helpers ───────────────────────────────────────────────────────────
 
 export async function upsertUser(user: InsertUser): Promise<void> {
   if (!user.openId) {
@@ -48,6 +50,16 @@ export async function upsertUser(user: InsertUser): Promise<void> {
 
     textFields.forEach(assignNullable);
 
+    if (user.passwordHash !== undefined) {
+      values.passwordHash = user.passwordHash;
+      updateSet.passwordHash = user.passwordHash;
+    }
+
+    if (user.discordId !== undefined) {
+      values.discordId = user.discordId;
+      updateSet.discordId = user.discordId;
+    }
+
     if (user.lastSignedIn !== undefined) {
       values.lastSignedIn = user.lastSignedIn;
       updateSet.lastSignedIn = user.lastSignedIn;
@@ -56,8 +68,8 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       values.role = user.role;
       updateSet.role = user.role;
     } else if (user.openId === ENV.ownerOpenId) {
-      values.role = 'admin';
-      updateSet.role = 'admin';
+      values.role = "admin";
+      updateSet.role = "admin";
     }
 
     if (!values.lastSignedIn) {
@@ -85,8 +97,129 @@ export async function getUserByOpenId(openId: string) {
   }
 
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
-
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getUserById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getUserByDiscordId(discordId: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(users).where(eq(users.discordId, discordId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+/**
+ * Register a new user with UID + password.
+ * Returns the user or throws if UID already exists.
+ */
+export async function registerUser(uid: string, password: string, displayName?: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Check if user already exists
+  const existing = await getUserByOpenId(uid);
+  if (existing) {
+    throw new Error("UID already registered");
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10);
+
+  await db.insert(users).values({
+    openId: uid,
+    name: displayName || uid,
+    passwordHash,
+    loginMethod: "uid-password",
+    lastSignedIn: new Date(),
+  });
+
+  return getUserByOpenId(uid);
+}
+
+/**
+ * Verify credentials and return user if valid.
+ */
+export async function verifyCredentials(uid: string, password: string) {
+  const user = await getUserByOpenId(uid);
+  if (!user || !user.passwordHash) return null;
+
+  const valid = await bcrypt.compare(password, user.passwordHash);
+  if (!valid) return null;
+
+  // Update last signed in
+  const db = await getDb();
+  if (db) {
+    await db.update(users).set({ lastSignedIn: new Date() }).where(eq(users.id, user.id));
+  }
+
+  return user;
+}
+
+// ─── Hero Progress helpers ──────────────────────────────────────────────────
+
+export async function getHeroProgressForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select()
+    .from(heroProgress)
+    .where(eq(heroProgress.userId, userId));
+}
+
+export async function getHeroProgressForUserAndHero(userId: number, heroId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db
+    .select()
+    .from(heroProgress)
+    .where(and(eq(heroProgress.userId, userId), eq(heroProgress.heroId, heroId)))
+    .limit(1);
+
+  return result.length > 0 ? result[0] : null;
+}
+
+export async function upsertHeroProgress(
+  userId: number,
+  heroId: number,
+  level: number,
+  currentXp: number
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Validate level range
+  if (level < 1 || level > 70) throw new Error("Level must be between 1 and 70");
+  if (currentXp < 0) throw new Error("XP cannot be negative");
+
+  const existing = await getHeroProgressForUserAndHero(userId, heroId);
+
+  if (existing) {
+    await db
+      .update(heroProgress)
+      .set({ level, currentXp, updatedAt: new Date() })
+      .where(eq(heroProgress.id, existing.id));
+  } else {
+    await db.insert(heroProgress).values({
+      userId,
+      heroId,
+      level,
+      currentXp,
+    });
+  }
+
+  return getHeroProgressForUserAndHero(userId, heroId);
+}
+
+export async function linkDiscordId(userId: number, discordId: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(users).set({ discordId }).where(eq(users.id, userId));
+}
