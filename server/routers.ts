@@ -9,6 +9,7 @@ import { fetchPlayerStats, getHeroThumbnailUrl } from "./marvelApi";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
 import { TRPCError } from "@trpc/server";
 import { ONE_YEAR_MS } from "@shared/const";
+import { sendEmail, generatePasswordResetEmailHTML } from "./_core/email";
 
 export const appRouter = router({
   system: systemRouter,
@@ -311,16 +312,33 @@ export const appRouter = router({
         try {
           const user = await db.getUserByEmail(input.email);
           if (!user) {
+            // Return success even if user doesn't exist (security best practice)
             return { success: true, message: "If email exists, reset link has been sent" };
           }
 
           const token = await db.createPasswordResetToken(user.id);
           const resetUrl = `${process.env.VITE_FRONTEND_URL || "http://localhost:5173"}/reset-password?token=${token}`;
+          const displayName = user.displayName || user.name || user.openId;
 
-          console.log(`[Password Reset] Reset link for ${input.email}: ${resetUrl}`);
+          // Generate Marvel Rivals themed email
+          const emailHtml = generatePasswordResetEmailHTML(resetUrl, displayName);
+
+          // Send email via Manus Forge
+          const emailSent = await sendEmail({
+            to: input.email,
+            subject: "Reset Your Marvel Rivals Tracker Password",
+            html: emailHtml,
+          });
+
+          if (emailSent) {
+            console.log(`[Password Reset] Email sent to ${input.email}`);
+          } else {
+            console.warn(`[Password Reset] Failed to send email to ${input.email}, but token was created`);
+          }
 
           return { success: true, message: "If email exists, reset link has been sent" };
         } catch (error: any) {
+          console.error("[Password Reset] Error:", error);
           throw new TRPCError({
             code: "INTERNAL_SERVER_ERROR",
             message: "Failed to process password reset request",
