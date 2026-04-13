@@ -168,7 +168,7 @@ export default function Dashboard() {
         {/* Header Stats */}
         <div className="mb-8">
           <h1 className="text-2xl md:text-3xl font-bold mb-2">
-            Welcome, <span className="text-gradient-marvel">{user?.name || user?.openId || "Agent"}</span>
+            Welcome, <span className="text-gradient-marvel">{user?.displayName || user?.name || user?.openId || "Agent"}</span>
           </h1>
           <p className="text-muted-foreground mb-6">Track and update your hero proficiency levels</p>
 

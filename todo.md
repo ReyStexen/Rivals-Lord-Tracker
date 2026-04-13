@@ -260,3 +260,9 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - TODO: Implement forgot-password UI page
   - TODO: Implement email delivery with themed template
   - TODO: Add token lifecycle management and verification
+
+## Session 18 - Bug Fixes
+- [x] Fix display name not updating in Dashboard after Settings change
+  - Dashboard was showing user?.name instead of user?.displayName
+  - Fixed to prioritize displayName over name
+  - All 24 tests passing
