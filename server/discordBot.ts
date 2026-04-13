@@ -4,6 +4,7 @@ import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
 import { getRawHeroAvatarForLevel } from "../shared/heroAvatars";
 import { calculateAccountRank, getAccountRankColorHex } from "../shared/accountProficiency";
+import { getBadgeForRank } from "../shared/accountBadges";
 
 const TIER_COLORS: Record<string, number> = {
   Agent: 0x71717a,
@@ -477,6 +478,7 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
         inline: false,
       }
     )
+    .setThumbnail(getBadgeForRank(accountRank.rankTitle).iconUrl)
     .setFooter({ text: `User: ${playerName}` });
 
   await interaction.editReply({ embeds: [embed] });

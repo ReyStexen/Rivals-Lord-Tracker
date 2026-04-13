@@ -18,6 +18,7 @@ import {
 import { getHeroAvatarForLevel, HERO_AVATARS } from "@shared/heroAvatars";
 import { RANK_TIERS } from "@shared/proficiency";
 import { calculateAccountRank, getAccountRankColor } from "@shared/accountProficiency";
+import { getBadgeForRank } from "@shared/accountBadges";
 import { toast } from "sonner";
 
 type HeroProgress = {
@@ -184,17 +185,22 @@ export default function Dashboard() {
           </div>
 
           {/* Account Rank */}
-          {stats.accountRank && (
-            <div className={`p-4 rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur`}>
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Trophy className="h-5 w-5 text-yellow-400" />
-                    <span className="text-sm font-semibold text-white/90">Account Rank</span>
-                  </div>
-                  <div className="flex items-baseline gap-2 mb-3">
-                    <span className="text-3xl font-bold text-white">{stats.accountRank.level}</span>
-                    <span className="text-lg font-semibold text-white/80">{stats.accountRank.rankTitle}</span>
+          {stats.accountRank && (() => {
+            const badge = getBadgeForRank(stats.accountRank.rankTitle);
+            return (
+              <div className={`p-3 rounded-xl bg-gradient-to-r ${getAccountRankColor(stats.accountRank.rankTitle)} border border-border/30 backdrop-blur flex items-center gap-4`}>
+                <div className="flex-shrink-0">
+                  <img 
+                    src={badge.squareUrl} 
+                    alt={stats.accountRank.rankTitle}
+                    className="h-16 w-16 object-contain drop-shadow-lg"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span className="text-2xl font-bold text-white">{stats.accountRank.level}</span>
+                    <span className="text-sm font-semibold text-white/90">{stats.accountRank.rankTitle}</span>
                     <span className="text-xs text-white/60 ml-auto">Avg: {stats.accountRank.avgLevel.toFixed(1)}</span>
                   </div>
                   <div className="space-y-1">
@@ -202,12 +208,12 @@ export default function Dashboard() {
                       <span>Progress to Level {stats.accountRank.nextLevel}</span>
                       <span>{stats.accountRank.progressPercent}%</span>
                     </div>
-                    <Progress value={stats.accountRank.progressPercent} className="h-2 bg-black/20" />
+                    <Progress value={stats.accountRank.progressPercent} className="h-1.5 bg-black/20" />
                   </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
 
         {/* Filters */}

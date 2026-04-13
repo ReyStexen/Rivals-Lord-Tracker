@@ -383,3 +383,12 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Add account rank display to Discord bot /profile command
 - [x] Test account proficiency scaling with future hero additions
 - [x] Ensure uniformity between website and Discord bot displays
+
+
+## Session 19 - Account Rank Badges
+- [x] Extract high-quality badge images from Marvel Rivals wiki
+- [x] Create badge mapping system (accountBadges.ts) with square and icon URLs
+- [x] Reduce account rank card height and add badge display to dashboard
+- [x] Add badge thumbnail to Discord bot /profile command
+- [x] Test badge display on website and Discord
+- [x] All 24 tests passing
