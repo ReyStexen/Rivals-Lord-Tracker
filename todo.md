@@ -219,3 +219,10 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Settings page allows users to update their display name
 - [x] Display name shows in "Welcome" greeting and navbar
 - [x] All 24 tests passing
+
+## Session 14 - Discord Bot Friend Progress Checking
+- [x] Added @user mention parameter to /hero command
+- [x] Updated command handler to fetch friend's progress if user mentioned
+- [x] Updated embed to show friend's display name when viewing their progress
+- [x] All 24 tests passing
+- [x] Dev server restarted and running

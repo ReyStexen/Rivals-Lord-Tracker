@@ -134,12 +134,18 @@ function buildSlashCommands() {
   // /hero command - users type the hero name directly
   const heroCommand = new SlashCommandBuilder()
     .setName("hero")
-    .setDescription("Check a hero's proficiency level")
+    .setDescription("Check a hero's proficiency level (yours or a friend's)")
     .addStringOption(option =>
       option
         .setName("name")
         .setDescription("Hero name (e.g., Namor, Spider-Man, Spidey)")
         .setRequired(true)
+    )
+    .addUserOption(option =>
+      option
+        .setName("user")
+        .setDescription("Discord user to check (leave empty to check your own)")
+        .setRequired(false)
     )
     .addStringOption(option =>
       option
@@ -183,6 +189,7 @@ async function handleHeroCommand(interaction: Interaction) {
   if (!interaction.isChatInputCommand()) return;
 
   const heroInput = interaction.options.getString("name", true);
+  const mentionedUser = interaction.options.getUser("user");
   const uid = interaction.options.getString("uid");
 
   try {
@@ -210,6 +217,8 @@ async function handleHeroCommand(interaction: Interaction) {
     let user;
     if (uid) {
       user = await db.getUserByOpenId(uid);
+    } else if (mentionedUser) {
+      user = await db.getUserByDiscordId(mentionedUser.id);
     } else {
       user = await db.getUserByDiscordId(interaction.user.id);
     }
@@ -266,9 +275,13 @@ async function handleHeroCommand(interaction: Interaction) {
     const avatar = getRawHeroAvatarForLevel(heroName, heroProgress.level);
     const isChampion = heroProgress.level >= 50;
 
+    const playerName = user.displayName || user.name || user.openId;
+    const isOwnProgress = !mentionedUser && !uid;
+    const titleSuffix = isOwnProgress ? "" : ` - ${playerName}`;
+
     const embed = new EmbedBuilder()
       .setColor(tierColor)
-      .setTitle(`${heroName} - ${rankTitle}`)
+      .setTitle(`${heroName} - ${rankTitle}${titleSuffix}`)
       .setDescription(`**Level ${heroProgress.level}** | Role: ${hero.role}`);
     
     // Use setImage for champion avatars to show animated versions larger
