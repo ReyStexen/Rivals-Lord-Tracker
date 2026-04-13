@@ -352,7 +352,7 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
         {hero.heroName === "Deadpool" ? (
           <div className="absolute top-2 left-2 flex gap-1">
             <div className="text-red-400">
-              <X className="h-3.5 w-3.5" />
+              <Swords className="h-3.5 w-3.5" />
             </div>
             <div className="text-blue-400">
               <ShieldCheck className="h-3.5 w-3.5" />
