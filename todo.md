@@ -100,7 +100,7 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Fix hero role assignments (updated Doctor Strange to Strategist, Ultron to Vanguard)
 - [x] Add all 3 roles to Deadpool (Duelist, Vanguard, Strategist)
 - [x] Fix alphabetical ordering: Elsa Bloodstone moved after Daredevil, Mister Fantastic before Moon Knight
-- [x] Fix missing hero images: Hawkeye, Rogue, and others (wiki rate-limiting issue - all URLs verified and loading)
+- [x] Fix missing hero images: Phoenix, Psylocke, Rocket Raccoon, Rogue, Scarlet Witch, Spider-Man, Squirrel Girl, Star-Lord (updated with correct wiki URLs)
 - [x] Fix Invisible Woman image centering
 
 ## Bug Fixes (Session 3)
@@ -109,5 +109,11 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Fix Discord bot error handling (Interaction has already been acknowledged error)
 - [x] Update tests to handle multi-role heroes
 - [x] All 24 tests passing
+
+## Bug Fixes (Session 4)
+- [x] Fix missing hero avatar images: Phoenix, Psylocke, Rocket Raccoon, Rogue, Scarlet Witch, Spider-Man, Squirrel Girl, Star-Lord
+  - Scraped correct URLs from Marvel Rivals wiki Avatars page
+  - Updated heroAvatars.ts with proper image links
+  - All 24 tests passing
 
 ## Final Status: ✅ COMPLETE AND READY TO PUBLISH
