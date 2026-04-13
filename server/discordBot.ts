@@ -459,12 +459,12 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
     .addFields(
       {
         name: "Heroes Tracked",
-        value: `${tracked.length} / ${HEROES.length}`,
+        value: `${accountRank.heroesTracked} / ${accountRank.totalHeroes}`,
         inline: true,
       },
       {
         name: "Average Level",
-        value: `${avgLevel}`,
+        value: `${accountRank.avgLevel.toFixed(1)}`,
         inline: true,
       },
       {
@@ -480,16 +480,6 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
       {
         name: `Progress to Level ${accountRank.nextLevel}`,
         value: `${accountProgressBar} ${accountRank.progressPercent}%`,
-        inline: true,
-      },
-      {
-        name: "Average Level",
-        value: `${accountRank.avgLevel.toFixed(1)}`,
-        inline: true,
-      },
-      {
-        name: "Heroes Tracked",
-        value: `${accountRank.heroesTracked} / ${accountRank.totalHeroes}`,
         inline: true,
       }
     )

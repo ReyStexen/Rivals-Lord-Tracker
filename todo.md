@@ -426,7 +426,7 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Added CSS variables to index.css for all 11 rank tiers
   - Updated Dashboard.tsx to use inline CSS gradients
   - Fixed gradient display by using linear-gradient styles
-  - Updated Champion left color to #f02c41 (brighter red)
+  - Fine-tuned Champion left color to #e01a2e (darker red)
 - [x] Update Discord embed colors with hex values
   - Updated TIER_COLORS in discordBot.ts with all custom colors
   - Updated getAccountRankColorHex in accountProficiency.ts
