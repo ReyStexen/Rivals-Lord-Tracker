@@ -558,14 +558,7 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
   const level = interaction.options.getInteger("level", true);
   const exp = interaction.options.getInteger("exp") ?? 0;
 
-  // Defer FIRST before any async work to avoid Discord 3s timeout
-  try {
-    await interaction.deferReply({ flags: 64 });
-  } catch (error) {
-    console.error("[Discord] Failed to defer update reply:", error);
-    return;
-  }
-
+  // Get user (already deferred by dispatch handler)
   // Get user after deferring
   const user = await db.getUserByDiscordId(interaction.user.id);
   if (!user) {
@@ -756,14 +749,7 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
-  // Defer FIRST before any async DB work to avoid Discord 3s timeout
-  try {
-    await interaction.deferReply({ flags: 64 });
-  } catch (error) {
-    console.error("[Discord] Failed to defer name reply:", error);
-    return;
-  }
-
+  // Do DB lookup (already deferred by dispatch handler)
   // Now do DB lookup after deferring
   const user = await db.getUserByDiscordId(interaction.user.id);
   if (!user) {
