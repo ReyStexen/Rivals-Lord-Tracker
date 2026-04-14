@@ -638,118 +638,120 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
 }
 
 // ─── Button Handlers ───────────────────────────────────────────────────────
+// Removed: No longer using button interactions for /update and /name commands
+// Both commands now update directly without confirmation
 
-async function handleButtonInteraction(interaction: ButtonInteraction) {
-  const { customId } = interaction;
-
-  if (customId === "update_cancel") {
-    await interaction.update({
-      content: "Update cancelled.",
-      embeds: [],
-      components: [],
-    });
-    return;
-  }
-
-  if (customId.startsWith("update_confirm_")) {
-    const parts = customId.split("_");
-    const heroId = parts[2];
-    const level = parseInt(parts[3]);
-    const exp = parseInt(parts[4]);
-
-    // Get user
-    const user = await db.getUserByDiscordId(interaction.user.id);
-    if (!user) {
-      await interaction.update({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Account not found. Please link your account first."),
-        ],
-        components: [],
-      });
-      return;
-    }
-
-    // Find hero
-    const hero = HEROES.find((h: any) => h.id === heroId);
-    if (!hero) {
-      await interaction.update({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Hero not found."),
-        ],
-        components: [],
-      });
-      return;
-    }
-
-    // Update hero progress
-    await db.upsertHeroProgress(user.id, parseInt(heroId), level, exp);
-
-    // Send success message
-    await interaction.update({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0x22c55e)
-          .setTitle("Update Successful")
-          .setDescription(`**${(hero as any).name}** updated to Level ${level} with ${exp}% experience.`)
-          .setThumbnail(getHeroAvatarForLevel((hero as any).name, level)),
-      ],
-      components: [],
-    });
-  }
-
-  if (customId === "name_cancel") {
-    await interaction.update({
-      content: "Name change cancelled.",
-      embeds: [],
-      components: [],
-    });
-    return;
-  }
-
-  if (customId.startsWith("name_confirm_")) {
-    const parts = customId.split("_");
-    const encodedName = parts.slice(3).join("_");
-    const newName = Buffer.from(encodedName, "base64").toString();
-
-    // Get user
-    const user = await db.getUserByDiscordId(interaction.user.id);
-    if (!user) {
-      await interaction.update({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Account not found. Please link your account first."),
-        ],
-        components: [],
-      });
-      return;
-    }
-
-    // Update display name
-    await db.updateDisplayName(user.id, newName);
-
-    // Send success message
-    await interaction.update({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0x22c55e)
-          .setTitle("Name Changed Successfully")
-          .setDescription(`Your display name has been updated to **${newName}**!`)
-          .addFields(
-            { name: "New Name", value: newName, inline: true }
-          ),
-      ],
-      components: [],
-    });
-  }
-}
+// async function handleButtonInteraction(interaction: ButtonInteraction) {
+//   const { customId } = interaction;
+// 
+//   if (customId === "update_cancel") {
+//     await interaction.update({
+//       content: "Update cancelled.",
+//       embeds: [],
+//       components: [],
+//     });
+//     return;
+//   }
+// 
+//   if (customId.startsWith("update_confirm_")) {
+//     const parts = customId.split("_");
+//     const heroId = parts[2];
+//     const level = parseInt(parts[3]);
+//     const exp = parseInt(parts[4]);
+// 
+//     // Get user
+//     const user = await db.getUserByDiscordId(interaction.user.id);
+//     if (!user) {
+//       await interaction.update({
+//         embeds: [
+//           new EmbedBuilder()
+//             .setColor(0xff0000)
+//             .setTitle("Error")
+//             .setDescription("Account not found. Please link your account first."),
+//         ],
+//         components: [],
+//       });
+//       return;
+//     }
+// 
+//     // Find hero
+//     const hero = HEROES.find((h: any) => h.id === heroId);
+//     if (!hero) {
+//       await interaction.update({
+//         embeds: [
+//           new EmbedBuilder()
+//             .setColor(0xff0000)
+//             .setTitle("Error")
+//             .setDescription("Hero not found."),
+//         ],
+//         components: [],
+//       });
+//       return;
+//     }
+// 
+//     // Update hero progress
+//     await db.upsertHeroProgress(user.id, parseInt(heroId), level, exp);
+// 
+//     // Send success message
+//     await interaction.update({
+//       embeds: [
+//         new EmbedBuilder()
+//           .setColor(0x22c55e)
+//           .setTitle("Update Successful")
+//           .setDescription(`**${(hero as any).name}** updated to Level ${level} with ${exp}% experience.`)
+//           .setThumbnail(getHeroAvatarForLevel((hero as any).name, level)),
+//       ],
+//       components: [],
+//     });
+//   }
+// 
+//   if (customId === "name_cancel") {
+//     await interaction.update({
+//       content: "Name change cancelled.",
+//       embeds: [],
+//       components: [],
+//     });
+//     return;
+//   }
+// 
+//   if (customId.startsWith("name_confirm_")) {
+//     const parts = customId.split("_");
+//     const encodedName = parts.slice(3).join("_");
+//     const newName = Buffer.from(encodedName, "base64").toString();
+// 
+//     // Get user
+//     const user = await db.getUserByDiscordId(interaction.user.id);
+//     if (!user) {
+//       await interaction.update({
+//         embeds: [
+//           new EmbedBuilder()
+//             .setColor(0xff0000)
+//             .setTitle("Error")
+//             .setDescription("Account not found. Please link your account first."),
+//         ],
+//         components: [],
+//       });
+//       return;
+//     }
+// 
+//     // Update display name
+//     await db.updateDisplayName(user.id, newName);
+// 
+//     // Send success message
+//     await interaction.update({
+//       embeds: [
+//         new EmbedBuilder()
+//           .setColor(0x22c55e)
+//           .setTitle("Name Changed Successfully")
+//           .setDescription(`Your display name has been updated to **${newName}**!`)
+//           .addFields(
+//             { name: "New Name", value: newName, inline: true }
+//           ),
+//       ],
+//       components: [],
+//     });
+//   }
+// }
 
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
@@ -821,7 +823,7 @@ async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
       },
       {
         name: "/update [hero] [level] [exp]",
-        value: "Update a hero's level and experience. Updates instantly without confirmation.",
+        value: "Update a hero's level and experience.",
         inline: false
       },
       {
@@ -955,28 +957,28 @@ export async function startDiscordBot() {
         return;
       }
 
-      // Handle button interactions
-      if (interaction.isButton()) {
-        try {
-          await handleButtonInteraction(interaction);
-        } catch (error) {
-          console.error("[Discord] Button interaction error:", error);
-          try {
-            await interaction.update({
-              embeds: [
-                new EmbedBuilder()
-                  .setColor(0xff0000)
-                  .setTitle("Error")
-                  .setDescription("Failed to process. Please try again."),
-              ],
-              components: [],
-            });
-          } catch (replyError) {
-            console.error("[Discord] Failed to send button error reply:", replyError);
-          }
-        }
-        return;
-      }
+      // Handle button interactions - DISABLED (no longer using buttons)
+      // if (interaction.isButton()) {
+      //   try {
+      //     await handleButtonInteraction(interaction);
+      //   } catch (error) {
+      //     console.error("[Discord] Button interaction error:", error);
+      //     try {
+      //       await interaction.update({
+      //         embeds: [
+      //           new EmbedBuilder()
+      //             .setColor(0xff0000)
+      //             .setTitle("Error")
+      //             .setDescription("Failed to process. Please try again."),
+      //         ],
+      //         components: [],
+      //       });
+      //     } catch (replyError) {
+      //       console.error("[Discord] Failed to send button error reply:", replyError);
+      //     }
+      //   }
+      //   return;
+      // }
 
       // Handle slash commands
       if (interaction.isChatInputCommand()) {
