@@ -143,7 +143,7 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const isPassed = avgLevel > tier.maxLevel;
+                  const isPassed = avgLevel > tier.maxLevel || (avgLevel >= 70 && tier.minLevel === 50);
                   const isFuture = avgLevel < tier.minLevel;
                   
                   return (
@@ -188,7 +188,7 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const isPassed = avgLevel > tier.maxLevel;
+                  const isPassed = avgLevel > tier.maxLevel || (avgLevel >= 70 && tier.minLevel === 50);
                   const isFuture = avgLevel < tier.minLevel;
                   
                   return (
@@ -259,7 +259,7 @@ export default function RankDetail() {
               <div
                 className="absolute h-full bg-gradient-to-r from-yellow-500 to-yellow-400 transition-all duration-300"
                 style={{
-                  width: `${((currentRankIndex + 1) / (RANK_TIERS.length + 1)) * 100}%`
+                  width: avgLevel >= 70 ? '100%' : `${((currentRankIndex + 1) / (RANK_TIERS.length + 1)) * 100}%`
                 }}
               />
             </div>
