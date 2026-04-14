@@ -490,3 +490,21 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - RankDetail page shows account rank progression
   - All UI elements rendering correctly
   - Dev server running without errors
+
+
+## Session 14 - Complete Hero Avatar Tier System
+- [x] Scraped all 48 heroes' 3-tier avatar URLs from Marvel Rivals Fandom wiki
+  - Default tier (LV 1-19): Agent/Captain rank icons
+  - Deluxe tier (LV 20-49): Lord rank icons
+  - Dynamic tier (LV 50-70): Champion rank animated icons
+- [x] Updated heroAvatars.ts with complete tier structure: { default, deluxe, dynamic }
+- [x] Added helper functions:
+  - getHeroAvatarForLevel(heroName, level) - Returns correct avatar based on proficiency level
+  - getHeroAvatars(heroName) - Returns all 3 tier avatars for a hero
+  - HERO_AVATARS export for backward compatibility
+- [x] Fixed HeroDetail.tsx to use correct property names (default, deluxe, dynamic)
+- [x] Updated Discord bot discordBot.ts to use getHeroAvatarForLevel
+- [x] All TypeScript errors resolved
+- [x] Dashboard displays all 48 heroes with correct champion-tier icons
+- [x] All 24 tests passing
+- [x] Dev server running without errors

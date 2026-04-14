@@ -2,7 +2,7 @@ import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentB
 import { ENV } from "./_core/env";
 import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
-import { getRawHeroAvatarForLevel } from "../shared/heroAvatars";
+import { getHeroAvatarForLevel } from "../shared/heroAvatars";
 import { calculateAccountRank, getAccountRankColorHex } from "../shared/accountProficiency";
 import { getBadgeForRank } from "../shared/accountBadges";
 
@@ -357,7 +357,7 @@ async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
   const tierColor = TIER_COLORS[rankTitle] || 0xffffff;
   const progressBar = createProgressBar(tierData.levelProgressPercent);
 
-  const avatar = getRawHeroAvatarForLevel(heroName, heroProgress.level);
+  const avatar = getHeroAvatarForLevel(heroName, heroProgress.level);
 
   const playerName = user.displayName || user.name || user.openId;
   const isOwnProgress = !mentionedUser;
@@ -618,7 +618,7 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
       { name: "Experience", value: `${exp}%`, inline: true },
       { name: "Role", value: hero.role, inline: true }
     )
-    .setThumbnail(getRawHeroAvatarForLevel(hero.name, level));
+    .setThumbnail(getHeroAvatarForLevel(hero.name, level));
 
   const row = new ActionRowBuilder()
     .addComponents(
@@ -698,7 +698,7 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
           .setColor(0x22c55e)
           .setTitle("Update Successful")
           .setDescription(`**${(hero as any).name}** updated to Level ${level} with ${exp}% experience.`)
-          .setThumbnail(getRawHeroAvatarForLevel((hero as any).name, level)),
+          .setThumbnail(getHeroAvatarForLevel((hero as any).name, level)),
       ],
       components: [],
     });

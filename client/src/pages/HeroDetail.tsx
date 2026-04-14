@@ -272,20 +272,20 @@ export default function HeroDetail() {
               <AvatarTierPreview
                 label="Default"
                 sublabel="LV 1-19"
-                url={avatars.defaultAvatar}
+                url={avatars.default}
                 active={hero.level < 20}
               />
               <AvatarTierPreview
                 label="Lord Icon"
                 sublabel="LV 20-49"
-                url={avatars.deluxeAvatar}
+                url={avatars.deluxe}
                 active={hero.level >= 20 && hero.level < 50}
                 locked={hero.level < 20}
               />
               <AvatarTierPreview
                 label="Champion"
                 sublabel="LV 50-70"
-                url={avatars.dynamicAvatar}
+                url={avatars.dynamic}
                 active={hero.level >= 50}
                 locked={hero.level < 50}
                 isAnimated
