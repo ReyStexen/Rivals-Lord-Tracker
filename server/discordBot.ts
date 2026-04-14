@@ -247,10 +247,10 @@ function buildSlashCommands() {
     .addIntegerOption(option =>
       option
         .setName("exp")
-        .setDescription("Experience points (0-100)")
+        .setDescription("Experience points (0-3100)")
         .setRequired(false)
         .setMinValue(0)
-        .setMaxValue(100)
+        .setMaxValue(3100)
     );
 
   commands.push(updateCommand.toJSON());

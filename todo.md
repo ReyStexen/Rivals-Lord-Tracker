@@ -600,3 +600,6 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - [x] Rank card still shows "Champion" for level 70 (no Max tier added)
 - [x] All 24 tests passing
 - [x] Dev server running without errors
+
+## Session 14 - Bug Fixes
+- [x] Fix /update command EXP validation to accept values higher than 100 (now accepts 0-3100)
