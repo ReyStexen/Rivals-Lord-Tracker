@@ -143,6 +143,8 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
+                  const isPassed = avgLevel > tier.maxLevel && !(avgLevel >= 70 && tier.minLevel === 50);
+                  const isFuture = avgLevel < tier.minLevel;
                   
                   return (
                     <div key={tier.name} className="flex flex-col items-center gap-2">
@@ -151,12 +153,16 @@ export default function RankDetail() {
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                           isCurrentRank
                             ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                            : "opacity-50"
+                            : isPassed
+                            ? "opacity-75"
+                            : "opacity-40"
                         }`}
                         style={{
                           backgroundImage: isCurrentRank
                             ? getGradientStyle(tier.name)
-                            : "linear-gradient(135deg, #333333, #222222)"
+                            : isPassed
+                            ? "linear-gradient(135deg, #4a4a4a, #2a2a2a)"
+                            : "linear-gradient(135deg, #2a2a2a, #1a1a1a)"
                         }}
                       >
                         <span className="text-white text-xs text-center">
@@ -182,6 +188,8 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
+                  const isPassed = avgLevel > tier.maxLevel && !(avgLevel >= 70 && tier.minLevel === 50);
+                  const isFuture = avgLevel < tier.minLevel;
                   
                   return (
                     <div key={tier.name} className="flex flex-col items-center gap-2">
@@ -190,12 +198,16 @@ export default function RankDetail() {
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                           isCurrentRank
                             ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                            : "opacity-50"
+                            : isPassed
+                            ? "opacity-75"
+                            : "opacity-40"
                         }`}
                         style={{
                           backgroundImage: isCurrentRank
                             ? getGradientStyle(tier.name)
-                            : "linear-gradient(135deg, #333333, #222222)"
+                            : isPassed
+                            ? "linear-gradient(135deg, #4a4a4a, #2a2a2a)"
+                            : "linear-gradient(135deg, #2a2a2a, #1a1a1a)"
                         }}
                       >
                         <span className="text-white text-xs text-center">
