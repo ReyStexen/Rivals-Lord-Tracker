@@ -150,51 +150,121 @@ export default function RankDetail() {
           <h2 className="text-xl font-bold text-foreground">Rank Progression</h2>
           
           <div className="bg-card border border-border rounded-lg p-6">
-            {/* Tier Grid - No Slider */}
-            <div className="grid grid-cols-6 gap-3 sm:grid-cols-8 md:grid-cols-11">
-              {RANK_TIERS.map((tier: any, index: number) => {
-                const isCurrentRank = index === currentRankIndex;
-                const isPassed = index < currentRankIndex;
+            {/* Tier Grid - 6 on top, 6 on bottom */}
+            <div className="space-y-6">
+              {/* Top Row - First 6 tiers */}
+              <div className="grid grid-cols-6 gap-3">
+                {RANK_TIERS.slice(0, 6).map((tier: any, index: number) => {
+                  const isCurrentRank = index === currentRankIndex;
+                  const isPassed = index < currentRankIndex;
+                  
+                  return (
+                    <div key={tier.name} className="flex flex-col items-center gap-2">
+                      {/* Badge */}
+                      <div
+                        className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+                          isCurrentRank
+                            ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
+                            : isPassed
+                            ? "opacity-100"
+                            : "opacity-50"
+                        }`}
+                        style={{
+                          background: isPassed || isCurrentRank
+                            ? `linear-gradient(135deg, ${tier.hexColor}dd, ${tier.hexColor})`
+                            : `linear-gradient(135deg, #333333, #222222)`
+                        }}
+                      >
+                        <span className="text-white text-xs text-center">
+                          {tier.minLevel}
+                        </span>
+                      </div>
+                      
+                      {/* Label */}
+                      <div className={`text-xs font-semibold text-center truncate w-full ${
+                        isCurrentRank ? "text-yellow-500" : "text-foreground/70"
+                      }`}>
+                        {tier.name}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Row - Last 5 tiers + Level 70 completion circle */}
+              <div className="grid grid-cols-6 gap-3">
+                {RANK_TIERS.slice(6, 11).map((tier: any, index: number) => {
+                  const actualIndex = index + 6;
+                  const isCurrentRank = actualIndex === currentRankIndex;
+                  const isPassed = actualIndex < currentRankIndex;
+                  
+                  return (
+                    <div key={tier.name} className="flex flex-col items-center gap-2">
+                      {/* Badge */}
+                      <div
+                        className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+                          isCurrentRank
+                            ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
+                            : isPassed
+                            ? "opacity-100"
+                            : "opacity-50"
+                        }`}
+                        style={{
+                          background: isPassed || isCurrentRank
+                            ? `linear-gradient(135deg, ${tier.hexColor}dd, ${tier.hexColor})`
+                            : `linear-gradient(135deg, #333333, #222222)`
+                        }}
+                      >
+                        <span className="text-white text-xs text-center">
+                          {tier.minLevel}
+                        </span>
+                      </div>
+                      
+                      {/* Label */}
+                      <div className={`text-xs font-semibold text-center truncate w-full ${
+                        isCurrentRank ? "text-yellow-500" : "text-foreground/70"
+                      }`}>
+                        {tier.name}
+                      </div>
+                    </div>
+                  );
+                })}
                 
-                return (
-                  <div key={tier.name} className="flex flex-col items-center gap-2">
-                    {/* Badge */}
-                    <div
-                      className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
-                        isCurrentRank
-                          ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                          : isPassed
-                          ? "opacity-100"
-                          : "opacity-50"
-                      }`}
-                      style={{
-                        background: isPassed || isCurrentRank
-                          ? `linear-gradient(135deg, ${tier.hexColor}dd, ${tier.hexColor})`
-                          : `linear-gradient(135deg, #333333, #222222)`
-                      }}
-                    >
-                      <span className="text-white text-xs text-center">
-                        {tier.minLevel}
-                      </span>
-                    </div>
-                    
-                    {/* Label */}
-                    <div className={`text-xs font-semibold text-center truncate w-full ${
-                      isCurrentRank ? "text-yellow-500" : "text-foreground/70"
-                    }`}>
-                      {tier.name}
-                    </div>
+                {/* Level 70 Completion Circle */}
+                <div className="flex flex-col items-center gap-2">
+                  <div
+                    className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
+                      avgLevel >= 70
+                        ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
+                        : "opacity-50"
+                    }`}
+                    style={{
+                      background: avgLevel >= 70
+                        ? `linear-gradient(135deg, #f02c41dd, #f02c41)`
+                        : `linear-gradient(135deg, #333333, #222222)`
+                    }}
+                  >
+                    <span className="text-white text-xs text-center font-bold">
+                      70
+                    </span>
                   </div>
-                );
-              })}
+                  
+                  {/* Label */}
+                  <div className={`text-xs font-semibold text-center truncate w-full ${
+                    avgLevel >= 70 ? "text-yellow-500" : "text-foreground/70"
+                  }`}>
+                    Max
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="relative h-2 bg-border rounded-full mt-4 overflow-hidden">
+            <div className="relative h-2 bg-border rounded-full mt-6 overflow-hidden">
               <div
                 className="absolute h-full bg-gradient-to-r from-yellow-500 to-yellow-400 transition-all duration-300"
                 style={{
-                  width: `${((currentRankIndex + 1) / RANK_TIERS.length) * 100}%`
+                  width: `${((currentRankIndex + 1) / (RANK_TIERS.length + 1)) * 100}%`
                 }}
               />
             </div>

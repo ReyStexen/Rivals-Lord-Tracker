@@ -567,8 +567,10 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - Fully responsive mobile design
 
 ## Session 29 - RankDetail Page Layout Fixes
-- [x] Fix red rank card height — reduced padding from p-8 to p-6 so gradient fills entire box
-- [x] Further reduced red box height to px-6 py-3 to match gradient exactly (removed progress bar and stats)
+- [x] Fix red rank card height — removed Card wrapper that was adding black borders
+- [x] Applied gradient directly to div with rounded-lg corners
+- [x] Kept all original content: level, rank name, progress bar, stats grid
+- [x] Red gradient now fills entire box with no black bars above/below
 - [x] Fix rank progression section — replaced horizontal slider with responsive grid layout
   - Grid displays all 11 tiers without cropping (6 cols mobile, 8 cols tablet, 11 cols desktop)
   - Circle badges and tier labels fully visible without clipping
@@ -576,4 +578,4 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - [x] Verify all 11 rank tiers display correctly (Agent through Champion)
 - [x] All 24 tests passing
 - [x] Dev server running without errors
-- [x] Checkpoint saved: manus-webdev://fb3263d9
+- [x] Checkpoint saved: manus-webdev://57ca8b3c
