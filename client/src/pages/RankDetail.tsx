@@ -92,26 +92,58 @@ export default function RankDetail() {
       </div>
 
       <div className="container mx-auto px-4 py-8 space-y-8">
-        {/* Expanded Rank Card - Compact height matching gradient */}
-        <Card className="bg-background border border-border overflow-hidden">
-          <div
-            className="px-6 py-3 text-white"
-            style={{
-              background: `linear-gradient(90deg, ${getDarkRankColor(currentRankTier?.name || "Agent")} 0%, ${getRankColor(currentRankTier?.name || "Agent")} 100%)`
-            }}
-          >
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex-1">
-                <div className="text-4xl font-bold leading-none">{Math.floor(avgLevel)}</div>
-                <div className="text-lg font-semibold opacity-90 mt-0.5">{currentRankTier?.name || "Agent"}</div>
+        {/* Expanded Rank Card - Keep all content, remove black bars */}
+        <div
+          className="rounded-lg text-white"
+          style={{
+            background: `linear-gradient(90deg, ${getDarkRankColor(currentRankTier?.name || "Agent")} 0%, ${getRankColor(currentRankTier?.name || "Agent")} 100%)`
+          }}
+        >
+          <div className="px-6 py-6">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <div className="text-5xl font-bold mb-2">{Math.floor(avgLevel)}</div>
+                <div className="text-2xl font-semibold opacity-90">{currentRankTier?.name || "Agent"}</div>
               </div>
-              <div className="text-right flex-1">
-                <div className="text-xs opacity-75">Average Level</div>
-                <div className="text-3xl font-bold leading-none">{avgLevel}</div>
+              <div className="text-right">
+                <div className="text-sm opacity-75 mb-1">Average Level</div>
+                <div className="text-3xl font-bold">{avgLevel}</div>
+              </div>
+            </div>
+
+            {/* Progress info */}
+            <div className="space-y-2">
+              <div className="flex justify-between text-sm">
+                <span>Progress to Level {Math.floor(avgLevel) + 1}</span>
+                <span className="font-semibold">
+                  {Math.round(((avgLevel % 1) * 100))}%
+                </span>
+              </div>
+              <div className="w-full bg-white/20 rounded-full h-2 overflow-hidden">
+                <div
+                  className="bg-white h-full transition-all duration-300"
+                  style={{ width: `${(avgLevel % 1) * 100}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-white/20">
+              <div>
+                <div className="text-sm opacity-75">Heroes Tracked</div>
+                <div className="text-2xl font-bold">{trackedHeroes.length} / 48</div>
+              </div>
+              <div>
+                <div className="text-sm opacity-75">Highest Hero</div>
+                <div className="text-lg font-bold">
+                  {trackedHeroes.length > 0
+                    ? `Level ${Math.max(...trackedHeroes.filter((h: any) => h.hasProgress).map((h: any) => h.level))}`
+                    : "None"}
+                </div>
               </div>
             </div>
           </div>
-        </Card>
+        </div>
 
         {/* Rank Tier Progression */}
         <div className="space-y-4">
