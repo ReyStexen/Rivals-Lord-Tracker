@@ -152,7 +152,7 @@ export default function RankDetail() {
                             : "opacity-50"
                         }`}
                         style={{
-                          backgroundImage: isPassed || isCurrentRank
+                          backgroundImage: isCurrentRank
                             ? getGradientStyle(tier.name)
                             : "linear-gradient(135deg, #333333, #222222)"
                         }}
@@ -191,7 +191,7 @@ export default function RankDetail() {
                             : "opacity-50"
                         }`}
                         style={{
-                          backgroundImage: isPassed || isCurrentRank
+                          backgroundImage: isCurrentRank
                             ? getGradientStyle(tier.name)
                             : "linear-gradient(135deg, #333333, #222222)"
                         }}
