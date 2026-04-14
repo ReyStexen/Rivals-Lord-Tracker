@@ -608,3 +608,31 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Converted heroId to number for proper HEROES array matching
 - [x] Update /help command to clarify /update behavior
   - Updated help text to show "/update updates instantly without confirmation"
+
+## Session 28 - Discord Bot Optimization & Bug Fixes
+- [x] Fixed /help command "Unknown Integration" error
+  - Added deferReply with ephemeral flag to interactionCreate handler
+  - Removed duplicate defer from /help handler
+  - /help now responds instantly without "thinking" state
+- [x] Fixed /name command "Unknown Integration" error
+  - Removed duplicate deferReply from /name handler
+  - /name now uses central defer in interactionCreate
+  - Removed slow `await import("discord.js")` dynamic import
+  - Moved ActionRowBuilder, ButtonBuilder, ButtonStyle to top-level imports
+  - /name command now responds much faster
+- [x] Re-enabled button interaction handler for /name confirmation buttons
+  - Implemented handleButtonInteraction function
+  - Handles name_confirm_* and name_cancel button clicks
+  - Name change confirmation now works without "This interaction failed" error
+- [x] Fixed displayName validation mismatch in db.ts
+  - Changed validation from 255 characters to 28 characters
+  - Now matches database schema constraint
+  - Prevents potential database errors
+- [x] Comprehensive code audit of all command handlers
+  - No other `await import()` statements found
+  - All commands use proper defer/editReply patterns
+  - Database calls are minimal and necessary
+  - No unnecessary loops or calculations
+- [x] All 24 tests passing
+- [x] Discord bot running cleanly with all commands registered
+- [x] Ready for checkpoint and deployment
