@@ -560,81 +560,81 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
 }
 
 async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
-  const heroInput = interaction.options.getString("hero", true);
-  const level = interaction.options.getInteger("level", true);
-  const exp = interaction.options.getInteger("exp") ?? 0;
+  try {
+    const heroInput = interaction.options.getString("hero", true);
+    const level = interaction.options.getInteger("level", true);
+    const exp = interaction.options.getInteger("exp") ?? 0;
 
-  // Get user (already deferred by dispatch handler)
-  // Get user after deferring
-  const user = await db.getUserByDiscordId(interaction.user.id);
-  if (!user) {
+    // Get user
+    const user = await db.getUserByDiscordId(interaction.user.id);
+    if (!user) {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Account Not Found")
+            .setDescription("Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.")
+        ]
+      });
+      return;
+    }
+
+    // Fuzzy match hero
+    const heroName = fuzzyMatchHero(heroInput);
+    if (!heroName) {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Hero Not Found")
+            .setDescription(`Could not find a hero matching "${heroInput}". Try again with a different name.`)
+        ]
+      });
+      return;
+    }
+
+    const hero = HEROES.find(h => h.name === heroName);
+    if (!hero) {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Hero Not Found")
+            .setDescription(`Could not find hero "${heroName}".`)
+        ]
+      });
+      return;
+    }
+
+    // Update hero progress directly (no confirmation needed)
+    await db.upsertHeroProgress(user.id, hero.id, level, exp);
+
+    // Send success message
     await interaction.editReply({
       embeds: [
         new EmbedBuilder()
-          .setColor(0xff0000)
-          .setTitle("Account Not Found")
-          .setDescription("Your Discord isn't linked yet! Use `/link <your-uid>` to connect your account.")
-      ]
+          .setColor(0x22c55e)
+          .setTitle("Update Successful")
+          .setDescription(`**${hero.name}** updated to Level ${level} with ${exp} experience.`)
+          .setThumbnail(getHeroAvatarForLevel(hero.name, level))
+      ],
+      components: []
     });
-    return;
+  } catch (error) {
+    console.error("[Discord] /update error:", error);
+    try {
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription(`An error occurred: ${error instanceof Error ? error.message : String(error)}`)
+        ]
+      });
+    } catch (replyError) {
+      console.error("[Discord] Failed to send error reply:", replyError);
+    }
   }
-
-  // Fuzzy match hero
-  const heroName = fuzzyMatchHero(heroInput);
-  if (!heroName) {
-    await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0xff0000)
-          .setTitle("Hero Not Found")
-          .setDescription(`Could not find a hero matching "${heroInput}". Try again with a different name.`)
-      ]
-    });
-    return;
-  }
-
-  const hero = HEROES.find(h => h.name === heroName);
-  if (!hero) {
-    await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0xff0000)
-          .setTitle("Hero Not Found")
-          .setDescription(`Could not find hero "${heroName}".`)
-      ]
-    });
-    return;
-  }
-
-  // Create confirmation embed
-  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
-  const confirmEmbed = new EmbedBuilder()
-    .setColor(0x9333ea)
-    .setTitle("Confirm Update")
-    .setDescription(`Are you sure you want to update **${hero.name}**?`)
-    .addFields(
-      { name: "Level", value: `${level}`, inline: true },
-      { name: "Experience", value: `${exp}%`, inline: true },
-      { name: "Role", value: hero.role, inline: true }
-    )
-    .setThumbnail(getHeroAvatarForLevel(hero.name, level));
-
-  const row = new ActionRowBuilder()
-    .addComponents(
-      new ButtonBuilder()
-        .setCustomId(`update_confirm_${hero.id}_${level}_${exp}`)
-        .setLabel("Yes, Update")
-        .setStyle(ButtonStyle.Success),
-      new ButtonBuilder()
-        .setCustomId("update_cancel")
-        .setLabel("Cancel")
-        .setStyle(ButtonStyle.Danger)
-    ) as any;
-
-  await interaction.editReply({
-    embeds: [confirmEmbed],
-    components: [row as any],
-  });
 }
 
 // ─── Button Handlers ───────────────────────────────────────────────────────
@@ -821,12 +821,12 @@ async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
       },
       {
         name: "/update [hero] [level] [exp]",
-        value: "Update a hero's level and experience. Requires confirmation.",
+        value: "Update a hero's level and experience. Updates instantly without confirmation.",
         inline: false
       },
       {
         name: "/name [newname]",
-        value: "Update your display name. Requires confirmation.",
+        value: "Update your display name.",
         inline: false
       },
       {

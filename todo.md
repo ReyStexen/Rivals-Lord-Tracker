@@ -595,3 +595,16 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 
 ## Session 14 - Bug Fixes
 - [x] Fix /update command EXP validation to accept values higher than 100 (now accepts 0-3100)
+
+
+## Session 36 - Discord Bot /update Command Fixes
+- [x] Remove confirmation modal from /update command
+  - Refactored handleUpdateCommand to update directly
+  - Removed button interaction flow
+  - Added comprehensive error handling
+- [x] Remove percentage symbol from experience display
+  - Fixed experience value to show just the number (e.g., "1509" not "1509%")
+- [x] Fix hero lookup issue (string vs number comparison)
+  - Converted heroId to number for proper HEROES array matching
+- [x] Update /help command to clarify /update behavior
+  - Updated help text to show "/update updates instantly without confirmation"
