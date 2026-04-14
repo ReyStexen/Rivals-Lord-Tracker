@@ -565,3 +565,13 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - 24 passing unit tests
 - Dark theme with Marvel Rivals aesthetic
 - Fully responsive mobile design
+
+## Session 29 - RankDetail Page Layout Fixes
+- [x] Fix red rank card height — reduced padding from p-8 to p-6 so gradient fills entire box
+- [x] Fix rank progression section — replaced horizontal slider with responsive grid layout
+  - Grid displays all 11 tiers without cropping (6 cols mobile, 8 cols tablet, 11 cols desktop)
+  - Circle badges and tier labels fully visible without clipping
+  - Removed overflow-x-auto slider that was causing cropping
+- [x] Verify all 11 rank tiers display correctly (Agent through Champion)
+- [x] All 24 tests passing
+- [x] Dev server running without errors

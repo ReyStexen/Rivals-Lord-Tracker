@@ -92,15 +92,15 @@ export default function RankDetail() {
       </div>
 
       <div className="container mx-auto px-4 py-8 space-y-8">
-        {/* Expanded Rank Card */}
+        {/* Expanded Rank Card - Reduced padding */}
         <Card className="bg-background border border-border overflow-hidden">
           <div
-            className="p-8 text-white"
+            className="p-6 text-white"
             style={{
               background: `linear-gradient(90deg, ${getDarkRankColor(currentRankTier?.name || "Agent")} 0%, ${getRankColor(currentRankTier?.name || "Agent")} 100%)`
             }}
           >
-            <div className="flex items-start justify-between mb-6">
+            <div className="flex items-start justify-between mb-4">
               <div>
                 <div className="text-5xl font-bold mb-2">{Math.floor(avgLevel)}</div>
                 <div className="text-2xl font-semibold opacity-90">{currentRankTier?.name || "Agent"}</div>
@@ -128,7 +128,7 @@ export default function RankDetail() {
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/20">
+            <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-white/20">
               <div>
                 <div className="text-sm opacity-75">Heroes Tracked</div>
                 <div className="text-2xl font-bold">{trackedHeroes.length} / 48</div>
@@ -150,18 +150,19 @@ export default function RankDetail() {
           <h2 className="text-xl font-bold text-foreground">Rank Progression</h2>
           
           <div className="bg-card border border-border rounded-lg p-6">
-            <div className="flex items-center justify-between gap-2 overflow-x-auto pb-4">
+            {/* Tier Grid - No Slider */}
+            <div className="grid grid-cols-6 gap-3 sm:grid-cols-8 md:grid-cols-11">
               {RANK_TIERS.map((tier: any, index: number) => {
                 const isCurrentRank = index === currentRankIndex;
                 const isPassed = index < currentRankIndex;
                 
                 return (
-                  <div key={tier.name} className="flex flex-col items-center gap-2 flex-shrink-0">
+                  <div key={tier.name} className="flex flex-col items-center gap-2">
                     {/* Badge */}
                     <div
-                      className={`w-14 h-14 rounded-full flex items-center justify-center font-bold text-sm transition-all ${
+                      className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                         isCurrentRank
-                          ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-110"
+                          ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
                           : isPassed
                           ? "opacity-100"
                           : "opacity-50"
@@ -172,13 +173,13 @@ export default function RankDetail() {
                           : `linear-gradient(135deg, #333333, #222222)`
                       }}
                     >
-                      <span className="text-white text-xs text-center px-1">
+                      <span className="text-white text-xs text-center">
                         {tier.minLevel}
                       </span>
                     </div>
                     
                     {/* Label */}
-                    <div className={`text-xs font-semibold text-center ${
+                    <div className={`text-xs font-semibold text-center truncate w-full ${
                       isCurrentRank ? "text-yellow-500" : "text-foreground/70"
                     }`}>
                       {tier.name}
@@ -188,8 +189,8 @@ export default function RankDetail() {
               })}
             </div>
 
-            {/* Connection line */}
-            <div className="relative h-1 bg-border rounded-full mt-4 overflow-hidden">
+            {/* Progress Bar */}
+            <div className="relative h-2 bg-border rounded-full mt-4 overflow-hidden">
               <div
                 className="absolute h-full bg-gradient-to-r from-yellow-500 to-yellow-400 transition-all duration-300"
                 style={{
