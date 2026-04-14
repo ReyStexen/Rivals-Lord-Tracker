@@ -579,3 +579,15 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - [x] All 24 tests passing
 - [x] Dev server running without errors
 - [x] Checkpoint saved: manus-webdev://57ca8b3c
+
+## Session 31 - Gradient Consistency Fixes
+- [x] Fixed rank card gradients to match Dashboard exactly
+  - Updated getGradientStyle() with Dashboard's exact color values
+  - All 11 rank tiers now use same gradients as dashboard
+- [x] Updated all rank circles to use gradient backgrounds
+  - Circles now display full gradients (not just solid colors)
+  - Gradients match Dashboard tier colors perfectly
+- [x] Fixed circle detection logic (level-based instead of index-based)
+  - Circles now highlight correctly based on player level
+- [x] All 24 tests passing
+- [x] Dev server running without errors

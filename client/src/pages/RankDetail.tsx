@@ -38,40 +38,22 @@ export default function RankDetail() {
   const currentRankTier = RANK_TIERS.find((tier: any) => avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel);
   const currentRankIndex = RANK_TIERS.findIndex((tier: any) => tier.name === currentRankTier?.name) || 0;
 
-  // Get hex color for rank
-  const getRankColor = (rankName: string): string => {
+  // Get gradient style matching Dashboard
+  const getGradientStyle = (rankName: string): string => {
     const colorMap: Record<string, string> = {
-      "Agent": "#8f7c5d",
-      "Knight": "#b4c1cb",
-      "Captain": "#93c0c7",
-      "Centurion": "#97bbe8",
-      "Lord": "#d5a85f",
-      "Count": "#92c8cc",
-      "Colonel": "#77aed2",
-      "Warrior": "#c882ee",
-      "Elite": "#e98754",
-      "Guardian": "#e380d8",
-      "Champion": "#f02c41"
+      "Agent": "linear-gradient(to right, #6b6b6b, #8b8b8b)",
+      "Knight": "linear-gradient(to right, #6b6b6b, #8b8b8b)",
+      "Captain": "linear-gradient(to right, #2a5fc0, #4a90e2)",
+      "Centurion": "linear-gradient(to right, #2a5fc0, #4a90e2)",
+      "Lord": "linear-gradient(to right, #7b39b6, #9b59b6)",
+      "Count": "linear-gradient(to right, #7b39b6, #9b59b6)",
+      "Colonel": "linear-gradient(to right, #b4855c, #d4a574)",
+      "Warrior": "linear-gradient(to right, #b4855c, #d4a574)",
+      "Elite": "linear-gradient(to right, #6a3118, #e98754)",
+      "Guardian": "linear-gradient(to right, #5a3060, #e380d8)",
+      "Champion": "linear-gradient(to right, #6d1a1d, #fc9900)"
     };
-    return colorMap[rankName] || "#666666"
-  };
-
-  // Get dark version of color for gradient start
-  const getDarkRankColor = (rankName: string): string => {
-    const colorMap: Record<string, string> = {
-      "Agent": "#6b5d47",
-      "Knight": "#7a8a93",
-      "Captain": "#6a9fa7",
-      "Centurion": "#6a8fb8",
-      "Lord": "#9d8a4a",
-      "Count": "#6a9fa7",
-      "Colonel": "#5a8db2",
-      "Warrior": "#9a6aae",
-      "Elite": "#b86a44",
-      "Guardian": "#b35ac8",
-      "Champion": "#6d1a1d"
-    };
-    return colorMap[rankName] || "#333333";
+    return colorMap[rankName] || colorMap["Agent"];
   };
 
   return (
@@ -93,11 +75,11 @@ export default function RankDetail() {
 
       <div className="container mx-auto px-4 py-8 space-y-8">
         {/* Expanded Rank Card - Keep all content, remove black bars */}
-        <div
-          className="rounded-lg text-white"
-          style={{
-            background: `linear-gradient(90deg, ${getDarkRankColor(currentRankTier?.name || "Agent")} 0%, ${getRankColor(currentRankTier?.name || "Agent")} 100%)`
-          }}
+            <div
+              className="rounded-lg p-6 text-white"
+              style={{
+                backgroundImage: getGradientStyle(currentRankTier?.name || "Agent")
+              }}
         >
           <div className="px-6 py-6">
             <div className="flex items-start justify-between mb-4">
@@ -170,9 +152,9 @@ export default function RankDetail() {
                             : "opacity-50"
                         }`}
                         style={{
-                          background: isPassed || isCurrentRank
-                            ? `linear-gradient(135deg, ${tier.hexColor}dd, ${tier.hexColor})`
-                            : `linear-gradient(135deg, #333333, #222222)`
+                          backgroundImage: isPassed || isCurrentRank
+                            ? getGradientStyle(tier.name)
+                            : "linear-gradient(135deg, #333333, #222222)"
                         }}
                       >
                         <span className="text-white text-xs text-center">
@@ -209,9 +191,9 @@ export default function RankDetail() {
                             : "opacity-50"
                         }`}
                         style={{
-                          background: isPassed || isCurrentRank
-                            ? `linear-gradient(135deg, ${tier.hexColor}dd, ${tier.hexColor})`
-                            : `linear-gradient(135deg, #333333, #222222)`
+                          backgroundImage: isPassed || isCurrentRank
+                            ? getGradientStyle(tier.name)
+                            : "linear-gradient(135deg, #333333, #222222)"
                         }}
                       >
                         <span className="text-white text-xs text-center">
