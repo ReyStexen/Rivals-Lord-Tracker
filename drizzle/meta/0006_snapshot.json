@@ -1,8 +1,8 @@
 {
   "version": "5",
   "dialect": "mysql",
-  "id": "ad7762a4-4858-4b7a-83a9-127ce8cd7112",
-  "prevId": "e378f4ad-7477-48f6-bf25-9521990fe231",
+  "id": "d41cc57a-1b4f-4ae7-b12d-598d869debd4",
+  "prevId": "ad7762a4-4858-4b7a-83a9-127ce8cd7112",
   "tables": {
     "hero_progress": {
       "name": "hero_progress",
@@ -190,13 +190,6 @@
         "discordId": {
           "name": "discordId",
           "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "favoriteHeroId": {
-          "name": "favoriteHeroId",
-          "type": "int",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
