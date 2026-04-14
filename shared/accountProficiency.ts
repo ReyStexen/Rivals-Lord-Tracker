@@ -71,7 +71,6 @@ export function getAccountRankColor(rankTitle: RankTierName): string {
     Elite: "from-[var(--rank-elite)] to-[var(--rank-elite)]",
     Guardian: "from-[var(--rank-guardian)] to-[var(--rank-guardian)]",
     Champion: "from-[var(--rank-champion-dark)] to-[var(--rank-champion-light)]",
-    Max: "from-[var(--rank-champion-dark)] to-[var(--rank-champion-light)]",
   };
   return TIER_COLORS[rankTitle] || TIER_COLORS.Agent;
 }
@@ -92,7 +91,6 @@ export function getAccountRankColorHex(rankTitle: RankTierName): number {
     Elite: 0xe98754,
     Guardian: 0xe380d8,
     Champion: 0xfc9900,
-    Max: 0xfc9900,
   };
   return TIER_COLORS[rankTitle] || TIER_COLORS.Agent;
 }
