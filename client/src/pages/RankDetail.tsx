@@ -143,7 +143,6 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const hasReached = avgLevel >= tier.minLevel && !(avgLevel >= 70 && tier.minLevel === 50);
                   
                   return (
                     <div key={tier.name} className="flex flex-col items-center gap-2">
@@ -152,12 +151,10 @@ export default function RankDetail() {
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                           isCurrentRank
                             ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                            : hasReached
-                            ? "opacity-100"
                             : "opacity-50"
                         }`}
                         style={{
-                          backgroundImage: hasReached
+                          backgroundImage: isCurrentRank
                             ? getGradientStyle(tier.name)
                             : "linear-gradient(135deg, #333333, #222222)"
                         }}
@@ -185,7 +182,6 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const hasReached = avgLevel >= tier.minLevel && !(avgLevel >= 70 && tier.minLevel === 50);
                   
                   return (
                     <div key={tier.name} className="flex flex-col items-center gap-2">
@@ -194,12 +190,10 @@ export default function RankDetail() {
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                           isCurrentRank
                             ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                            : hasReached
-                            ? "opacity-100"
                             : "opacity-50"
                         }`}
                         style={{
-                          backgroundImage: hasReached
+                          backgroundImage: isCurrentRank
                             ? getGradientStyle(tier.name)
                             : "linear-gradient(135deg, #333333, #222222)"
                         }}
