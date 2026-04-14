@@ -534,14 +534,6 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] All 24 tests passing
 
 
-## Session 17 - Replace Blurry Icons with User's High-Quality Files
-- [ ] Delete all 144 CDN-hosted blurry hero images (48 per tier)
-- [ ] Receive high-quality hero icon files from user
-- [ ] Upload user's files to CDN
-- [ ] Update heroAvatars.ts with new CDN URLs
-- [ ] Verify icons are sharp and clear
-
-
 ## Session 17 - Final Icon Fix & Completion
 - [x] Replaced blurry downloaded hero icons with user's high-quality files
 - [x] Uploaded all 142 hero icon files (48 heroes × 3 tiers) to CDN in batches
