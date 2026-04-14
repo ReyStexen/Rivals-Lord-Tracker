@@ -886,6 +886,21 @@ export async function startDiscordBot() {
     const applicationId = botUser.id;
 
     console.log(`[Discord] Registering ${commands.length} slash commands...`);
+    
+    // Delete old commands first to force cache refresh
+    try {
+      const existingCommands = await rest.get(Routes.applicationCommands(applicationId));
+      if (Array.isArray(existingCommands)) {
+        for (const cmd of existingCommands) {
+          await rest.delete(Routes.applicationCommand(applicationId, cmd.id));
+        }
+        console.log(`[Discord] Deleted ${existingCommands.length} old commands`);
+      }
+    } catch (err) {
+      console.error("[Discord] Failed to delete old commands:", err);
+    }
+    
+    // Register new commands
     await rest.put(Routes.applicationCommands(applicationId), { body: commands });
     console.log("[Discord] Slash commands registered successfully");
 
