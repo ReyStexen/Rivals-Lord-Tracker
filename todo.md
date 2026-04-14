@@ -591,3 +591,12 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Circles now highlight correctly based on player level
 - [x] All 24 tests passing
 - [x] Dev server running without errors
+
+## Session 32 - Circle Highlighting Fix for Level 70
+- [x] Fixed circle highlighting logic in rank progression
+  - When user reaches level 70, level 50 (Champion) circle stops being filled/circled
+  - Only level 70 (Max) circle shows as current rank
+  - Special case in isCurrentRank logic: if avgLevel >= 70 && tier.minLevel === 50, return false
+- [x] Rank card still shows "Champion" for level 70 (no Max tier added)
+- [x] All 24 tests passing
+- [x] Dev server running without errors
