@@ -262,10 +262,10 @@ function buildSlashCommands() {
     .addStringOption(option =>
       option
         .setName("newname")
-        .setDescription("Your new display name (1-50 characters)")
+        .setDescription("Your new display name (1-28 characters)")
         .setRequired(true)
         .setMinLength(1)
-        .setMaxLength(50)
+        .setMaxLength(28)
     );
 
   commands.push(nameCommand.toJSON());
