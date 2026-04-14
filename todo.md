@@ -525,3 +525,10 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Cleaned up server/_core/cookies.ts: removed dead LOCAL_HOSTS, isIpAddress, and commented-out domain logic
 - [x] Zero TypeScript unused-locals errors confirmed
 - [x] All 24 tests still passing
+
+## Session 16 - Fix All Hero Icons (Hotlink Protection Issue)
+- [x] Download all 48 hero images (3 tiers each: default, deluxe, dynamic) from Fandom wiki
+- [x] Upload all 144 images to CDN via manus-upload-file --webdev (48 per tier)
+- [x] Update heroAvatars.ts with CDN URLs so icons never break (no hotlink protection)
+- [x] Verified all icons load in the dashboard (confirmed via screenshot)
+- [x] All 24 tests passing
