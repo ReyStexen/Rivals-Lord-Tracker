@@ -808,14 +808,6 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
 }
 
 async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
-  // Defer the interaction with ephemeral flag
-  try {
-    await interaction.deferReply({ ephemeral: true });
-  } catch (error) {
-    console.error("[Discord] Failed to defer /help reply:", error);
-    return;
-  }
-
   // Create help embed with all commands
   const helpEmbed = new EmbedBuilder()
     .setColor(0x3b82f6)
@@ -855,21 +847,22 @@ async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
     )
     .setFooter({ text: "Bot created by Rey" });
 
-  // Send help embed as ephemeral message in chat
+  // Reply immediately with ephemeral flag (no defer needed)
   try {
-    await interaction.editReply({
+    await interaction.reply({
       embeds: [helpEmbed],
-      content: ""
+      ephemeral: true
     });
   } catch (error) {
     console.error("[Discord] Failed to send help message:", error);
-    await interaction.editReply({
+    await interaction.reply({
       embeds: [
         new EmbedBuilder()
           .setColor(0xff0000)
           .setTitle("Error")
           .setDescription("Could not display help message. Please try again later.")
-      ]
+      ],
+      ephemeral: true
     });
   }
 }
