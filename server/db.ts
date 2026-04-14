@@ -355,3 +355,25 @@ export async function getUserByEmail(email: string) {
 
   return result.length > 0 ? result[0] : undefined;
 }
+
+/**
+ * Update user's favorite hero
+ */
+export async function setFavoriteHero(userId: number, heroId: number | null) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(users).set({ favoriteHeroId: heroId }).where(eq(users.id, userId));
+  return getUserById(userId);
+}
+
+/**
+ * Get user's favorite hero ID
+ */
+export async function getFavoriteHeroId(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+
+  const result = await db.select({ favoriteHeroId: users.favoriteHeroId }).from(users).where(eq(users.id, userId)).limit(1);
+  return result.length > 0 ? result[0].favoriteHeroId : null;
+}

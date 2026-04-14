@@ -372,6 +372,40 @@ export const appRouter = router({
           });
         }
       }),
+
+    setFavoriteHero: protectedProcedure
+      .input(
+        z.object({
+          heroId: z.number().int().positive().nullable(),
+        })
+      )
+      .mutation(async ({ input, ctx }) => {
+        try {
+          const updated = await db.setFavoriteHero(ctx.user.id, input.heroId);
+          if (!updated) throw new Error("Failed to set favorite hero");
+          return {
+            success: true,
+            favoriteHeroId: updated.favoriteHeroId,
+          };
+        } catch (error: any) {
+          throw new TRPCError({
+            code: "BAD_REQUEST",
+            message: error.message || "Failed to set favorite hero",
+          });
+        }
+      }),
+
+    getFavoriteHero: protectedProcedure.query(async ({ ctx }) => {
+      try {
+        const favoriteHeroId = await db.getFavoriteHeroId(ctx.user.id);
+        return { favoriteHeroId };
+      } catch (error: any) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to get favorite hero",
+        });
+      }
+    }),
   }),
 
   /** Public endpoint for Discord bot to query hero progress */

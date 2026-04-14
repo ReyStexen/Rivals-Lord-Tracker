@@ -36,6 +36,13 @@
       "when": 1776068739692,
       "tag": "0004_chunky_epoch",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1776129823016,
+      "tag": "0005_rapid_ezekiel",
+      "breakpoints": true
     }
   ]
 }
