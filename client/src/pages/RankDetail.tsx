@@ -139,11 +139,11 @@ export default function RankDetail() {
               {/* Top Row - First 6 tiers */}
               <div className="grid grid-cols-6 gap-3">
                 {RANK_TIERS.slice(0, 6).map((tier: any, index: number) => {
-                  // Special case: if at level 70, don't highlight Champion (level 50)
+                  // Special case: if at level 70, Champion (level 50) is passed, not current
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const isPassed = avgLevel > tier.maxLevel && !(avgLevel >= 70 && tier.minLevel === 50);
+                  const isPassed = avgLevel > tier.maxLevel;
                   const isFuture = avgLevel < tier.minLevel;
                   
                   return (
@@ -184,11 +184,11 @@ export default function RankDetail() {
               {/* Bottom Row - Last 5 tiers + Level 70 completion circle */}
               <div className="grid grid-cols-6 gap-3">
                 {RANK_TIERS.slice(6, 11).map((tier: any, index: number) => {
-                  // Special case: if at level 70, don't highlight Champion (level 50)
+                  // Special case: if at level 70, Champion (level 50) is passed, not current
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const isPassed = avgLevel > tier.maxLevel && !(avgLevel >= 70 && tier.minLevel === 50);
+                  const isPassed = avgLevel > tier.maxLevel;
                   const isFuture = avgLevel < tier.minLevel;
                   
                   return (
