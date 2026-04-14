@@ -54,17 +54,17 @@ const ROLE_COLORS: Record<string, string> = {
 };
 
 const TIER_COLORS: Record<string, string> = {
-  Agent: "from-zinc-600 to-zinc-500",
-  Knight: "from-zinc-500 to-zinc-400",
-  Captain: "from-blue-600 to-blue-500",
-  Centurion: "from-blue-500 to-blue-400",
-  Lord: "from-purple-600 to-purple-500",
-  Count: "from-purple-500 to-purple-400",
-  Colonel: "from-amber-600 to-amber-500",
-  Warrior: "from-amber-500 to-amber-400",
-  Elite: "from-orange-500 to-orange-400",
-  Guardian: "from-red-500 to-red-400",
-  Champion: "from-red-500 to-yellow-500",
+  Agent: "linear-gradient(to right, #3d3a2e, #8f7c5d)",
+  Knight: "linear-gradient(to right, #4a5563, #b4c1cb)",
+  Captain: "linear-gradient(to right, #3d5460, #93c0c7)",
+  Centurion: "linear-gradient(to right, #3d5578, #97bbe8)",
+  Lord: "linear-gradient(to right, #5a4620, #d5a85f)",
+  Count: "linear-gradient(to right, #3d5f62, #92c8cc)",
+  Colonel: "linear-gradient(to right, #2d4060, #77aed2)",
+  Warrior: "linear-gradient(to right, #4d2d5e, #c882ee)",
+  Elite: "linear-gradient(to right, #6a3118, #e98754)",
+  Guardian: "linear-gradient(to right, #5a3060, #e380d8)",
+  Champion: "linear-gradient(to right, #6d1a1d, #fc9900)",
 };
 
 export default function Dashboard() {
@@ -438,7 +438,8 @@ function HeroCard({ hero, onEdit }: { hero: HeroProgress; onEdit: () => void }) 
           <div className="flex items-center gap-1.5">
             <Badge
               variant="secondary"
-              className={`text-[10px] px-1.5 py-0 bg-gradient-to-r ${tierColor} text-white border-0`}
+              className="text-[10px] px-1.5 py-0 text-white border-0"
+              style={{ background: tierColor }}
             >
               {hero.rankTitle}
             </Badge>
