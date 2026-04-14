@@ -754,8 +754,15 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
-  // Do DB lookup (already deferred by dispatch handler)
-  // Now do DB lookup after deferring
+  // Defer the interaction first
+  try {
+    await interaction.deferReply();
+  } catch (error) {
+    console.error("[Discord] Failed to defer /name reply:", error);
+    return;
+  }
+
+  // Do DB lookup
   const user = await db.getUserByDiscordId(interaction.user.id);
   if (!user) {
     await interaction.editReply({
