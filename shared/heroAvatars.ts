@@ -254,11 +254,11 @@ export function getHeroAvatarForLevel(heroName: string, level: number): string {
   if (level >= 50 && avatars.dynamic) {
     return avatars.dynamic;
   }
-  // Lord tier (level 25-49)
-  if (level >= 25 && avatars.deluxe) {
+  // Lord tier (level 20-49)
+  if (level >= 20 && avatars.deluxe) {
     return avatars.deluxe;
   }
-  // Default tier (level 1-24)
+  // Default tier (level 1-19)
   return avatars.default;
 }
 
