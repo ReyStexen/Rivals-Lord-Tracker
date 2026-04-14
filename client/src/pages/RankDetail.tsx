@@ -1,4 +1,5 @@
-import { useAuth } from "@/hooks/useAuth";
+'use client';
+
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -6,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { RANK_TIERS } from "@shared/proficiency";
 import { trpc } from "@/lib/trpc";
 import { useMemo } from "react";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function RankDetail() {
   const { user, isAuthenticated } = useAuth();
@@ -38,17 +40,17 @@ export default function RankDetail() {
   const currentRankTier = RANK_TIERS.find((tier: any) => avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel);
   const currentRankIndex = RANK_TIERS.findIndex((tier: any) => tier.name === currentRankTier?.name) || 0;
 
-  // Get gradient style matching Dashboard
+  // Get gradient style matching Dashboard exactly
   const getGradientStyle = (rankName: string): string => {
     const colorMap: Record<string, string> = {
-      "Agent": "linear-gradient(to right, #6b6b6b, #8b8b8b)",
-      "Knight": "linear-gradient(to right, #6b6b6b, #8b8b8b)",
-      "Captain": "linear-gradient(to right, #2a5fc0, #4a90e2)",
-      "Centurion": "linear-gradient(to right, #2a5fc0, #4a90e2)",
-      "Lord": "linear-gradient(to right, #7b39b6, #9b59b6)",
-      "Count": "linear-gradient(to right, #7b39b6, #9b59b6)",
-      "Colonel": "linear-gradient(to right, #b4855c, #d4a574)",
-      "Warrior": "linear-gradient(to right, #b4855c, #d4a574)",
+      "Agent": "linear-gradient(to right, #3d3a2e, #8f7c5d)",
+      "Knight": "linear-gradient(to right, #4a5563, #b4c1cb)",
+      "Captain": "linear-gradient(to right, #3d5460, #93c0c7)",
+      "Centurion": "linear-gradient(to right, #3d5578, #97bbe8)",
+      "Lord": "linear-gradient(to right, #5a4620, #d5a85f)",
+      "Count": "linear-gradient(to right, #3d5f62, #92c8cc)",
+      "Colonel": "linear-gradient(to right, #2d4060, #77aed2)",
+      "Warrior": "linear-gradient(to right, #4d2d5e, #c882ee)",
       "Elite": "linear-gradient(to right, #6a3118, #e98754)",
       "Guardian": "linear-gradient(to right, #5a3060, #e380d8)",
       "Champion": "linear-gradient(to right, #6d1a1d, #fc9900)"
@@ -141,7 +143,7 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const isPassed = avgLevel > tier.maxLevel && !(avgLevel >= 70 && tier.minLevel === 50);
+                  const hasReached = avgLevel >= tier.minLevel && !(avgLevel >= 70 && tier.minLevel === 50);
                   
                   return (
                     <div key={tier.name} className="flex flex-col items-center gap-2">
@@ -150,12 +152,12 @@ export default function RankDetail() {
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                           isCurrentRank
                             ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                            : isPassed
+                            : hasReached
                             ? "opacity-100"
                             : "opacity-50"
                         }`}
                         style={{
-                          backgroundImage: isCurrentRank
+                          backgroundImage: hasReached
                             ? getGradientStyle(tier.name)
                             : "linear-gradient(135deg, #333333, #222222)"
                         }}
@@ -183,7 +185,7 @@ export default function RankDetail() {
                   const isCurrentRank = avgLevel >= 70 && tier.minLevel === 50
                     ? false
                     : avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel;
-                  const isPassed = avgLevel > tier.maxLevel && !(avgLevel >= 70 && tier.minLevel === 50);
+                  const hasReached = avgLevel >= tier.minLevel && !(avgLevel >= 70 && tier.minLevel === 50);
                   
                   return (
                     <div key={tier.name} className="flex flex-col items-center gap-2">
@@ -192,12 +194,12 @@ export default function RankDetail() {
                         className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                           isCurrentRank
                             ? "ring-2 ring-offset-2 ring-offset-background ring-yellow-500 scale-105"
-                            : isPassed
+                            : hasReached
                             ? "opacity-100"
                             : "opacity-50"
                         }`}
                         style={{
-                          backgroundImage: isCurrentRank
+                          backgroundImage: hasReached
                             ? getGradientStyle(tier.name)
                             : "linear-gradient(135deg, #333333, #222222)"
                         }}
