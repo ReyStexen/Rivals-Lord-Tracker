@@ -67,6 +67,11 @@ export const ACCOUNT_BADGES: Record<RankTierName, BadgeData> = {
     squareUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/champion_60f2766c.webp",
     iconUrl: "https://static.wikia.nocookie.net/marvel-rivals/images/b/b6/Proficiency_Badge_Icon_-_Champion.png/revision/latest?cb=20260117012227",
   },
+  Max: {
+    rankTitle: "Max",
+    squareUrl: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/champion_60f2766c.webp",
+    iconUrl: "https://static.wikia.nocookie.net/marvel-rivals/images/b/b6/Proficiency_Badge_Icon_-_Champion.png/revision/latest?cb=20260117012227",
+  },
 };
 
 /**

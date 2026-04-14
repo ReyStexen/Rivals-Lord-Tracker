@@ -592,5 +592,8 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - [x] Fixed Champion tier maxLevel from 70 to 69
   - Level 70 now only highlights the Max circle, not Champion
   - Ensures proper circle highlighting at max level
+- [x] Added Max tier to RANK_TIERS for level 70
+  - Max tier duplicates Champion's gradient and badge data
+  - Rank card now shows "Max" for level 70 with Champion gradient
 - [x] All 24 tests passing
 - [x] Dev server running without errors

@@ -34,8 +34,11 @@ export default function RankDetail() {
     );
   }
 
-  // Find current rank tier
-  const currentRankTier = RANK_TIERS.find((tier: any) => avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel);
+  // Find current rank tier (special handling for level 70)
+  let currentRankTier = RANK_TIERS.find((tier: any) => avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel);
+  if (avgLevel >= 70 && currentRankTier?.name !== "Champion") {
+    currentRankTier = RANK_TIERS.find((tier: any) => tier.name === "Champion");
+  }
   const currentRankIndex = RANK_TIERS.findIndex((tier: any) => tier.name === currentRankTier?.name) || 0;
 
   // Get gradient style matching Dashboard
@@ -51,7 +54,8 @@ export default function RankDetail() {
       "Warrior": "linear-gradient(to right, #b4855c, #d4a574)",
       "Elite": "linear-gradient(to right, #6a3118, #e98754)",
       "Guardian": "linear-gradient(to right, #5a3060, #e380d8)",
-      "Champion": "linear-gradient(to right, #6d1a1d, #fc9900)"
+      "Champion": "linear-gradient(to right, #6d1a1d, #fc9900)",
+      "Max": "linear-gradient(to right, #6d1a1d, #fc9900)"
     };
     return colorMap[rankName] || colorMap["Agent"];
   };
