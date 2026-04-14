@@ -41,17 +41,17 @@ export default function RankDetail() {
   // Get gradient style matching Dashboard
   const getGradientStyle = (rankName: string): string => {
     const colorMap: Record<string, string> = {
-      "Agent": "linear-gradient(to right, #6b6b6b, #8b8b8b)",
-      "Knight": "linear-gradient(to right, #6b6b6b, #8b8b8b)",
-      "Captain": "linear-gradient(to right, #2a5fc0, #4a90e2)",
-      "Centurion": "linear-gradient(to right, #2a5fc0, #4a90e2)",
-      "Lord": "linear-gradient(to right, #7b39b6, #9b59b6)",
-      "Count": "linear-gradient(to right, #7b39b6, #9b59b6)",
-      "Colonel": "linear-gradient(to right, #b4855c, #d4a574)",
-      "Warrior": "linear-gradient(to right, #b4855c, #d4a574)",
-      "Elite": "linear-gradient(to right, #6a3118, #e98754)",
-      "Guardian": "linear-gradient(to right, #5a3060, #e380d8)",
-      "Champion": "linear-gradient(to right, #6d1a1d, #fc9900)"
+      "Agent": "linear-gradient(to right, #52525b, #3f3f46)",
+      "Knight": "linear-gradient(to right, #52525b, #3f3f46)",
+      "Captain": "linear-gradient(to right, #1e3a8a, #1e40af)",
+      "Centurion": "linear-gradient(to right, #1e40af, #1e3a8a)",
+      "Lord": "linear-gradient(to right, #7c3aed, #6d28d9)",
+      "Count": "linear-gradient(to right, #6d28d9, #7c3aed)",
+      "Colonel": "linear-gradient(to right, #b45309, #d97706)",
+      "Warrior": "linear-gradient(to right, #d97706, #b45309)",
+      "Elite": "linear-gradient(to right, #ea580c, #f97316)",
+      "Guardian": "linear-gradient(to right, #dc2626, #ef4444)",
+      "Champion": "linear-gradient(to right, #dc2626, #fbbf24)"
     };
     return colorMap[rankName] || colorMap["Agent"];
   };
