@@ -1,4 +1,4 @@
-import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, Interaction, ChatInputCommandInteraction, ButtonInteraction } from "discord.js";
+import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, ChatInputCommandInteraction, ButtonInteraction } from "discord.js";
 import { ENV } from "./_core/env";
 import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
@@ -512,7 +512,6 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
 
   // Calculate stats
   const avgLevelExact = tracked.reduce((sum, p) => sum + p.level, 0) / tracked.length;
-  const avgLevel = Math.round(avgLevelExact);
   const maxLevel = Math.max(...tracked.map(p => p.level));
   const maxHeroProgress = tracked.find(p => p.level === maxLevel);
   const maxHero = maxHeroProgress ? HEROES.find(h => h.id === maxHeroProgress.heroId) : null;
@@ -715,7 +714,6 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
 
   if (customId.startsWith("name_confirm_")) {
     const parts = customId.split("_");
-    const userId = parts[2];
     const encodedName = parts.slice(3).join("_");
     const newName = Buffer.from(encodedName, "base64").toString();
 

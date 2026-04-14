@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import Navbar from "@/components/Navbar";
@@ -15,9 +15,9 @@ import {
   Shield, Loader2, Search, Swords, Heart, ShieldCheck,
   Gift, ChevronUp, Star, Trophy, Pencil, Check, X
 } from "lucide-react";
-import { getHeroAvatarForLevel, HERO_AVATARS } from "@shared/heroAvatars";
+import { getHeroAvatarForLevel } from "@shared/heroAvatars";
 import { RANK_TIERS } from "@shared/proficiency";
-import { calculateAccountRank, getAccountRankColor } from "@shared/accountProficiency";
+import { calculateAccountRank } from "@shared/accountProficiency";
 import { getBadgeForRank } from "@shared/accountBadges";
 import { toast } from "sonner";
 

@@ -508,3 +508,20 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
 - [x] Dashboard displays all 48 heroes with correct champion-tier icons
 - [x] All 24 tests passing
 - [x] Dev server running without errors
+
+## Session 15 - Codebase Cleanup
+- [x] Deleted server/test_fuzzy_debug.ts (leftover debug script, not used)
+- [x] Deleted client/src/pages/ComponentShowcase.tsx (dev artifact, not routed anywhere)
+- [x] Removed unused getRankTitle import from server/routers.ts
+- [x] Removed unused InsertHeroProgress import from server/db.ts
+- [x] Removed unused uniqueIndex import from drizzle/schema.ts
+- [x] Removed unused Interaction import from server/discordBot.ts
+- [x] Removed unused avgLevel variable from discordBot.ts profile handler
+- [x] Removed unused userId variable from discordBot.ts button handler
+- [x] Removed unused DialogTrigger, TabsContent imports from Dashboard.tsx
+- [x] Removed unused HERO_AVATARS, getAccountRankColor imports from Dashboard.tsx
+- [x] Removed unused RANK_TIERS, getTierProgress, getUpcomingRewards imports from HeroDetail.tsx
+- [x] Removed unused isAnimated prop from AvatarTierPreview component
+- [x] Cleaned up server/_core/cookies.ts: removed dead LOCAL_HOSTS, isIpAddress, and commented-out domain logic
+- [x] Zero TypeScript unused-locals errors confirmed
+- [x] All 24 tests still passing

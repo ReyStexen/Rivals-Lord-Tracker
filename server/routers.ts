@@ -6,7 +6,7 @@ import { sdk } from "./_core/sdk";
 import { z } from "zod";
 import * as db from "./db";
 import { fetchPlayerStats, getHeroThumbnailUrl } from "./marvelApi";
-import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
+import { HEROES, getTierProgress, getUpcomingRewards } from "../shared/proficiency";
 import { TRPCError } from "@trpc/server";
 import { ONE_YEAR_MS } from "@shared/const";
 import { sendEmail, generatePasswordResetEmailHTML } from "./_core/email";

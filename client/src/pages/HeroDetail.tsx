@@ -15,7 +15,7 @@ import {
   Crosshair, Skull, Trophy
 } from "lucide-react";
 import { getHeroAvatarForLevel, getHeroAvatars } from "@shared/heroAvatars";
-import { RANK_TIERS, HEROES, getTierProgress, getUpcomingRewards, LEVEL_REWARDS } from "@shared/proficiency";
+import { HEROES, LEVEL_REWARDS } from "@shared/proficiency";
 import { toast } from "sonner";
 
 const ROLE_ICONS: Record<string, React.ReactNode> = {
@@ -288,7 +288,6 @@ export default function HeroDetail() {
                 url={avatars.dynamic}
                 active={hero.level >= 50}
                 locked={hero.level < 50}
-                isAnimated
               />
             </div>
           </div>
@@ -350,9 +349,9 @@ export default function HeroDetail() {
 }
 
 function AvatarTierPreview({
-  label, sublabel, url, active, locked, isAnimated
+  label, sublabel, url, active, locked
 }: {
-  label: string; sublabel: string; url: string; active: boolean; locked?: boolean; isAnimated?: boolean;
+  label: string; sublabel: string; url: string; active: boolean; locked?: boolean;
 }) {
   return (
     <div className={`text-center p-3 rounded-xl border transition-all ${
