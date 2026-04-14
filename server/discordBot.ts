@@ -808,6 +808,14 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
 }
 
 async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
+  // Defer the interaction with ephemeral flag
+  try {
+    await interaction.deferReply({ ephemeral: true });
+  } catch (error) {
+    console.error("[Discord] Failed to defer /help reply:", error);
+    return;
+  }
+
   // Create help embed with all commands
   const helpEmbed = new EmbedBuilder()
     .setColor(0x3b82f6)
