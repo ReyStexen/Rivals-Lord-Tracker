@@ -459,3 +459,34 @@ The tracker is ready to publish! Click the **Publish** button in the Management 
   - Progress bar shows completion percentage
 - [x] Add back button to return to dashboard
   - Back button with ArrowLeft icon navigates to /dashboard
+
+
+## Session 29 - Missing Heroes Bug Fix
+- [ ] Add missing heroes: Peni Parker, Phoenix, Squirrel Girl
+  - Check database for hero records
+  - Verify hero icons are available
+  - Update hero list if needed
+- [ ] Verify all 48 heroes display on website
+  - Test hero grid loads correctly
+  - Verify no heroes are missing from display
+
+
+## Session 14 - Hero Icons & RankDetail Page Fixed
+- [x] Fixed broken hero icons by updating heroAvatars.ts with rivalskins.com CDN URLs
+  - All 48 heroes now have consistent, working avatar URLs
+  - Peni Parker, Phoenix, and Squirrel Girl icons now load correctly
+  - Removed old broken Wikia URLs with hotlink protection issues
+  - All 24 tests passing
+- [x] Fixed RankDetail component React hooks error
+  - Moved useMemo hook before conditional returns (React hooks rules)
+  - RankDetail page now loads correctly with expanded rank card
+  - Rank tier progression visualization displays all 11 tiers
+  - Current rank highlighted with yellow ring
+  - Back button navigation to dashboard working
+  - All 24 tests passing
+- [x] Verified website functionality
+  - Dashboard displays all 48 heroes with correct icons
+  - Hero cards show proper proficiency levels and rank tiers
+  - RankDetail page shows account rank progression
+  - All UI elements rendering correctly
+  - Dev server running without errors

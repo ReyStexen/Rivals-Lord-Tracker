@@ -17,15 +17,7 @@ export default function RankDetail() {
     { enabled: isAuthenticated }
   );
 
-  if (!user || progressLoading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <p className="text-foreground">Loading...</p>
-      </div>
-    );
-  }
-
-  // Calculate stats
+  // Calculate stats - must be before conditional returns
   const trackedHeroes = heroProgress || [];
   const avgLevel = useMemo(() => {
     if (!trackedHeroes.length) return 0;
@@ -33,6 +25,14 @@ export default function RankDetail() {
     if (!tracked.length) return 0;
     return Math.round((tracked.reduce((sum: number, h: any) => sum + h.level, 0) / tracked.length) * 10) / 10;
   }, [trackedHeroes]);
+
+  if (!user || progressLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-foreground">Loading...</p>
+      </div>
+    );
+  }
 
   // Find current rank tier
   const currentRankTier = RANK_TIERS.find((tier: any) => avgLevel >= tier.minLevel && avgLevel <= tier.maxLevel);
