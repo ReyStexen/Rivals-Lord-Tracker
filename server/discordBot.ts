@@ -855,22 +855,20 @@ async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
     )
     .setFooter({ text: "Bot created by Rey" });
 
-  // Send as DM
+  // Send help embed as ephemeral message in chat
   try {
-    await interaction.user.send({ embeds: [helpEmbed] });
     await interaction.editReply({
-      content: "✅ Help message sent to your DMs!",
-      embeds: [],
-      components: []
+      embeds: [helpEmbed],
+      content: ""
     });
   } catch (error) {
-    console.error("[Discord] Failed to send help DM:", error);
+    console.error("[Discord] Failed to send help message:", error);
     await interaction.editReply({
       embeds: [
         new EmbedBuilder()
           .setColor(0xff0000)
           .setTitle("Error")
-          .setDescription("Could not send DM. Make sure you have DMs enabled!")
+          .setDescription("Could not display help message. Please try again later.")
       ]
     });
   }
