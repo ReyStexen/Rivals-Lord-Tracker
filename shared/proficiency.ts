@@ -14,7 +14,7 @@ export const RANK_TIERS = [
   { name: "Warrior",   minLevel: 35, maxLevel: 39, xpPerLevel: 1600 },
   { name: "Elite",     minLevel: 40, maxLevel: 44, xpPerLevel: 1600 },
   { name: "Guardian",  minLevel: 45, maxLevel: 49, xpPerLevel: 1600 },
-  { name: "Champion",  minLevel: 50, maxLevel: 70, xpPerLevel: 3100 },
+  { name: "Champion",  minLevel: 50, maxLevel: 69, xpPerLevel: 3100 },
 ] as const;
 
 export type RankTierName = typeof RANK_TIERS[number]["name"];

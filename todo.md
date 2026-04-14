@@ -589,5 +589,8 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Gradients match Dashboard tier colors perfectly
 - [x] Fixed circle detection logic (level-based instead of index-based)
   - Circles now highlight correctly based on player level
+- [x] Fixed Champion tier maxLevel from 70 to 69
+  - Level 70 now only highlights the Max circle, not Champion
+  - Ensures proper circle highlighting at max level
 - [x] All 24 tests passing
 - [x] Dev server running without errors
