@@ -234,7 +234,7 @@ export default function Dashboard() {
                         <span>Progress to Level {stats.accountRank.nextLevel}</span>
                         <span>{stats.accountRank.progressPercent}%</span>
                       </div>
-                      <Progress value={stats.accountRank.progressPercent} className="h-1.5 bg-black/20" />
+                      <Progress value={stats.accountRank.progressPercent} className="h-1.5 bg-black/20 [&>*]:bg-white" />
                     </div>
                   )}
                 </div>
