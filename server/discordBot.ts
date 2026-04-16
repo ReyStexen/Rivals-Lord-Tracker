@@ -659,17 +659,12 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
-  // Check if already deferred/replied
-  if (interaction.deferred || interaction.replied) {
-    // Already deferred by central handler, just continue
-  } else {
-    // Defer if not already deferred
-    try {
-      await interaction.deferReply();
-    } catch (error) {
-      console.error("[Discord] Failed to defer /name reply:", error);
-      return;
-    }
+  // Note: /name is excluded from central defer, so we always need to defer here
+  try {
+    await interaction.deferReply();
+  } catch (error) {
+    console.error("[Discord] Failed to defer /name reply:", error);
+    return;
   }
 
   // Do DB lookup
@@ -985,13 +980,16 @@ export async function startDiscordBot() {
         const { commandName } = interaction;
 
         // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help and /name which handle their own replies)
-        if (commandName !== "link" && commandName !== "help" && commandName !== "name") {
+        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name";
+        if (shouldDeferCentrally) {
           try {
             await interaction.deferReply();
           } catch (error) {
             console.error(`[Discord] Failed to defer reply for /${commandName}:`, error);
             return; // Can't respond if defer fails
           }
+        } else {
+          console.log(`[Discord] Skipping central defer for /${commandName}`);
         }
 
         try {
