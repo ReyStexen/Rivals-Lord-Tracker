@@ -794,21 +794,11 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
     // Verify that only the command author can click this button
     if (interaction.user.id !== authorId) {
       try {
+        // Just defer the update and do nothing - buttons stay visible for the author
         await interaction.deferUpdate();
       } catch (error) {
         console.error("[Discord] Failed to defer unauthorized button:", error);
-        return;
       }
-      
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Unauthorized")
-            .setDescription("Only the person who used the /name command can confirm this action.")
-        ],
-        components: []
-      });
       return;
     }
 
@@ -852,21 +842,11 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
     // Verify that only the command author can click this button
     if (interaction.user.id !== authorId) {
       try {
+        // Just defer the update and do nothing - buttons stay visible for the author
         await interaction.deferUpdate();
       } catch (error) {
         console.error("[Discord] Failed to defer unauthorized cancel button:", error);
-        return;
       }
-      
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Unauthorized")
-            .setDescription("Only the person who used the /name command can cancel this action.")
-        ],
-        components: []
-      });
       return;
     }
     
