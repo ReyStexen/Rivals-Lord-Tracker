@@ -233,8 +233,8 @@ export async function updateDisplayName(userId: number, displayName: string) {
   }
 
   const trimmed = displayName.trim();
-  if (trimmed.length > 28) {
-    throw new Error("Display name must be 28 characters or less");
+  if (trimmed.length > 255) {
+    throw new Error("Display name must be 255 characters or less");
   }
 
   await db.update(users).set({ displayName: trimmed }).where(eq(users.id, userId));

@@ -1,4 +1,4 @@
-import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, ChatInputCommandInteraction, ButtonInteraction, ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js";
+import { Client, REST, Routes, SlashCommandBuilder, EmbedBuilder, GatewayIntentBits, ChatInputCommandInteraction, ButtonInteraction } from "discord.js";
 import { ENV } from "./_core/env";
 import * as db from "./db";
 import { HEROES, getTierProgress, getUpcomingRewards, getRankTitle } from "../shared/proficiency";
@@ -645,6 +645,14 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
+  // Defer the interaction first
+  try {
+    await interaction.deferReply();
+  } catch (error) {
+    console.error("[Discord] Failed to defer /name reply:", error);
+    return;
+  }
+
   // Do DB lookup
   const user = await db.getUserByDiscordId(interaction.user.id);
   if (!user) {
@@ -660,6 +668,7 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   }
 
   // Build confirmation embed
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = await import("discord.js");
   const encodedName = Buffer.from(newName).toString("base64");
 
   const confirmEmbed = new EmbedBuilder()
@@ -690,128 +699,62 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
 }
 
 async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
-  try {
-    // Create help embed with all commands
-    const helpEmbed = new EmbedBuilder()
-      .setColor(0x3b82f6)
-      .setTitle("Rivals Hero Tracker - Commands")
-      .setDescription("Here are all the available commands:")
-      .addFields(
-        {
-          name: "/hero [name] [user]",
-          value: "Check a hero's proficiency level. Leave [user] empty to check your own.",
-          inline: false
-        },
-        {
-          name: "/update [hero] [level] [exp]",
-          value: "Update a hero's level and experience.",
-          inline: false
-        },
-        {
-          name: "/name [newname]",
-          value: "Update your display name.",
-          inline: false
-        },
-        {
-          name: "/profile [user]",
-          value: "View your or someone else's full profile with all tracked heroes.",
-          inline: false
-        },
-        {
-          name: "/link [your-uid]",
-          value: "Link your Discord account to your tracker profile.",
-          inline: false
-        },
-        {
-          name: "/help",
-          value: "Show this help message.",
-          inline: false
-        }
-      )
-      .setFooter({ text: "Bot created by Rey" });
+  // Create help embed with all commands
+  const helpEmbed = new EmbedBuilder()
+    .setColor(0x3b82f6)
+    .setTitle("Rivals Hero Tracker - Commands")
+    .setDescription("Here are all the available commands:")
+    .addFields(
+      {
+        name: "/hero [name] [user]",
+        value: "Check a hero's proficiency level. Leave [user] empty to check your own.",
+        inline: false
+      },
+      {
+        name: "/update [hero] [level] [exp]",
+        value: "Update a hero's level and experience.",
+        inline: false
+      },
+      {
+        name: "/name [newname]",
+        value: "Update your display name.",
+        inline: false
+      },
+      {
+        name: "/profile [user]",
+        value: "View your or someone else's full profile with all tracked heroes.",
+        inline: false
+      },
+      {
+        name: "/link [your-uid]",
+        value: "Link your Discord account to your tracker profile.",
+        inline: false
+      },
+      {
+        name: "/help",
+        value: "Show this help message.",
+        inline: false
+      }
+    )
+    .setFooter({ text: "Bot created by Rey" });
 
-    // Use editReply to send the help message
-    await interaction.editReply({
-      embeds: [helpEmbed]
+  // Reply immediately with ephemeral flag (no defer needed)
+  try {
+    await interaction.reply({
+      embeds: [helpEmbed],
+      ephemeral: true
     });
   } catch (error) {
     console.error("[Discord] Failed to send help message:", error);
-    try {
-      await interaction.editReply({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0xff0000)
-            .setTitle("Error")
-            .setDescription("Could not display help message. Please try again later.")
-        ]
-      });
-    } catch (replyError) {
-      console.error("[Discord] Failed to send error reply:", replyError);
-    }
-  }
-}
-
-// ─── Button Handlers ───────────────────────────────────────────────────────
-
-async function handleButtonInteraction(interaction: ButtonInteraction) {
-  const customId = interaction.customId;
-
-  // Handle name confirmation button
-  if (customId.startsWith("name_confirm_")) {
-    try {
-      const parts = customId.split("_");
-      const userId = parts[2];
-      const encodedName = parts.slice(3).join("_");
-      const newName = Buffer.from(encodedName, "base64").toString("utf-8");
-
-      // Update the name in database
-      await db.updateDisplayName(parseInt(userId), newName);
-
-      // Update the message to show success
-      await interaction.update({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0x22c55e)
-            .setTitle("Name Changed")
-            .setDescription(`Your display name has been updated to **${newName}**`)
-        ],
-        components: []
-      });
-    } catch (error) {
-      console.error("[Discord] Error updating name:", error);
-      try {
-        await interaction.update({
-          embeds: [
-            new EmbedBuilder()
-              .setColor(0xff0000)
-              .setTitle("Error")
-              .setDescription("Failed to update your name. Please try again.")
-          ],
-          components: []
-        });
-      } catch (replyError) {
-        console.error("[Discord] Failed to send error reply:", replyError);
-      }
-    }
-    return;
-  }
-
-  // Handle name cancel button
-  if (customId === "name_cancel") {
-    try {
-      await interaction.update({
-        embeds: [
-          new EmbedBuilder()
-            .setColor(0x6b7280)
-            .setTitle("Cancelled")
-            .setDescription("Name change cancelled.")
-        ],
-        components: []
-      });
-    } catch (error) {
-      console.error("[Discord] Error cancelling name change:", error);
-    }
-    return;
+    await interaction.reply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xff0000)
+          .setTitle("Error")
+          .setDescription("Could not display help message. Please try again later.")
+      ],
+      ephemeral: true
+    });
   }
 }
 
@@ -903,39 +846,37 @@ export async function startDiscordBot() {
         return;
       }
 
-      // Handle button interactions
-      if (interaction.isButton()) {
-        try {
-          await handleButtonInteraction(interaction);
-        } catch (error) {
-          console.error("[Discord] Button interaction error:", error);
-          try {
-            await interaction.update({
-              embeds: [
-                new EmbedBuilder()
-                  .setColor(0xff0000)
-                  .setTitle("Error")
-                  .setDescription("Failed to process. Please try again."),
-              ],
-              components: [],
-            });
-          } catch (replyError) {
-            console.error("[Discord] Failed to send button error reply:", replyError);
-          }
-        }
-        return;
-      }
+      // Handle button interactions - DISABLED (no longer using buttons)
+      // if (interaction.isButton()) {
+      //   try {
+      //     await handleButtonInteraction(interaction);
+      //   } catch (error) {
+      //     console.error("[Discord] Button interaction error:", error);
+      //     try {
+      //       await interaction.update({
+      //         embeds: [
+      //           new EmbedBuilder()
+      //             .setColor(0xff0000)
+      //             .setTitle("Error")
+      //             .setDescription("Failed to process. Please try again."),
+      //         ],
+      //         components: [],
+      //       });
+      //     } catch (replyError) {
+      //       console.error("[Discord] Failed to send button error reply:", replyError);
+      //     }
+      //   }
+      //   return;
+      // }
 
       // Handle slash commands
       if (interaction.isChatInputCommand()) {
         const { commandName } = interaction;
 
-        // Defer reply ONCE here for all commands (except /link and /name which handle their own replies)
-        if (commandName !== "link" && commandName !== "name") {
+        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help and /name which handle their own replies)
+        if (commandName !== "link" && commandName !== "help" && commandName !== "name") {
           try {
-            // For /help, defer as ephemeral
-            const isEphemeral = commandName === "help";
-            await interaction.deferReply({ flags: isEphemeral ? 64 : undefined });
+            await interaction.deferReply();
           } catch (error) {
             console.error(`[Discord] Failed to defer reply for /${commandName}:`, error);
             return; // Can't respond if defer fails
