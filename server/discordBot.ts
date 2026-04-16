@@ -419,8 +419,12 @@ async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
         inline: true,
       }
     )
-    .setThumbnail(avatar)
     .setFooter({ text: `User: ${playerName} • Use /update to change levels` });
+  
+  // Only set thumbnail if URL is valid
+  if (avatar && avatar.trim() !== "") {
+    embed.setThumbnail(avatar);
+  }
 
   await interaction.editReply({ embeds: [embed] });
 }
@@ -523,6 +527,7 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
   // Create progress bar for account rank
   const accountProgressBar = createProgressBar(accountRank.progressPercent, 15);
 
+  const badge = getBadgeForRank(accountRank.rankTitle);
   const embed = new EmbedBuilder()
     .setColor(accountRankColor)
     .setTitle(`${titlePrefix}'s Profile`)
@@ -553,8 +558,12 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
         inline: true,
       }
     )
-    .setThumbnail(getBadgeForRank(accountRank.rankTitle).squareUrl)
     .setFooter({ text: `User: ${playerName} • Use /update to change levels` });
+  
+  // Only set thumbnail if URL is valid
+  if (badge.squareUrl && badge.squareUrl.trim() !== "") {
+    embed.setThumbnail(badge.squareUrl);
+  }
 
   await interaction.editReply({ embeds: [embed] });
 }
@@ -610,14 +619,19 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
     await db.upsertHeroProgress(user.id, hero.id, level, exp);
 
     // Send success message
+    const heroAvatarUrl = getHeroAvatarForLevel(hero.name, level);
+    const successEmbed = new EmbedBuilder()
+      .setColor(0x22c55e)
+      .setTitle("Update Successful")
+      .setDescription(`**${hero.name}** updated to Level ${level} with ${exp} experience.`);
+    
+    // Only set thumbnail if URL is valid
+    if (heroAvatarUrl && heroAvatarUrl.trim() !== "") {
+      successEmbed.setThumbnail(heroAvatarUrl);
+    }
+    
     await interaction.editReply({
-      embeds: [
-        new EmbedBuilder()
-          .setColor(0x22c55e)
-          .setTitle("Update Successful")
-          .setDescription(`**${hero.name}** updated to Level ${level} with ${exp} experience.`)
-          .setThumbnail(getHeroAvatarForLevel(hero.name, level))
-      ],
+      embeds: [successEmbed],
       components: []
     });
   } catch (error) {
@@ -645,12 +659,17 @@ async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
 async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const newName = interaction.options.getString("newname", true);
 
-  // Defer the interaction first
-  try {
-    await interaction.deferReply();
-  } catch (error) {
-    console.error("[Discord] Failed to defer /name reply:", error);
-    return;
+  // Check if already deferred/replied
+  if (interaction.deferred || interaction.replied) {
+    // Already deferred by central handler, just continue
+  } else {
+    // Defer if not already deferred
+    try {
+      await interaction.deferReply();
+    } catch (error) {
+      console.error("[Discord] Failed to defer /name reply:", error);
+      return;
+    }
   }
 
   // Do DB lookup

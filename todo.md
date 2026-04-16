@@ -608,3 +608,26 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Converted heroId to number for proper HEROES array matching
 - [x] Update /help command to clarify /update behavior
   - Updated help text to show "/update updates instantly without confirmation"
+
+## Session 37 - Discord Bot Thumbnail & Interaction Cleanup
+- [x] Fixed /profile command "Unknown Integration" error
+  - Issue: setThumbnail() was being called with empty string when badge URL was invalid
+  - Added defensive check: only set thumbnail if URL is valid and not empty
+  - Prevents Discord validation errors when URL is empty string
+- [x] Fixed /update command thumbnail handling
+  - Added same defensive check for hero avatar URLs
+  - Only sets thumbnail if getHeroAvatarForLevel() returns valid URL
+- [x] Fixed /hero command thumbnail handling
+  - Added defensive check for avatar URLs
+  - Prevents errors when hero avatar is not found
+- [x] Fixed /name command "Interaction has already been acknowledged" error
+  - Added check for interaction.deferred and interaction.replied flags
+  - Prevents duplicate deferReply() calls when interaction already deferred
+  - Gracefully handles cases where central handler already deferred
+- [x] Removed leftover backup files
+  - Deleted server/discordBot.ts.bak (old implementation)
+  - Deleted server/discordBot.ts.new (incomplete version)
+  - Cleaned up codebase to prevent confusion
+- [x] All 24 tests passing
+- [x] Dev server running without errors
+- [x] Bot successfully logged in and all 6 slash commands registered
