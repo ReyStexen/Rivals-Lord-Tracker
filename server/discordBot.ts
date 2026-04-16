@@ -702,11 +702,11 @@ async function handleNameCommand(interaction: ChatInputCommandInteraction) {
   const row = new ActionRowBuilder()
     .addComponents(
       new ButtonBuilder()
-        .setCustomId(`name_confirm_${user.id}_${encodedName}`)
+        .setCustomId(`name_confirm_${interaction.user.id}_${user.id}_${encodedName}`)
         .setLabel("Yes, Change Name")
         .setStyle(ButtonStyle.Success),
       new ButtonBuilder()
-        .setCustomId("name_cancel")
+        .setCustomId(`name_cancel_${interaction.user.id}`)
         .setLabel("Cancel")
         .setStyle(ButtonStyle.Danger)
     ) as any;
@@ -784,11 +784,33 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
 
   // Handle /name confirmation buttons
   if (customId.startsWith("name_confirm_")) {
-    // Extract user ID and encoded name from custom ID
+    // Extract author ID, user ID, and encoded name from custom ID
     const parts = customId.split("_");
-    const userId = parts[2];
-    const encodedName = parts[3];
+    const authorId = parts[2];
+    const userId = parts[3];
+    const encodedName = parts[4];
     const newName = Buffer.from(encodedName, "base64").toString("utf-8");
+
+    // Verify that only the command author can click this button
+    if (interaction.user.id !== authorId) {
+      try {
+        await interaction.deferUpdate();
+      } catch (error) {
+        console.error("[Discord] Failed to defer unauthorized button:", error);
+        return;
+      }
+      
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Unauthorized")
+            .setDescription("Only the person who used the /name command can confirm this action.")
+        ],
+        components: []
+      });
+      return;
+    }
 
     // Defer the button interaction
     try {
@@ -823,8 +845,31 @@ async function handleButtonInteraction(interaction: ButtonInteraction) {
         components: []
       });
     }
-  } else if (customId === "name_cancel") {
+  } else if (customId.startsWith("name_cancel_")) {
     // Handle cancel button
+    const authorId = customId.split("_")[2];
+    
+    // Verify that only the command author can click this button
+    if (interaction.user.id !== authorId) {
+      try {
+        await interaction.deferUpdate();
+      } catch (error) {
+        console.error("[Discord] Failed to defer unauthorized cancel button:", error);
+        return;
+      }
+      
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Unauthorized")
+            .setDescription("Only the person who used the /name command can cancel this action.")
+        ],
+        components: []
+      });
+      return;
+    }
+    
     try {
       await interaction.deferUpdate();
     } catch (error) {
