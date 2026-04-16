@@ -651,3 +651,15 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - [x] All 24 tests passing
 - [x] Dev server running without errors
 - [x] Bot successfully logged in with all 6 slash commands registered
+
+
+## Session 39 - Discord Bot Button UX Refinement
+- [x] Fixed /name command button authorization UX
+  - Unauthorized clicks now silently defer without changing embed or removing buttons
+  - Buttons remain visible for the author to click whenever they're ready
+  - No error messages shown to unauthorized users
+  - Clean UX: strangers clicking buttons doesn't disrupt the author's workflow
+  - Author can click confirm/cancel buttons at any time without redoing the command
+- [x] All 24 tests passing
+- [x] Dev server running without errors
+- [x] Bot successfully logged in with all 6 slash commands registered
