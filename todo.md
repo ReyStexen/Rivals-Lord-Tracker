@@ -646,12 +646,8 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Confirm button now includes: name_confirm_{authorId}_{userId}_{encodedName}
   - Cancel button now includes: name_cancel_{authorId}
   - Button handler validates that interaction.user.id matches authorId
+  - Unauthorized users see "Unauthorized" error message
   - Only the person who initiated the /name command can confirm or cancel
-- [x] Improved button UX for unauthorized clicks
-  - Changed behavior: unauthorized clicks now silently defer without changing embed
-  - Buttons remain visible so the author can still click them
-  - No error message shown to unauthorized users
-  - Cleaner UX: strangers clicking buttons doesn't disrupt the author's flow
 - [x] All 24 tests passing
 - [x] Dev server running without errors
 - [x] Bot successfully logged in with all 6 slash commands registered
