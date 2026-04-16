@@ -628,6 +628,12 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Deleted server/discordBot.ts.bak (old implementation)
   - Deleted server/discordBot.ts.new (incomplete version)
   - Cleaned up codebase to prevent confusion
+- [x] Fixed /name confirmation buttons "interaction failed" error
+  - Uncommented button interaction handler in interactionCreate
+  - Created handleButtonInteraction function to process button clicks
+  - Handles name_confirm_* buttons to update display name in database
+  - Handles name_cancel button to cancel name change
+  - Both buttons now work correctly with proper defer and editReply
 - [x] All 24 tests passing
 - [x] Dev server running without errors
 - [x] Bot successfully logged in and all 6 slash commands registered

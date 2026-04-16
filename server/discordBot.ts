@@ -777,6 +777,73 @@ async function handleHelpCommand(interaction: ChatInputCommandInteraction) {
   }
 }
 
+// ─── Button Interaction Handler ────────────────────────────────────────────
+
+async function handleButtonInteraction(interaction: ButtonInteraction) {
+  const customId = interaction.customId;
+
+  // Handle /name confirmation buttons
+  if (customId.startsWith("name_confirm_")) {
+    // Extract user ID and encoded name from custom ID
+    const parts = customId.split("_");
+    const userId = parts[2];
+    const encodedName = parts[3];
+    const newName = Buffer.from(encodedName, "base64").toString("utf-8");
+
+    // Defer the button interaction
+    try {
+      await interaction.deferUpdate();
+    } catch (error) {
+      console.error("[Discord] Failed to defer button update:", error);
+      return;
+    }
+
+    // Update the display name in the database
+    try {
+      await db.updateDisplayName(parseInt(userId), newName);
+      
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0x22c55e)
+            .setTitle("Name Changed!")
+            .setDescription(`Your display name has been updated to: **${newName}**`)
+        ],
+        components: []
+      });
+    } catch (error) {
+      console.error("[Discord] Failed to update display name:", error);
+      await interaction.editReply({
+        embeds: [
+          new EmbedBuilder()
+            .setColor(0xff0000)
+            .setTitle("Error")
+            .setDescription("Failed to update your display name. Please try again.")
+        ],
+        components: []
+      });
+    }
+  } else if (customId === "name_cancel") {
+    // Handle cancel button
+    try {
+      await interaction.deferUpdate();
+    } catch (error) {
+      console.error("[Discord] Failed to defer cancel button:", error);
+      return;
+    }
+
+    await interaction.editReply({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xf59e0b)
+          .setTitle("Cancelled")
+          .setDescription("Name change cancelled.")
+      ],
+      components: []
+    });
+  }
+}
+
 // ─── Bot Startup ───────────────────────────────────────────────────────────
 
 export async function startDiscordBot() {
@@ -865,28 +932,28 @@ export async function startDiscordBot() {
         return;
       }
 
-      // Handle button interactions - DISABLED (no longer using buttons)
-      // if (interaction.isButton()) {
-      //   try {
-      //     await handleButtonInteraction(interaction);
-      //   } catch (error) {
-      //     console.error("[Discord] Button interaction error:", error);
-      //     try {
-      //       await interaction.update({
-      //         embeds: [
-      //           new EmbedBuilder()
-      //             .setColor(0xff0000)
-      //             .setTitle("Error")
-      //             .setDescription("Failed to process. Please try again."),
-      //         ],
-      //         components: [],
-      //       });
-      //     } catch (replyError) {
-      //       console.error("[Discord] Failed to send button error reply:", replyError);
-      //     }
-      //   }
-      //   return;
-      // }
+      // Handle button interactions
+      if (interaction.isButton()) {
+        try {
+          await handleButtonInteraction(interaction);
+        } catch (error) {
+          console.error("[Discord] Button interaction error:", error);
+          try {
+            await interaction.update({
+              embeds: [
+                new EmbedBuilder()
+                  .setColor(0xff0000)
+                  .setTitle("Error")
+                  .setDescription("Failed to process. Please try again."),
+              ],
+              components: [],
+            });
+          } catch (replyError) {
+            console.error("[Discord] Failed to send button error reply:", replyError);
+          }
+        }
+        return;
+      }
 
       // Handle slash commands
       if (interaction.isChatInputCommand()) {
