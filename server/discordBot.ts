@@ -897,9 +897,18 @@ export async function startDiscordBot() {
       console.error("[Discord] Failed to delete old commands:", err);
     }
     
-    // Register new commands
-    await rest.put(Routes.applicationCommands(applicationId), { body: commands });
-    console.log("[Discord] Slash commands registered successfully");
+    // Register new commands with timeout
+    try {
+      console.log("[Discord] Sending command registration request...");
+      const registrationPromise = rest.put(Routes.applicationCommands(applicationId), { body: commands });
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("Command registration timeout after 20s")), 20000)
+      );
+      await Promise.race([registrationPromise, timeoutPromise]);
+      console.log("[Discord] Slash commands registered successfully");
+    } catch (regErr: any) {
+      console.warn("[Discord] Command registration failed (bot will still work):", regErr.message);
+    }
 
     // Create and start the bot client
     const client = new Client({
