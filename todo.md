@@ -707,3 +707,8 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - /update command includes Black Cat
   - Dashboard shows Black Cat with all 49 heroes
 - [x] All systems ready for Black Cat release in 6 hours
+
+- [x] Fix "Heroes Tracked" display showing 49/48 instead of 49/49
+  - Updated RankDetail.tsx to import HEROES from proficiency.ts
+  - Changed hardcoded "48" to use dynamic HEROES.length
+  - Now displays correct denominator (49) automatically

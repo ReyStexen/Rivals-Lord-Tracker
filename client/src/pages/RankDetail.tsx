@@ -4,7 +4,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
-import { RANK_TIERS } from "@shared/proficiency";
+import { RANK_TIERS, HEROES } from "@shared/proficiency";
 import { trpc } from "@/lib/trpc";
 import { useMemo } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -115,7 +115,7 @@ export default function RankDetail() {
             <div className="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-white/20">
               <div>
                 <div className="text-sm opacity-75">Heroes Tracked</div>
-                <div className="text-2xl font-bold">{trackedHeroes.length} / 48</div>
+                <div className="text-2xl font-bold">{trackedHeroes.length} / {HEROES.length}</div>
               </div>
               <div>
                 <div className="text-sm opacity-75">Highest Hero</div>
