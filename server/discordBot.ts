@@ -303,6 +303,21 @@ async function safeErrorReply(interaction: ChatInputCommandInteraction, title: s
 // ─── Command Handlers ──────────────────────────────────────────────────────
 
 async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
+  try {
+    // Defer the reply if not already deferred
+    if (!interaction.deferred && !interaction.replied) {
+      try {
+        await interaction.deferReply();
+      } catch (error) {
+        console.error("[Discord] Failed to defer /hero reply:", error);
+        return;
+      }
+    }
+  } catch (error) {
+    console.error("[Discord] Error in /hero defer:", error);
+    return;
+  }
+
   const heroInput = interaction.options.getString("name", true);
   const mentionedUser = interaction.options.getUser("user");
 
@@ -570,6 +585,16 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
 
 async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
   try {
+    // Defer the reply if not already deferred
+    if (!interaction.deferred && !interaction.replied) {
+      try {
+        await interaction.deferReply();
+      } catch (error) {
+        console.error("[Discord] Failed to defer /update reply:", error);
+        return;
+      }
+    }
+
     const heroInput = interaction.options.getString("hero", true);
     const level = interaction.options.getInteger("level", true);
     const exp = interaction.options.getInteger("exp") ?? 0;
@@ -897,18 +922,9 @@ export async function startDiscordBot() {
       console.error("[Discord] Failed to delete old commands:", err);
     }
     
-    // Register new commands with timeout
-    try {
-      console.log("[Discord] Sending command registration request...");
-      const registrationPromise = rest.put(Routes.applicationCommands(applicationId), { body: commands });
-      const timeoutPromise = new Promise((_, reject) => 
-        setTimeout(() => reject(new Error("Command registration timeout after 20s")), 20000)
-      );
-      await Promise.race([registrationPromise, timeoutPromise]);
-      console.log("[Discord] Slash commands registered successfully");
-    } catch (regErr: any) {
-      console.warn("[Discord] Command registration failed (bot will still work):", regErr.message);
-    }
+    // Register new commands
+    await rest.put(Routes.applicationCommands(applicationId), { body: commands });
+    console.log("[Discord] Slash commands registered successfully");
 
     // Create and start the bot client
     const client = new Client({
@@ -988,8 +1004,8 @@ export async function startDiscordBot() {
       if (interaction.isChatInputCommand()) {
         const { commandName } = interaction;
 
-        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help and /name which handle their own replies)
-        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name";
+        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help, /name, /update, /hero which handle their own replies)
+        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name" && commandName !== "update" && commandName !== "hero";
         if (shouldDeferCentrally) {
           try {
             await interaction.deferReply();
