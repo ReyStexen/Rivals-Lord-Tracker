@@ -303,21 +303,6 @@ async function safeErrorReply(interaction: ChatInputCommandInteraction, title: s
 // ─── Command Handlers ──────────────────────────────────────────────────────
 
 async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
-  try {
-    // Defer the reply if not already deferred
-    if (!interaction.deferred && !interaction.replied) {
-      try {
-        await interaction.deferReply();
-      } catch (error) {
-        console.error("[Discord] Failed to defer /hero reply:", error);
-        return;
-      }
-    }
-  } catch (error) {
-    console.error("[Discord] Error in /hero defer:", error);
-    return;
-  }
-
   const heroInput = interaction.options.getString("name", true);
   const mentionedUser = interaction.options.getUser("user");
 
@@ -585,16 +570,6 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
 
 async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
   try {
-    // Defer the reply if not already deferred
-    if (!interaction.deferred && !interaction.replied) {
-      try {
-        await interaction.deferReply();
-      } catch (error) {
-        console.error("[Discord] Failed to defer /update reply:", error);
-        return;
-      }
-    }
-
     const heroInput = interaction.options.getString("hero", true);
     const level = interaction.options.getInteger("level", true);
     const exp = interaction.options.getInteger("exp") ?? 0;
@@ -1004,8 +979,8 @@ export async function startDiscordBot() {
       if (interaction.isChatInputCommand()) {
         const { commandName } = interaction;
 
-        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help, /name, /update, /hero which handle their own replies)
-        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name" && commandName !== "update" && commandName !== "hero";
+        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help and /name which handle their own replies)
+        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name";
         if (shouldDeferCentrally) {
           try {
             await interaction.deferReply();
