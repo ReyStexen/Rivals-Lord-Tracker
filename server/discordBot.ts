@@ -570,6 +570,16 @@ async function handleProfileCommand(interaction: ChatInputCommandInteraction) {
 
 async function handleUpdateCommand(interaction: ChatInputCommandInteraction) {
   try {
+    // Defer the reply if not already deferred
+    if (!interaction.deferred && !interaction.replied) {
+      try {
+        await interaction.deferReply();
+      } catch (error) {
+        console.error("[Discord] Failed to defer /update reply:", error);
+        return;
+      }
+    }
+
     const heroInput = interaction.options.getString("hero", true);
     const level = interaction.options.getInteger("level", true);
     const exp = interaction.options.getInteger("exp") ?? 0;
@@ -979,8 +989,8 @@ export async function startDiscordBot() {
       if (interaction.isChatInputCommand()) {
         const { commandName } = interaction;
 
-        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help and /name which handle their own replies)
-        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name";
+        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help, /name, /update which handle their own replies)
+        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name" && commandName !== "update";
         if (shouldDeferCentrally) {
           try {
             await interaction.deferReply();

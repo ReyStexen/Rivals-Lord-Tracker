@@ -717,3 +717,9 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Updated calculateAccountRank default parameter from 48 to 49
   - Bot already passes HEROES.length dynamically, so it shows correct count
   - /profile now displays "X / 49" heroes tracked
+
+- [x] Fix /update command "unknown integration" error on first use
+  - Added /update to central defer exclusion list
+  - Added defer handling to handleUpdateCommand function
+  - Checks if interaction is already deferred/replied before deferring
+  - Now /update works correctly on first try
