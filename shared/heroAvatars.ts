@@ -12,6 +12,11 @@ export const heroAvatars: Record<string, { default: string; deluxe: string; dyna
     deluxe: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Lord_Icon_Angela_d80aa7fd.webp",
     dynamic: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Champion_Icon_Angela_Animated_e09098cd.webp",
   },
+  "Black Cat": {
+    default: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Hero_Icon_Black_Cat_52057d61.webp",
+    deluxe: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Lord_Icon_Black_Cat_e930db7f.webp",
+    dynamic: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Champion_Icon_Black_Cat_Animated_d0496b5e.webp",
+  },
   "Black Panther": {
     default: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Hero_Icon_Black_Panther_e713f255.webp",
     deluxe: "https://d2xsxph8kpxj0f.cloudfront.net/310519663531200825/M7CwoU6FRE9ahDMj7N2Qu7/Lord_Icon_Black_Panther_e6ec5cde.webp",

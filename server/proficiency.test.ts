@@ -183,8 +183,8 @@ describe("Proficiency System", () => {
   });
 
   describe("HEROES list", () => {
-    it("has all 48 heroes", () => {
-      expect(HEROES.length).toBe(48);
+    it("has all 49 heroes", () => {
+      expect(HEROES.length).toBe(49);
     });
 
     it("all heroes have required fields", () => {

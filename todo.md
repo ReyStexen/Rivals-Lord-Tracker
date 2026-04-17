@@ -668,3 +668,42 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
 - [x] All 24 tests passing
 - [x] Dev server running without errors
 - [x] Bot successfully logged in with all 6 slash commands registered
+
+
+## Session 40 - Add Black Cat Hero
+- [ ] Add Black Cat to hero database
+  - Update shared/heroes.ts with Black Cat hero data
+  - Add to HEROES array with role and details
+- [ ] Add Black Cat avatar/icon
+  - Upload Black Cat avatar image
+  - Add to heroAvatars.ts mapping
+- [ ] Update Discord bot commands
+  - /hero command includes Black Cat
+  - /update command includes Black Cat
+  - Autocomplete includes Black Cat
+- [ ] Test Black Cat integration
+  - Test /hero Black Cat command
+  - Test /update with Black Cat
+  - Verify dashboard shows Black Cat
+- [ ] Save checkpoint with Black Cat added
+
+
+## Session 40 - Add Black Cat Hero (49th Hero)
+- [x] Add Black Cat to hero database
+  - Added to shared/proficiency.ts HEROES array
+  - Hero ID: 1061 (Duelist)
+  - Positioned alphabetically between Angela and Black Panther
+- [x] Add Black Cat avatars
+  - Uploaded 3 avatar images to S3 CDN
+  - Hero_Icon_Black_Cat (default)
+  - Lord_Icon_Black_Cat (deluxe)
+  - Champion_Icon_Black_Cat_Animated (dynamic)
+  - Added all URLs to shared/heroAvatars.ts
+- [x] Update test expectations
+  - Updated proficiency.test.ts to expect 49 heroes
+  - All 24 tests passing
+- [x] Discord bot commands automatically updated
+  - /hero command includes Black Cat (autocomplete works)
+  - /update command includes Black Cat
+  - Dashboard shows Black Cat with all 49 heroes
+- [x] All systems ready for Black Cat release in 6 hours

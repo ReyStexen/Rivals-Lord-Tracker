@@ -82,6 +82,7 @@ export function getTierProgress(level: number, currentXp: number) {
 export const HEROES = [
   { id: 1011, name: "Adam Warlock", role: "Strategist" },
   { id: 1049, name: "Angela", role: "Vanguard" },
+  { id: 1061, name: "Black Cat", role: "Duelist" },
   { id: 1038, name: "Black Panther", role: "Duelist" },
   { id: 1013, name: "Black Widow", role: "Duelist" },
   { id: 1046, name: "Blade", role: "Duelist" },
