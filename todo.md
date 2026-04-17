@@ -723,3 +723,9 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Added defer handling to handleUpdateCommand function
   - Checks if interaction is already deferred/replied before deferring
   - Now /update works correctly on first try
+
+- [x] Fix /hero command "unknown integration" error on first use
+  - Added /hero to central defer exclusion list
+  - Added defer handling to handleHeroCommand function
+  - Checks if interaction is already deferred/replied before deferring
+  - Now /hero works correctly on first try

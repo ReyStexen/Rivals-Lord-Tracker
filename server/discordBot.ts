@@ -303,6 +303,21 @@ async function safeErrorReply(interaction: ChatInputCommandInteraction, title: s
 // ─── Command Handlers ──────────────────────────────────────────────────────
 
 async function handleHeroCommand(interaction: ChatInputCommandInteraction) {
+  try {
+    // Defer the reply if not already deferred
+    if (!interaction.deferred && !interaction.replied) {
+      try {
+        await interaction.deferReply();
+      } catch (error) {
+        console.error("[Discord] Failed to defer /hero reply:", error);
+        return;
+      }
+    }
+  } catch (error) {
+    console.error("[Discord] Error in /hero defer:", error);
+    return;
+  }
+
   const heroInput = interaction.options.getString("name", true);
   const mentionedUser = interaction.options.getUser("user");
 
@@ -989,8 +1004,8 @@ export async function startDiscordBot() {
       if (interaction.isChatInputCommand()) {
         const { commandName } = interaction;
 
-        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help, /name, /update which handle their own replies)
-        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name" && commandName !== "update";
+        // Defer reply ONCE here for all commands (except /link which is ephemeral, and /help, /name, /update, /hero which handle their own replies)
+        const shouldDeferCentrally = commandName !== "link" && commandName !== "help" && commandName !== "name" && commandName !== "update" && commandName !== "hero";
         if (shouldDeferCentrally) {
           try {
             await interaction.deferReply();
