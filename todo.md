@@ -712,3 +712,8 @@ Note: MarvelRivalsAPI player endpoint requires paid tier access. Manual level up
   - Updated RankDetail.tsx to import HEROES from proficiency.ts
   - Changed hardcoded "48" to use dynamic HEROES.length
   - Now displays correct denominator (49) automatically
+
+- [x] Update Discord bot /profile command for Black Cat
+  - Updated calculateAccountRank default parameter from 48 to 49
+  - Bot already passes HEROES.length dynamically, so it shows correct count
+  - /profile now displays "X / 49" heroes tracked

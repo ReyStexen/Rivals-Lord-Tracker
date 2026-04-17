@@ -20,13 +20,13 @@ export interface AccountRank {
  * Calculate account proficiency rank based on average hero level
  * @param avgLevel - Average level across all tracked heroes
  * @param heroesTracked - Number of heroes being tracked
- * @param totalHeroes - Total number of heroes in the game (48)
+ * @param totalHeroes - Total number of heroes in the game (49)
  * @returns AccountRank object with level, title, and progress info
  */
 export function calculateAccountRank(
   avgLevel: number,
   heroesTracked: number,
-  totalHeroes: number = 48
+  totalHeroes: number = 49
 ): AccountRank {
   // Round down to get account level
   const level = Math.max(1, Math.floor(avgLevel));
