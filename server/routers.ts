@@ -423,8 +423,8 @@ export const appRouter = router({
           levelsToNextTier: tierInfo.levelsToNextTier,
           upcomingRewards,
         };
-      }),
+       }),
   }),
 });
-
 export type AppRouter = typeof appRouter;
+

@@ -909,22 +909,17 @@ export async function startDiscordBot() {
 
     console.log(`[Discord] Registering ${commands.length} slash commands...`);
     
-    // Delete old commands first to force cache refresh
+    // Register new commands with timeout (no deletion - just overwrite)
     try {
-      const existingCommands = await rest.get(Routes.applicationCommands(applicationId));
-      if (Array.isArray(existingCommands)) {
-        for (const cmd of existingCommands) {
-          await rest.delete(Routes.applicationCommand(applicationId, cmd.id));
-        }
-        console.log(`[Discord] Deleted ${existingCommands.length} old commands`);
-      }
-    } catch (err) {
-      console.error("[Discord] Failed to delete old commands:", err);
+      const registrationPromise = rest.put(Routes.applicationCommands(applicationId), { body: commands });
+      const timeoutPromise = new Promise((_, reject) => 
+        setTimeout(() => reject(new Error("timeout")), 10000)
+      );
+      await Promise.race([registrationPromise, timeoutPromise]);
+      console.log("[Discord] Slash commands registered successfully");
+    } catch (err: any) {
+      console.warn("[Discord] Command registration timed out - bot will still connect", err.message);
     }
-    
-    // Register new commands
-    await rest.put(Routes.applicationCommands(applicationId), { body: commands });
-    console.log("[Discord] Slash commands registered successfully");
 
     // Create and start the bot client
     const client = new Client({
